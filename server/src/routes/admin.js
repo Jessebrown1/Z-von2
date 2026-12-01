@@ -77,6 +77,9 @@ function validateProductPayload(body) {
   if (body.editionSize != null && (!Number.isFinite(Number(body.editionSize)) || Number(body.editionSize) < 0)) {
     return 'editionSize must be a non-negative number';
   }
+  if (body.gender != null && !['men', 'women', 'unisex'].includes(String(body.gender).toLowerCase())) {
+    return 'gender must be men, women or unisex';
+  }
   if (body.weightGsm != null && (!Number.isFinite(Number(body.weightGsm)) || Number(body.weightGsm) < 0)) {
     return 'weightGsm must be a non-negative number';
   }

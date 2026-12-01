@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/UI';
 import { useProducts } from '../context/ProductsContext';
-import { formatPrice } from '../utils/helpers';
+import { formatPrice, optimizeImage } from '../utils/helpers';
 import { fetchOrderHistory } from '../utils/authApi';
 import './OrderHistoryPage.css';
 
@@ -45,7 +45,7 @@ export default function OrderHistoryPage() {
     return (
       <div className="orders-page orders-page--empty">
         <h1 className="serif">Order History</h1>
-        <p>No orders yet — your first piece is waiting.</p>
+        <p>No orders yet. Your first piece is waiting.</p>
         <Button to="/collection" variant="solid">
           Shop the Collection
         </Button>
@@ -77,7 +77,7 @@ export default function OrderHistoryPage() {
                 return (
                   <li key={line.id}>
                     <Link to={`/product/${product.slug}`} className="order-card-item-link">
-                      <img src={product.images[0]} alt={product.name} />
+                      <img src={optimizeImage(product.images[0], 200)} loading="lazy" decoding="async" alt={product.name} />
                       <span>
                         {product.name} &times; {line.quantity}
                       </span>

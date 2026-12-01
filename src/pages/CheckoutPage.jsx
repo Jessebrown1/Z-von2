@@ -4,7 +4,6 @@ import { CheckoutForm, OrderSummary, calculateTotals } from '../components/Check
 import { Button } from '../components/UI';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { useProducts } from '../context/ProductsContext';
 import { formatPrice } from '../utils/helpers';
 import { initializePayment, verifyPayment } from '../utils/paymentsApi';
 import { payWithPaystack, PaystackCancelledError } from '../utils/paystack';
@@ -13,7 +12,6 @@ import './CheckoutPage.css';
 export default function CheckoutPage() {
   const { items, subtotal, clearCart } = useCart();
   const { user, isAuthenticated } = useAuth();
-  const { getProductById } = useProducts();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [order, setOrder] = useState(null);
@@ -67,7 +65,7 @@ export default function CheckoutPage() {
             {
               display_name: 'Delivery Note',
               variable_name: 'delivery_note',
-              value: form.deliveryNote || '—',
+              value: form.deliveryNote || 'None',
             },
           ],
         },
@@ -75,8 +73,7 @@ export default function CheckoutPage() {
 
       const result = await verifyPayment(transaction.reference);
 
-      const hasLimited = items.some((item) => getProductById(item.productId)?.isLimited);
-      setOrder({ id: result.reference, email: result.email, hasLimited });
+      setOrder({ id: result.reference, email: result.email });
       clearCart();
     } catch (err) {
       if (err instanceof PaystackCancelledError) {
@@ -104,11 +101,6 @@ export default function CheckoutPage() {
           {isAuthenticated && (
             <Button to="/account/orders" variant="outline">
               View Order History
-            </Button>
-          )}
-          {isAuthenticated && order.hasLimited && (
-            <Button to="/account/certificates" variant="outline">
-              View Certificate
             </Button>
           )}
         </div>

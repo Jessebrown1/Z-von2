@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { CartDrawer } from '../Cart';
 import ThemeToggle from '../ThemeToggle';
 import AccountMenu from './AccountMenu';
+import { useScrollLock } from '../../hooks/animationHooks';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -14,44 +15,67 @@ const NAV_LINKS = [
   { to: '/limited-edition', label: 'Limited Edition' },
 ];
 
+/** Active-state check that understands the ?for=women link. */
+function isLinkActive(link, location) {
+  const [path, query] = link.to.split('?');
+  if (path === '/') return location.pathname === '/';
+  if (!location.pathname.startsWith(path)) return false;
+  const current = new URLSearchParams(location.search).get('for');
+  const wanted = query ? new URLSearchParams(query).get('for') : null;
+  return !wanted || current === wanted;
+}
+
 export default function Navbar() {
+  const location = useLocation();
   const { itemCount } = useCart();
   const { isAuthenticated, user, logout } = useAuth();
   const isAdmin = isAuthenticated && user?.role === 'admin';
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOnLight, setIsOnLight] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+      // Sections marked data-nav-light (e.g. the light New Arrivals rail)
+      // flip the bar to dark text while it sits over them.
+      const navY = 40;
+      const onLight = [...document.querySelectorAll('[data-nav-light]')].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= navY && r.bottom >= navY;
+      });
+      setIsOnLight(onLight);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useScrollLock(isMenuOpen);
+
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
     document.body.classList.toggle('nav-menu-open', isMenuOpen);
     return () => document.body.classList.remove('nav-menu-open');
   }, [isMenuOpen]);
 
   return (
     <>
-      <header className={`navbar ${isScrolled ? 'is-scrolled' : ''}`}>
+      <header className={`navbar ${isScrolled ? 'is-scrolled' : ''} ${isOnLight ? 'is-on-light' : ''}`}>
         <NavLink to="/" className="navbar-mark" onClick={() => setIsMenuOpen(false)}>
           ZÉVON
         </NavLink>
 
         <nav className="navbar-links navbar-links--desktop" aria-label="Primary">
           {NAV_LINKS.map((link) => (
-            <NavLink
+            <Link
               key={link.to}
               to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) => `navbar-link ${isActive ? 'is-active' : ''}`}
+              className={`navbar-link ${isLinkActive(link, location) ? 'is-active' : ''}`}
+              aria-current={isLinkActive(link, location) ? 'page' : undefined}
             >
               {link.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
@@ -94,9 +118,14 @@ export default function Navbar() {
 
       <div className={`navbar-mobile-menu ${isMenuOpen ? 'is-open' : ''}`}>
         {NAV_LINKS.map((link) => (
-          <NavLink key={link.to} to={link.to} onClick={() => setIsMenuOpen(false)}>
+          <Link
+            key={link.to}
+            to={link.to}
+            className={isLinkActive(link, location) ? 'active' : undefined}
+            onClick={() => setIsMenuOpen(false)}
+          >
             {link.label}
-          </NavLink>
+          </Link>
         ))}
         {isAuthenticated ? (
           <>
@@ -114,9 +143,6 @@ export default function Navbar() {
                 </NavLink>
                 <NavLink to="/account/wishlist" onClick={() => setIsMenuOpen(false)}>
                   Wishlist
-                </NavLink>
-                <NavLink to="/account/certificates" onClick={() => setIsMenuOpen(false)}>
-                  Certificates
                 </NavLink>
                 <NavLink to="/account/style-dna" onClick={() => setIsMenuOpen(false)}>
                   Your DNA

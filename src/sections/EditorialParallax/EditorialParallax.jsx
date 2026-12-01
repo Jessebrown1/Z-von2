@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/UI';
 import { useProducts } from '../../context/ProductsContext';
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
 import './EditorialParallax.css';
 
@@ -16,8 +16,13 @@ export default function EditorialParallax() {
   const sectionRef = useRef(null);
   const heroRef = useRef(null);
   const { products } = useProducts();
-  const items = products.slice(0, 4);
-  const spotlight = items.find((p) => p.isLimited) || items[0];
+  // This section always features the Heavyweight Hoodie. If it's ever
+  // renamed or removed, fall back to any hoodie, then any product.
+  const spotlight =
+    products.find((p) => p.slug === 'zevon-heavyweight-hoodie') ||
+    products.find((p) => p.category === 'Hoodies' && p.images?.[0]?.includes('res.cloudinary.com')) ||
+    products.find((p) => p.category === 'Hoodies') ||
+    products[0];
 
   useGsapContext(
     () => {
@@ -79,7 +84,7 @@ export default function EditorialParallax() {
         });
       });
     },
-    [items.length],
+    [spotlight?.id],
     sectionRef
   );
 
@@ -89,28 +94,28 @@ export default function EditorialParallax() {
         {spotlight && (
           <div
             className="editorial-hero-bg"
-            style={{ backgroundImage: `url(${spotlight.images[0]})` }}
+            style={{ backgroundImage: `url(${optimizeImage(spotlight.images[0], 1600)})` }}
             aria-hidden="true"
           />
         )}
         <div className="editorial-hero-overlay" aria-hidden="true" />
 
         <div className="editorial-hero-content">
-          <p className="eyebrow editorial-hero-reveal">No. 001</p>
+          <p className="eyebrow editorial-hero-reveal">New Season</p>
           <h2 className="serif editorial-hero-reveal">
-            Cut once.
+            Made to be worn.
             <br />
-            Never repeated.
+            Built to last.
           </h2>
           <p className="editorial-hero-copy editorial-hero-reveal">
-            Small batches, hand-finished, numbered for the one person who'll wear it. ZÉVON doesn't
-            restock — when a drop is gone, it's gone.
+            Everyday essentials in heavyweight fabrics, with clean cuts and considered details.
+            Designed to be lived in, season after season.
           </p>
 
           {spotlight && (
             <div className="editorial-hero-spotlight glass editorial-hero-reveal">
               <Link to={`/product/${spotlight.slug}`} className="editorial-hero-spotlight-media">
-                <img src={spotlight.images[0]} alt={spotlight.name} />
+                <img src={optimizeImage(spotlight.images[0], 900)} loading="lazy" decoding="async" alt={spotlight.name} />
               </Link>
               <div className="editorial-hero-spotlight-info">
                 <p className="serif">{spotlight.name}</p>

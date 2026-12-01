@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useScrollLock } from '../../hooks/animationHooks';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../utils/helpers';
@@ -12,12 +13,10 @@ export default function CartDrawer({ isOpen, onClose }) {
     if (!isOpen) return undefined;
     const onKeyDown = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
-    };
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
+
+  useScrollLock(isOpen);
 
   return (
     <div className={`cart-drawer-root ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>

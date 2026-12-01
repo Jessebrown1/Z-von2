@@ -28,7 +28,7 @@ function loadPaystackScript() {
  */
 export async function payWithPaystack({ publicKey, email, amount, currency, reference, metadata }) {
   if (!publicKey) {
-    throw new Error('Paystack is not configured — set VITE_PAYSTACK_PUBLIC_KEY in the project .env.');
+    throw new Error('Paystack is not configured. Set VITE_PAYSTACK_PUBLIC_KEY in the project .env.');
   }
 
   await loadPaystackScript();

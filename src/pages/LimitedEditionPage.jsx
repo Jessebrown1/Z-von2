@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductsContext';
-import '../pages/Collection.css';
+import './Collection.css';
 import './LimitedEditionPage.css';
 
+/** Every product marked "Limited Edition" in the admin. */
 export default function LimitedEditionPage() {
   const { products, isLoading } = useProducts();
   const limited = useMemo(() => products.filter((p) => p.isLimited), [products]);
@@ -11,21 +12,23 @@ export default function LimitedEditionPage() {
   return (
     <div className="collection-page limited-edition-page">
       <header className="collection-header">
-        <p className="eyebrow">Numbered &amp; Never Repeated</p>
+        <p className="eyebrow">Small runs</p>
         <h1 className="serif">Limited Edition</h1>
         <p className="collection-header-sub">
-          Every piece here ships with a digital certificate of authenticity — its own numbered place in the drop.
+          Made in small numbers. When a piece sells out, it may not come back.
         </p>
       </header>
 
       <div className="collection-grid">
-        {limited.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {limited.map((product, i) => (
+          <div key={product.id} className="collection-grid-item" style={{ '--i': i }}>
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
 
       {!isLoading && limited.length === 0 && (
-        <p className="collection-empty">No limited-edition pieces available right now — check back soon.</p>
+        <p className="collection-empty">No limited edition pieces right now. Check back soon.</p>
       )}
     </div>
   );

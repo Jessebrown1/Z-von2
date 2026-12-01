@@ -236,8 +236,8 @@ export const SLOT_ALIASES = {
 };
 
 export const GREETINGS = [
-  "I'm ZÉVON AI — your personal stylist. Tell me what you're looking for, or how you want to feel.",
-  "Hey — I'm ZÉVON AI. Describe an occasion, a mood, or a piece you already own, and I'll build from there.",
+  "I'm ZÉVON AI, your personal stylist. Tell me what you're looking for, or how you want to feel.",
+  "Hey, I'm ZÉVON AI. Describe an occasion, a mood, or a piece you already own, and I'll build from there.",
 ];
 
 /* Small talk — matched as a standalone message (see GREETING_PATTERN etc. in
@@ -245,30 +245,30 @@ export const GREETINGS = [
    requests that merely contain the same letters (e.g. "shirt"). */
 export const CASUAL_GREETING_REPLIES = [
   "Hey! I'm ZÉVON AI, your personal stylist. Tell me an occasion, a mood, or something you already own, and I'll take it from there.",
-  "Hi there — happy to help you find something. What's the occasion, or how do you want to feel?",
+  "Hi there, happy to help you find something. What's the occasion, or how do you want to feel?",
   "Hello! Give me a vibe, an occasion, or a budget and I'll pull pieces for you.",
 ];
 
 export const THANKS_REPLIES = [
-  "Anytime — let me know if you want another look.",
+  "Anytime. Let me know if you want another look.",
   "Of course. Happy to keep going if you want more options.",
   "You're welcome. I'm here if you need anything else.",
 ];
 
 export const IDENTITY_REPLIES = [
-  "I'm ZÉVON AI, your personal stylist. I can build a full outfit, compare two pieces, or recommend by mood, occasion, or budget — just tell me what you need.",
+  "I'm ZÉVON AI, your personal stylist. I can build a full outfit, compare two pieces, or recommend by mood, occasion, or budget. Just tell me what you need.",
   "I'm your stylist here at ZÉVON. Describe a vibe, an occasion, or a piece you already own, and I'll build around it.",
 ];
 
 export const FAREWELL_REPLIES = [
-  "Take care — come back anytime you need a look put together.",
+  "Take care, and come back anytime you need a look put together.",
   "See you. I'll be here when you're ready for the next fit.",
 ];
 
 export const OUTFIT_INTROS = [
   (moodLabel) => (moodLabel ? `For ${moodLabel.toLowerCase()}, I'd keep it sharp and intentional.` : "Here's a look I'd build for you."),
   (moodLabel) => (moodLabel ? `Here's a look I'd build around ${moodLabel.toLowerCase()}.` : "Here's a full look, put together."),
-  (moodLabel) => (moodLabel ? `${moodLabel} calls for something considered — here's the fit.` : "Here's the fit."),
+  (moodLabel) => (moodLabel ? `${moodLabel} calls for something considered. Here's the fit.` : "Here's the fit."),
 ];
 
 export const PRODUCT_INTROS = [
@@ -278,18 +278,18 @@ export const PRODUCT_INTROS = [
 ];
 
 export const NO_MATCH_INTROS = [
-  "I don't have a piece that matches that exactly yet — here's the closest thing in the collection.",
+  "I don't have a piece that matches that exactly yet. Here's the closest thing in the collection.",
   "Nothing's a perfect match for that, but here's what gets closest.",
 ];
 
-export const REFINEMENT_ACKS = ['Got it — adjusting.', 'Noted, let me pull something closer to that.', 'Understood — one moment.'];
+export const REFINEMENT_ACKS = ['Got it, adjusting.', 'Noted, let me pull something closer to that.', 'Understood, one moment.'];
 
 export const COMPLEMENT_INTROS = [
   (piece) => `Built around your ${piece}, here's a look that keeps the same energy.`,
   (piece) => `To go with your ${piece}, I'd add these.`,
 ];
 
-export const STRETCH_INTROS = ["You usually lean a certain way — here's something worth stepping outside that for."];
+export const STRETCH_INTROS = ["You usually lean a certain way, but here's something worth stepping outside that for."];
 
 export const OUTFIT_BUILDER_ASK_OCCASION = "What's the occasion?";
 export const OUTFIT_BUILDER_ASK_MOOD = "And what's the mood?";

@@ -426,7 +426,7 @@ function buildStretchResponse(state, products, styleDna) {
     const ranked = rankProducts(products, weightsFromMoods({}));
     const items = ranked.slice(0, 4).map((r) => r.product);
     return {
-      replyText: "You're new here, so I don't have a read on your style yet — here's a spread across the collection to start.",
+      replyText: "You're new here, so I don't have a read on your style yet. Here's a spread across the collection to start.",
       blocks: [{ type: 'products', items }],
       state: { ...state, lastShownProducts: items },
     };
@@ -494,7 +494,7 @@ export function processMessage({ message, products, state, styleDna }) {
       };
     }
     return {
-      replyText: "That's everything that matches so far — try a different mood, occasion, or budget and I'll pull more.",
+      replyText: "That's everything that matches so far. Try a different mood, occasion, or budget and I'll pull more.",
       blocks: [],
       state: currentState,
     };

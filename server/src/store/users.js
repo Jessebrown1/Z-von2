@@ -47,3 +47,7 @@ export async function getUserById(id) {
   const { rows } = await db.execute({ sql: 'SELECT * FROM users WHERE id = ?', args: [id] });
   return deserialize(rows[0]);
 }
+
+export async function updatePassword(userId, passwordHash) {
+  await db.execute({ sql: 'UPDATE users SET password_hash = ? WHERE id = ?', args: [passwordHash, userId] });
+}

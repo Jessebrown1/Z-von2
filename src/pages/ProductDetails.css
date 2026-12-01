@@ -210,10 +210,14 @@
 }
 
 .product-details-list li::before {
-  content: '—';
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--accent);
+  left: 2px;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .product-details-accordion-note {

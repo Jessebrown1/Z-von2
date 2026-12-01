@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 
 const SLOT_LABELS = { jacket: 'Jacket', top: 'Top', bottom: 'Bottom', accessory: 'Accessory' };
 
@@ -7,7 +7,7 @@ function MiniProduct({ product }) {
   if (!product) return null;
   return (
     <Link to={`/product/${product.slug}`} className="ai-mini-product">
-      <img src={product.images?.[0]} alt={product.name} />
+      <img src={optimizeImage(product.images?.[0], 200)} loading="lazy" decoding="async" alt={product.name} />
       <div>
         <p className="ai-mini-product-name">{product.name}</p>
         <p className="ai-mini-product-price">{formatPrice(product.price, product.currency)}</p>
@@ -52,7 +52,7 @@ export default function AIProductRecommendation({ block, onAddProduct, onAddLook
         </div>
         <div className="ai-outfit-footer">
           <span>
-            Complete Look — {formatPrice(block.total, block.currency)}
+            Complete Look: {formatPrice(block.total, block.currency)}
           </span>
           <button type="button" onClick={() => onAddLook(block.slots)} disabled={!isAuthenticated}>
             {isAuthenticated ? 'Add Entire Look' : 'Sign In to Add'}

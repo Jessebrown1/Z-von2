@@ -37,8 +37,10 @@ export async function renderGoogleButton(container, { clientId, onCredential }) 
     callback: (response) => onCredential(response.credential),
   });
 
+  // Match the site: black button on the dark theme, outlined on light.
+  const isLight = document.documentElement.dataset.theme === 'light';
   window.google.accounts.id.renderButton(container, {
-    theme: 'outline',
+    theme: isLight ? 'outline' : 'filled_black',
     size: 'large',
     shape: 'pill',
     text: 'continue_with',

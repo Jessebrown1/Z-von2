@@ -23,3 +23,15 @@ export function fetchCurrentUser() {
 export function fetchOrderHistory() {
   return apiRequest('/api/orders');
 }
+
+export function requestPasswordReset(email) {
+  return apiRequest('/api/auth/forgot-password', { method: 'POST', body: { email } });
+}
+
+export function checkResetToken(token) {
+  return apiRequest(`/api/auth/reset-password/${encodeURIComponent(token)}`);
+}
+
+export function resetPassword({ token, password }) {
+  return apiRequest('/api/auth/reset-password', { method: 'POST', body: { token, password } });
+}

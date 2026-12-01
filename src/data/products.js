@@ -7,13 +7,13 @@
   Until real photography is in, products fall back to the placeholder hero art.
 */
 
-const PLACEHOLDER_IMAGE = '/hero.png';
+const PLACEHOLDER_IMAGE = '/hero.jpg';
 
 export const collections = [
   {
     slug: 'fearless',
     name: 'The Fearless Collection',
-    description: 'No. 001 — the founding drop. 500 pieces, numbered, never repeated.',
+    description: 'Premium everyday streetwear: hoodies, tees, bottoms, outerwear and accessories.',
   },
 ];
 
@@ -27,15 +27,14 @@ export const products = [
     price: 3750,
     currency: 'GHS',
     isNew: true,
-    isLimited: true,
-    editionSize: 500,
+    isLimited: false,
+    editionSize: null,
     description:
       "Heavyweight fleece cut for movement, not silhouette. Garment-dyed for depth, finished with a gold foil mark that catches light at the seam.",
     details: [
       '480gsm brushed cotton fleece',
       'Garment-dyed, enzyme washed',
       'Foil-embossed ZÉVON mark',
-      'Made in limited batches of 500',
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: ['Black', 'Gold'],
@@ -50,15 +49,14 @@ export const products = [
     price: 1425,
     currency: 'GHS',
     isNew: false,
-    isLimited: true,
-    editionSize: 500,
+    isLimited: false,
+    editionSize: null,
     description:
       'A second-skin tee in triple-mercerized cotton. Cut close, hemmed heavy, built to outlast the season.',
     details: [
       '220gsm mercerized cotton',
       'Reinforced collar band',
       'Tonal woven label',
-      'Made in limited batches of 500',
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Black', 'Off-White'],
@@ -73,15 +71,14 @@ export const products = [
     price: 4800,
     currency: 'GHS',
     isNew: true,
-    isLimited: true,
-    editionSize: 500,
+    isLimited: false,
+    editionSize: null,
     description:
       'Utility cargo reworked in structured twill. Gold hardware, articulated knee, tapered from thigh to ankle.',
     details: [
       '14oz cotton twill',
       'Brushed-gold hardware',
       'Articulated knee construction',
-      'Made in limited batches of 500',
     ],
     sizes: ['28', '30', '32', '34', '36'],
     colors: ['Black'],
@@ -96,15 +93,14 @@ export const products = [
     price: 7200,
     currency: 'GHS',
     isNew: false,
-    isLimited: true,
-    editionSize: 250,
+    isLimited: false,
+    editionSize: null,
     description:
       'Bonded shell with a fully quilted lining. Storm flap, magnetic placket, one piece per two owners on average.',
     details: [
       'Bonded technical shell, DWR finish',
       'Quilted satin lining',
       'Magnetic storm placket',
-      'Made in limited batches of 250',
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: ['Black', 'Gunmetal'],
@@ -141,15 +137,13 @@ export const products = [
     price: 2700,
     currency: 'GHS',
     isNew: true,
-    isLimited: true,
-    editionSize: 500,
+    isLimited: false,
+    editionSize: null,
     description:
       'Cast in brass, finished in a warm gold plate. The ZÉVON mark, worn as a signature.',
     details: [
       'Brass base, 18k gold plate',
       'Hand-finished edges',
-      'Individually numbered',
-      'Made in limited batches of 500',
     ],
     sizes: ['6', '7', '8', '9', '10', '11'],
     colors: ['Gold'],

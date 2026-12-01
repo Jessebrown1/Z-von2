@@ -109,7 +109,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
             value={form.address}
             onChange={handleChange('address')}
             autoComplete="street-address"
-            placeholder="House/landmark, street, area — e.g. GhanaPost GPS or digital address"
+            placeholder="House or landmark, street, area, e.g. GhanaPost GPS or digital address"
           />
           {errors.address && <em>{errors.address}</em>}
         </label>
@@ -120,7 +120,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
             value={form.deliveryNote}
             onChange={handleChange('deliveryNote')}
             rows={3}
-            placeholder="Landmarks, gate color, best time to deliver — anything that helps the rider find you"
+            placeholder="Landmarks, gate color, best time to deliver. Anything that helps the rider find you"
           />
         </label>
       </section>
@@ -128,7 +128,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
       <section className="checkout-form-section">
         <h3>Payment</h3>
         <p className="checkout-payment-note">
-          Card details are entered on Paystack's own secure checkout — this site never sees or stores them.
+          Card details are entered on Paystack's own secure checkout. This site never sees or stores them.
         </p>
       </section>
 

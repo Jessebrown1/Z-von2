@@ -1,7 +1,6 @@
 .editorial-parallax {
   position: relative;
   background: var(--bg-surface);
-  padding-bottom: var(--space-10);
 }
 
 /* ---- Image + statement + product spotlight moment ---- */
@@ -12,7 +11,6 @@
   align-items: center;
   overflow: hidden;
   padding: var(--space-9) var(--gutter);
-  margin-bottom: var(--space-10);
 }
 
 .editorial-hero-bg {

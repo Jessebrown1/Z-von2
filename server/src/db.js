@@ -220,6 +220,22 @@ async function init() {
   await ensureColumn('products', 'fit', 'TEXT');
   await ensureColumn('products', 'weight_gsm', 'INTEGER');
   await ensureColumn('products', 'color_family', 'TEXT');
+  // Who a piece is for: 'men', 'women' or 'unisex'. Everything that existed
+  // before this column was menswear, so it backfills as 'men'.
+  await ensureColumn('products', 'gender', "TEXT NOT NULL DEFAULT 'men'");
+
+  // Forgot-password links. Only a SHA-256 hash of each token is stored, so a
+  // leaked database can't be used to reset anyone's password.
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS password_resets (
+      token_hash TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id),
+      expires_at TEXT NOT NULL,
+      used_at TEXT,
+      created_at TEXT NOT NULL
+    )
+  `);
+  await db.execute('CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(user_id)');
 
   // Limited pieces need a drop number to print on their certificate — backfill
   // anything created before this column existed with Drop 1.

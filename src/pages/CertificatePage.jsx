@@ -5,6 +5,7 @@ import { Button } from '../components/UI';
 import { useProducts } from '../context/ProductsContext';
 import { fetchCertificate } from '../utils/certificatesApi';
 import './CertificatePage.css';
+import { optimizeImage } from '../utils/helpers';
 
 function formatDropNumber(n) {
   return String(n).padStart(3, '0');
@@ -85,7 +86,7 @@ export default function CertificatePage() {
 
         {product?.images?.[0] && (
           <div className="certificate-image">
-            <img src={product.images[0]} alt={certificate.productName} />
+            <img src={optimizeImage(product.images[0], 800)} decoding="async" alt={certificate.productName} />
           </div>
         )}
 

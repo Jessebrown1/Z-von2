@@ -1,4 +1,4 @@
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 import './OrderSummary.css';
 
 // Kept in sync with the same constants in server/src/routes/payments.js,
@@ -23,7 +23,7 @@ export default function OrderSummary({ items, subtotal }) {
         {items.map((item) => (
           <li key={item.key}>
             <div className="order-summary-thumb">
-              <img src={item.image} alt={item.name} />
+              <img src={optimizeImage(item.image, 200)} loading="lazy" decoding="async" alt={item.name} />
               <span>{item.quantity}</span>
             </div>
             <div className="order-summary-item-info">

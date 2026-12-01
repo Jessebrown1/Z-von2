@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './ProductGallery.css';
+import { optimizeImage } from '../../utils/helpers';
 
 export default function ProductGallery({ images, productName }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -7,7 +8,7 @@ export default function ProductGallery({ images, productName }) {
   return (
     <div className="product-gallery">
       <div className="product-gallery-main">
-        <img src={images[activeIndex]} alt={`${productName} — view ${activeIndex + 1}`} />
+        <img src={optimizeImage(images[activeIndex], 1400)} decoding="async" alt={`${productName}, view ${activeIndex + 1}`} />
       </div>
 
       {images.length > 1 && (
@@ -21,7 +22,7 @@ export default function ProductGallery({ images, productName }) {
               className={`product-gallery-thumb ${index === activeIndex ? 'is-active' : ''}`}
               onClick={() => setActiveIndex(index)}
             >
-              <img src={src} alt={`${productName} thumbnail ${index + 1}`} />
+              <img src={optimizeImage(src, 200)} loading="lazy" decoding="async" alt={`${productName} thumbnail ${index + 1}`} />
             </button>
           ))}
         </div>

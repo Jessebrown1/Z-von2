@@ -1,0 +1,316 @@
+.story {
+  margin-top: var(--space-10);
+  border-top: var(--border-hairline);
+}
+
+.story-chapter {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.7fr) 2fr;
+  gap: var(--space-8);
+  padding: var(--space-9) 0;
+  border-bottom: var(--border-hairline);
+}
+
+/* ---- chapter label (sticks while you read the chapter) ---- */
+.story-label {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+  align-self: start;
+}
+
+.story-no {
+  display: block;
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.story-label h2 {
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.story-body {
+  max-width: 640px;
+}
+
+.story-lead {
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.story-text {
+  font-size: var(--fs-body-lg);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.story-text strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ---- fabric weight meter ---- */
+.story-meter {
+  margin: var(--space-6) 0 var(--space-6);
+}
+
+.story-meter-track {
+  position: relative;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--surface-subtle-border, rgba(255, 255, 255, 0.1));
+}
+
+.story-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent-bright));
+  transform-origin: left;
+}
+
+.story-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(201, 169, 97, 0.18);
+}
+
+.story-meter-dot span {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-primary);
+}
+
+.story-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.story-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.story-facts li {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+/* ---- fit scale ---- */
+.story-fit {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.story-fit-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.story-fit-step svg {
+  width: 100%;
+  max-width: 90px;
+}
+
+.story-fit-step path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.story-fit-step span {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.story-fit-step.is-active {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--glass-border-gold);
+  background: radial-gradient(circle at 50% 40%, rgba(201, 169, 97, 0.12), transparent 70%);
+}
+
+.story-fit-step.is-active path {
+  fill: rgba(201, 169, 97, 0.12);
+}
+
+/* ---- wear it with ---- */
+.story-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.story-pair {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: var(--border-hairline);
+  background: var(--surface-subtle, rgba(255, 255, 255, 0.02));
+  overflow: hidden;
+}
+
+.story-pair-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--space-5);
+  background: radial-gradient(circle at 50% 55%, rgba(201, 169, 97, 0.16), transparent 70%);
+}
+
+.story-pair-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: url(#pstage-clean);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.story-pair:hover .story-pair-media img {
+  transform: scale(1.05);
+}
+
+.story-pair-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+
+.story-pair-info a {
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.story-pair-info span {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.story-pair-add {
+  margin: auto var(--space-4) var(--space-4);
+  padding: 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-gold);
+  background: transparent;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.story-pair-add:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--color-black);
+}
+
+.story-pair-add.is-added {
+  border-color: var(--accent);
+  color: var(--accent);
+  cursor: default;
+}
+
+.story-addall {
+  margin-top: var(--space-5);
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  background: none;
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.story-addall:hover {
+  color: var(--accent);
+}
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+  .story-chapter {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-8) 0;
+  }
+
+  .story-label {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .story-pairs {
+    grid-template-columns: 1fr;
+  }
+
+  .story-pair {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .story-pair-media {
+    flex: 0 0 96px;
+    padding: var(--space-3);
+  }
+
+  .story-pair-info {
+    flex: 1;
+    padding: var(--space-3);
+  }
+
+  .story-pair-add {
+    margin: 0 var(--space-3) 0 0;
+    padding: 8px 14px;
+  }
+
+  .story-fit {
+    gap: var(--space-1);
+  }
+}

@@ -5,7 +5,7 @@ import { processMessage, createConversationState, getQuickPrompts } from './aiEn
 import AIMessage from './AIMessage';
 import AIOutfitBuilder from './AIOutfitBuilder';
 
-const GREETING = "I'm ZÉVON AI — your personal stylist. Tell me what you're looking for, or how you want to feel.";
+const GREETING = "I'm ZÉVON AI, your personal stylist. Tell me what you're looking for, or how you want to feel.";
 
 export default function AIChat({ products, styleDna, isOpen, pendingMessage, onConsumePendingMessage }) {
   const [messages, setMessages] = useState([{ role: 'ai', text: GREETING, blocks: [] }]);

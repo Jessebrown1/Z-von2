@@ -77,8 +77,13 @@ app.get('/api/health', (req, res) => {
 // stops anything that slips through from hanging the request forever.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err);
   if (res.headersSent) return;
+  // Malformed or oversized request bodies are the caller's mistake, not a
+  // server failure: answer 400/413 instead of logging a scary 500.
+  if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid request body' });
+  if (err?.type === 'entity.too.large') return res.status(413).json({ error: 'Request is too large' });
+  if (err?.message === 'Not allowed by CORS') return res.status(403).json({ error: 'Not allowed' });
+  console.error(err);
   res.status(500).json({ error: 'Internal server error' });
 });
 

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { moods } from '../../data/moods';
 import { useProducts } from '../../context/ProductsContext';
+import { optimizeImage } from '../../utils/helpers';
 
 /** The clearest photo of what a mood actually looks like — the piece in the catalog most tagged with it. */
 function pickMoodImage(products, tag) {
@@ -23,7 +24,7 @@ export default function MoodSelector({ onSelect }) {
     <div className="mood-selector">
       <p className="eyebrow">Shop By Mood</p>
       <h1 className="serif mood-selector-heading">What Are You Feeling?</h1>
-      <p className="mood-selector-sub">Not a category. A feeling — we'll find the pieces that match it.</p>
+      <p className="mood-selector-sub">Not a category. A feeling. We'll find the pieces that match it.</p>
 
       <div className="mood-grid">
         {moods.map((mood) => (
@@ -35,7 +36,7 @@ export default function MoodSelector({ onSelect }) {
             onClick={() => onSelect(mood)}
           >
             {moodImages[mood.tag] && (
-              <img className="mood-tile-image" src={moodImages[mood.tag]} alt="" aria-hidden="true" />
+              <img className="mood-tile-image" src={optimizeImage(moodImages[mood.tag], 600)} loading="lazy" decoding="async" alt="" aria-hidden="true" />
             )}
             <span className="mood-tile-scrim" aria-hidden="true" />
             <span className="mood-tile-label">{mood.label}</span>

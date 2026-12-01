@@ -97,7 +97,7 @@ router.post('/verify', express.json(), async (req, res) => {
       return res.status(402).json({ error: 'Payment was not successful', paystackStatus: tx.status });
     }
     if (tx.amount !== order.amount || tx.currency !== order.currency) {
-      return res.status(400).json({ error: 'Amount or currency mismatch — refusing to fulfill' });
+      return res.status(400).json({ error: 'Amount or currency mismatch. Refusing to fulfill.' });
     }
 
     await markOrderPaid(reference, tx);

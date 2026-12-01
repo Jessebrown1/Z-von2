@@ -2,7 +2,12 @@ import { useRef, useState } from 'react';
 import { createProduct, updateProduct, uploadImage } from '../../utils/adminApi';
 import './ProductForm.css';
 
-const CATEGORIES = ['Hoodies', 'T-Shirts', 'Bottoms', 'Outerwear', 'Accessories'];
+const CATEGORIES = ['Hoodies', 'T-Shirts', 'Tops', 'Dresses', 'Skirts', 'Bottoms', 'Outerwear', 'Accessories'];
+const GENDERS = [
+  { value: 'men', label: 'Men' },
+  { value: 'women', label: 'Women' },
+  { value: 'unisex', label: 'Unisex (both)' },
+];
 
 function toCsv(list) {
   return (list || []).join(', ');
@@ -19,6 +24,7 @@ function emptyForm() {
   return {
     name: '',
     category: CATEGORIES[0],
+    gender: 'men',
     price: '',
     description: '',
     details: '',
@@ -42,6 +48,7 @@ function productToForm(product) {
   return {
     name: product.name,
     category: product.category,
+    gender: product.gender || 'men',
     price: String(product.price),
     description: product.description || '',
     details: toCsv(product.details),
@@ -124,6 +131,7 @@ export default function ProductForm({ product, onSaved, onCancel }) {
     const payload = {
       name: form.name.trim(),
       category: form.category,
+      gender: form.gender,
       price: Number(form.price),
       description: form.description.trim(),
       details: fromCsv(form.details),
@@ -173,13 +181,24 @@ export default function ProductForm({ product, onSaved, onCancel }) {
             <input value={form.name} onChange={handleChange('name')} required />
           </label>
 
-          <div className="admin-field-row">
+          <div className="admin-field-row admin-field-row--3">
             <label className="admin-field">
               <span>Category</span>
               <select value={form.category} onChange={handleChange('category')}>
-                {CATEGORIES.map((c) => (
+                {/* keep any older custom category selectable when editing */}
+                {[...new Set([...CATEGORIES, form.category])].map((c) => (
                   <option key={c} value={c}>
                     {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="admin-field">
+              <span>For</span>
+              <select value={form.gender} onChange={handleChange('gender')}>
+                {GENDERS.map((g) => (
+                  <option key={g.value} value={g.value}>
+                    {g.label}
                   </option>
                 ))}
               </select>

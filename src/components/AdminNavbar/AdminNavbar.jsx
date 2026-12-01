@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from '../ThemeToggle';
+import { useScrollLock } from '../../hooks/animationHooks';
 import './AdminNavbar.css';
 
 const ADMIN_TABS = [
@@ -24,12 +25,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const accountRef = useRef(null);
 
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMenuOpen]);
+  useScrollLock(isMenuOpen);
 
   useEffect(() => {
     const onClickOutside = (e) => {

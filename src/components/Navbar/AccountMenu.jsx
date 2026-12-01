@@ -68,9 +68,6 @@ export default function AccountMenu() {
             <Link to="/account/wishlist" onClick={() => setIsOpen(false)}>
               Wishlist
             </Link>
-            <Link to="/account/certificates" onClick={() => setIsOpen(false)}>
-              Certificates
-            </Link>
             <Link to="/account/style-dna" onClick={() => setIsOpen(false)}>
               Your ZÉVON DNA
             </Link>

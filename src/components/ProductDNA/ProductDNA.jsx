@@ -12,7 +12,8 @@ function explainWeight(gsm, silhouette) {
   if (!gsm) return null;
   const tier = gsm >= 400 ? 'Heavyweight' : gsm >= 250 ? 'Midweight' : 'Lightweight';
   const silhouetteLabel = silhouette ? capitalize(silhouette).toLowerCase() : 'considered';
-  return `${gsm} GSM — ${tier.toLowerCase()} construction designed for a ${silhouetteLabel} silhouette.`;
+  const article = /^[aeiou]/i.test(silhouetteLabel) ? 'an' : 'a';
+  return `${gsm} GSM, ${tier.toLowerCase()} construction designed for ${article} ${silhouetteLabel} silhouette.`;
 }
 
 /** Presents a product's material/fit/production facts as "DNA" rather than a spec sheet — scroll-revealed, one field at a time. */
@@ -29,8 +30,6 @@ export default function ProductDNA({ product }) {
     !isAccessory && { label: 'Fit', value: capitalize(product.fit) },
     !isAccessory && { label: 'Silhouette', value: capitalize(product.silhouette) },
     { label: 'Color', value: product.colors?.[0] },
-    { label: 'Drop', value: String(product.dropNumber || 1).padStart(3, '0') },
-    { label: 'Production', value: product.editionSize ? `${product.editionSize} pieces` : 'Open production' },
   ].filter((metric) => metric && metric.value);
 
   const weightExplainer = explainWeight(product.weightGsm, product.silhouette);

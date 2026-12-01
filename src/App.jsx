@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -15,20 +15,27 @@ import { WishlistProvider } from './context/WishlistContext';
 import { ZevonAIProvider } from './context/ZevonAIContext';
 import { useLenis, scrollToTop, ScrollTrigger } from './hooks/animationHooks';
 import Home from './pages/Home';
-import Collection from './pages/Collection';
-import ProductDetails from './pages/ProductDetails';
-import CartPage from './pages/CartPage';
-import CheckoutPage from './pages/CheckoutPage';
-import LoginPage from './pages/LoginPage';
-import SignupPage from './pages/SignupPage';
-import OrderHistoryPage from './pages/OrderHistoryPage';
-import AdminPage from './pages/AdminPage';
-import CertificatePage from './pages/CertificatePage';
-import CertificatesPage from './pages/CertificatesPage';
-import LimitedEditionPage from './pages/LimitedEditionPage';
-import MoodShopPage from './pages/MoodShopPage';
-import WishlistPage from './pages/WishlistPage';
-import StyleDNAPage from './pages/StyleDNAPage';
+
+// Every route except the landing page is split into its own chunk, so the
+// first visit only downloads what the home page needs.
+const Collection = lazy(() => import('./pages/Collection'));
+const ProductDetails = lazy(() => import('./pages/ProductDetails'));
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const SignupPage = lazy(() => import('./pages/SignupPage'));
+const OrderHistoryPage = lazy(() => import('./pages/OrderHistoryPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const CertificatePage = lazy(() => import('./pages/CertificatePage'));
+const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
+const MoodShopPage = lazy(() => import('./pages/MoodShopPage'));
+const WishlistPage = lazy(() => import('./pages/WishlistPage'));
+const StyleDNAPage = lazy(() => import('./pages/StyleDNAPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const LimitedEditionPage = lazy(() => import('./pages/LimitedEditionPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 import ZevonAI from './components/ZevonAI';
 
 function RouteChangeHandler() {
@@ -71,6 +78,7 @@ export default function App() {
                 <RouteChangeHandler />
 
                 <main>
+                  <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/collection" element={<Collection />} />
@@ -103,6 +111,17 @@ export default function App() {
                         </GuestRoute>
                       }
                     />
+                    <Route
+                      path="/forgot-password"
+                      element={
+                        <GuestRoute>
+                          <ForgotPasswordPage />
+                        </GuestRoute>
+                      }
+                    />
+                    <Route path="/reset-password" element={<ResetPasswordPage />} />
+                    <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+                    <Route path="/terms" element={<LegalPage kind="terms" />} />
                     <Route
                       path="/account/orders"
                       element={
@@ -143,7 +162,9 @@ export default function App() {
                         </AdminRoute>
                       }
                     />
+                    <Route path="*" element={<NotFoundPage />} />
                   </Routes>
+                  </Suspense>
                 </main>
 
                 {!isAdminRoute && <Footer />}

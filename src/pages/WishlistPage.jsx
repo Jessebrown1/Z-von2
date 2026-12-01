@@ -23,7 +23,7 @@ export default function WishlistPage() {
     return (
       <div className="wishlist-page wishlist-page--empty">
         <h1 className="serif">Wishlist</h1>
-        <p>Nothing saved yet — tap the heart on any piece to keep it here.</p>
+        <p>Nothing saved yet. Tap the heart on any piece to keep it here.</p>
         <Button to="/collection" variant="solid">
           Browse the Collection
         </Button>

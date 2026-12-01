@@ -135,7 +135,7 @@ export default function AdminOverview() {
       <div className="admin-overview-panel glass">
         <h3 className="serif">Sales Trend</h3>
         {stats.trend.length === 0 ? (
-          <p className="admin-empty">No sales yet — revenue appears here once orders are paid.</p>
+          <p className="admin-empty">No sales yet. Revenue appears here once orders are paid.</p>
         ) : (
           <div className="admin-trend-chart">
             {stats.trend.map((point) => (

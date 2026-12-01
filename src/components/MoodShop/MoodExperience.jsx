@@ -38,7 +38,7 @@ export default function MoodExperience({ mood, onChangeMood }) {
           ))}
         </div>
       ) : (
-        <p className="mood-experience-empty">Nothing tagged for this mood yet — check back soon.</p>
+        <p className="mood-experience-empty">Nothing tagged for this mood yet. Check back soon.</p>
       )}
     </div>
   );

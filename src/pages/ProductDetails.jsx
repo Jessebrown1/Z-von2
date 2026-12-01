@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import ProductGallery from '../components/ProductGallery';
+import ProductStage from '../components/ProductStage/ProductStage';
+import { canTryOn } from '../components/TryOn/poseFit';
 import ProductCard from '../components/ProductCard';
 import ProductDNA from '../components/ProductDNA/ProductDNA';
+import ProductStory from '../components/ProductStory/ProductStory';
 import { Accordion, Button, QuantityStepper, SelectorGroup } from '../components/UI';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -14,6 +16,9 @@ import { SIZE_GUIDE_ROWS } from '../data/sizeGuide';
 import { gsap, useGsapContext } from '../hooks/animationHooks';
 import './ProductDetails.css';
 
+// The try-on mirror (and its body-tracking library) only loads when opened.
+const TryOn = lazy(() => import('../components/TryOn/TryOn'));
+
 export default function ProductDetails() {
   const { slug } = useParams();
   const { getProductBySlug, getRelatedProducts, isLoading } = useProducts();
@@ -23,6 +28,7 @@ export default function ProductDetails() {
   const [color, setColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+  const [tryOnOpen, setTryOnOpen] = useState(false);
   const { addItem } = useCart();
   const { isAuthenticated } = useAuth();
   const { isWishlisted, toggle: toggleWishlist } = useWishlist();
@@ -63,9 +69,6 @@ export default function ProductDetails() {
   if (!product) return <Navigate to="/collection" replace />;
 
   const related = getRelatedProducts(product);
-  const hasStockCount = product.isLimited && Number.isFinite(product.remaining) && product.editionSize;
-  const stockRatio = hasStockCount ? product.remaining / product.editionSize : null;
-  const isLowStock = hasStockCount && stockRatio <= 0.2;
   const isAccessory = product.category === 'Accessories';
 
   const handleAddToCart = () => {
@@ -82,42 +85,19 @@ export default function ProductDetails() {
     <div className="product-details-page" ref={pageRef}>
       <div className="product-details">
         <div className="product-details-gallery-col product-details-reveal">
-          <ProductGallery images={product.images} productName={product.name} />
+          <ProductStage
+            images={product.images}
+            productName={product.name}
+            onTryOn={canTryOn(product) ? () => setTryOnOpen(true) : undefined}
+          />
         </div>
 
         <div className="product-details-info">
           <p className="eyebrow product-details-reveal">
             {product.category}
-            {product.dropNumber && <span className="product-details-drop"> · Drop No. {String(product.dropNumber).padStart(3, '0')}</span>}
           </p>
           <h1 className="serif product-details-reveal">{product.name}</h1>
           <p className="product-details-price product-details-reveal">{formatPrice(product.price, product.currency)}</p>
-
-          {product.isLimited && (
-            <div className="product-details-scarcity product-details-reveal">
-              <div className="product-details-scarcity-top">
-                <span className="product-details-edition">Limited Edition — {product.editionSize} Pieces</span>
-                {hasStockCount && (
-                  <span className={`product-details-stock-count ${isLowStock ? 'is-low' : ''}`}>
-                    {product.remaining > 0
-                      ? `${product.remaining} of ${product.editionSize} remaining`
-                      : 'Sold out'}
-                  </span>
-                )}
-              </div>
-              {hasStockCount && (
-                <div className="product-details-stock-bar">
-                  <div
-                    className={`product-details-stock-fill ${isLowStock ? 'is-low' : ''}`}
-                    style={{ width: `${Math.max(4, stockRatio * 100)}%` }}
-                  />
-                </div>
-              )}
-              {isLowStock && product.remaining > 0 && (
-                <p className="product-details-urgency">Selling fast — once these are gone, this drop won't return.</p>
-              )}
-            </div>
-          )}
 
           <p className="product-details-description product-details-reveal">{product.description}</p>
 
@@ -199,15 +179,15 @@ export default function ProductDetails() {
             <Accordion title="Shipping & Returns">
               <div className="product-details-shipping">
                 <p>
-                  <strong>Ghana:</strong> 2–4 business days. Free on orders over GHS 800.
+                  <strong>Ghana:</strong> 2 to 4 business days. Free on orders over GHS 800.
                 </p>
                 <p>
-                  <strong>International:</strong> 7–14 business days, customs and duties are the recipient's
+                  <strong>International:</strong> 7 to 14 business days. Customs and duties are the recipient's
                   responsibility.
                 </p>
                 <p>
                   <strong>Returns:</strong> Unworn pieces in original packaging may be returned within 14 days of
-                  delivery. Limited-edition pieces are final sale.
+                  delivery.
                 </p>
               </div>
             </Accordion>
@@ -216,6 +196,8 @@ export default function ProductDetails() {
       </div>
 
       <ProductDNA product={product} />
+
+      <ProductStory product={product} />
 
       {related.length > 0 && (
         <section className="product-details-related">
@@ -226,6 +208,12 @@ export default function ProductDetails() {
             ))}
           </div>
         </section>
+      )}
+
+      {tryOnOpen && (
+        <Suspense fallback={null}>
+          <TryOn product={product} onClose={() => setTryOnOpen(false)} />
+        </Suspense>
       )}
 
       <Link to="/collection" className="product-details-back">

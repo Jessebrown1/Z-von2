@@ -80,6 +80,10 @@
   gap: var(--space-4);
 }
 
+.admin-field-row--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
 .admin-field-row--checks {
   align-items: center;
 }

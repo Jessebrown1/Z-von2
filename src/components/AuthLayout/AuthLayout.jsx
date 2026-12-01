@@ -73,7 +73,7 @@ export default function AuthLayout({ eyebrow, title, children }) {
         <span className="auth-frag auth-frag-1" aria-hidden="true" />
         <span className="auth-frag auth-frag-2" aria-hidden="true" />
         <span className="auth-frag auth-frag-3 metallic-gold-text" aria-hidden="true">
-          No. 001
+          Streetwear
         </span>
 
         <div className="auth-brand-content">

@@ -2,7 +2,8 @@
   position: relative;
   max-width: var(--max-content-width);
   margin: var(--space-10) auto 0;
-  padding: var(--space-9) var(--gutter);
+  /* the product page already adds the side gutter, so only a modest inset here */
+  padding: var(--space-9) clamp(0px, 2vw, var(--space-6));
   border-top: var(--border-hairline);
   background-image: radial-gradient(rgba(201, 169, 97, 0.14) 1px, transparent 1px);
   background-size: 22px 22px;
@@ -13,6 +14,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: var(--space-4);
   margin-bottom: var(--space-8);
 }
 
@@ -21,11 +23,13 @@
   font-size: 15px;
   letter-spacing: var(--tracking-wide);
   color: var(--accent-dim);
+  white-space: nowrap;
 }
 
+/* fills the row evenly whether a product has 3, 4 or 5 facts */
 .dna-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: var(--space-7) var(--space-6);
 }
 
@@ -33,6 +37,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .dna-metric-label {
@@ -44,9 +49,10 @@
 
 .dna-metric-value {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: clamp(18px, 1.6vw, 22px);
   color: var(--text-primary);
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .dna-metric-line {
@@ -71,20 +77,64 @@
   line-height: 1.6;
 }
 
-@media (max-width: 1024px) {
+/* the story chapters follow straight on, so no double gap or double rule */
+.product-dna + .story {
+  margin-top: 0;
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 900px) {
+  .product-dna {
+    margin-top: var(--space-9);
+    padding: var(--space-8) 0;
+  }
+
+  .product-dna-header {
+    margin-bottom: var(--space-7);
+  }
+
   .dna-metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
   }
 }
 
-@media (max-width: 480px) {
+/* ---- Phone ---- */
+@media (max-width: 600px) {
+  .product-dna {
+    margin-top: var(--space-8);
+    padding: var(--space-7) 0;
+  }
+
+  .product-dna-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .dna-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .dna-metric-value {
+    font-size: 17px;
+  }
+
+  .product-dna-callout {
+    max-width: none;
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+  }
+}
+
+/* very narrow phones: one fact per row */
+@media (max-width: 360px) {
+  .dna-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
   .product-dna-header {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
-  }
-
-  .dna-metrics-grid {
-    grid-template-columns: 1fr;
   }
 }

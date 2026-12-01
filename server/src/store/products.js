@@ -1,4 +1,12 @@
 import { db } from '../db.js';
+import { invalidateCatalogCache } from '../services/catalogCache.js';
+
+export const GENDERS = ['men', 'women', 'unisex'];
+
+function normalizeGender(value, fallback = 'men') {
+  const v = String(value || '').toLowerCase();
+  return GENDERS.includes(v) ? v : fallback;
+}
 
 function deserialize(row) {
   if (!row) return null;
@@ -8,6 +16,7 @@ function deserialize(row) {
     name: row.name,
     collection: row.collection,
     category: row.category,
+    gender: normalizeGender(row.gender),
     price: row.price,
     currency: row.currency,
     isNew: Boolean(row.is_new),
@@ -56,6 +65,7 @@ export async function getProductById(id) {
 }
 
 export async function createProduct(input) {
+  invalidateCatalogCache();
   const now = new Date().toISOString();
   const slug = input.slug?.trim() || slugify(input.name);
   const id = `zevon-${slug}`;
@@ -63,11 +73,11 @@ export async function createProduct(input) {
   await db.execute({
     sql: `
       INSERT INTO products (
-        id, slug, name, collection, category, price, currency, is_new, is_limited,
+        id, slug, name, collection, category, gender, price, currency, is_new, is_limited,
         edition_size, drop_number, mood_tags, occasion_tags, silhouette, fit, weight_gsm, color_family,
         description, details, sizes, colors, images, created_at, updated_at
       ) VALUES (
-        @id, @slug, @name, @collection, @category, @price, @currency, @isNew, @isLimited,
+        @id, @slug, @name, @collection, @category, @gender, @price, @currency, @isNew, @isLimited,
         @editionSize, @dropNumber, @moodTags, @occasionTags, @silhouette, @fit, @weightGsm, @colorFamily,
         @description, @details, @sizes, @colors, @images, @createdAt, @updatedAt
       )
@@ -78,6 +88,7 @@ export async function createProduct(input) {
       name: input.name,
       collection: input.collection || 'fearless',
       category: input.category,
+      gender: normalizeGender(input.gender),
       price: Math.round(Number(input.price)),
       currency: input.currency || 'GHS',
       isNew: input.isNew ? 1 : 0,
@@ -104,13 +115,14 @@ export async function createProduct(input) {
 }
 
 export async function updateProduct(id, input) {
+  invalidateCatalogCache();
   const existing = await getProductById(id);
   if (!existing) return null;
 
   await db.execute({
     sql: `
       UPDATE products SET
-        slug = @slug, name = @name, collection = @collection, category = @category,
+        slug = @slug, name = @name, collection = @collection, category = @category, gender = @gender,
         price = @price, currency = @currency, is_new = @isNew, is_limited = @isLimited,
         edition_size = @editionSize, drop_number = @dropNumber,
         mood_tags = @moodTags, occasion_tags = @occasionTags, silhouette = @silhouette,
@@ -125,6 +137,7 @@ export async function updateProduct(id, input) {
       name: input.name ?? existing.name,
       collection: input.collection ?? existing.collection,
       category: input.category ?? existing.category,
+      gender: normalizeGender(input.gender, existing.gender),
       price: input.price != null ? Math.round(Number(input.price)) : existing.price,
       currency: input.currency ?? existing.currency,
       isNew: input.isNew != null ? (input.isNew ? 1 : 0) : existing.isNew ? 1 : 0,
@@ -151,6 +164,7 @@ export async function updateProduct(id, input) {
 }
 
 export async function deleteProduct(id) {
+  invalidateCatalogCache();
   const result = await db.execute({ sql: 'DELETE FROM products WHERE id = ?', args: [id] });
   return result.rowsAffected > 0;
 }

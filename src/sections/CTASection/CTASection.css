@@ -1,98 +1,172 @@
-.cta-section {
+/* "Why ZÉVON" — store promises strip before the footer. */
+.promise-section {
+  position: relative;
   background: var(--bg-surface);
+  padding: var(--space-10) var(--gutter);
 }
 
-/* Edition */
-.edition {
-  position: relative;
-  height: 100vh;
-  display: flex;
-  align-items: center;
+.promise-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 380px);
+  grid-template-areas:
+    'eyebrow eyebrow'
+    'title intro';
+  align-items: end;
+  column-gap: var(--space-8);
+  max-width: var(--max-content-width);
+  margin: 0 auto var(--space-9);
 }
 
-.edition-image {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.promise-head .eyebrow {
+  grid-area: eyebrow;
+  margin-bottom: var(--space-4);
 }
 
-.edition-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  opacity: 0.5;
-  filter: grayscale(0.3) brightness(0.55);
-}
-
-.edition-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  text-align: center;
-}
-
-.edition-panel {
-  width: fit-content;
-  max-width: 90vw;
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-9);
-  border-radius: var(--radius-md);
-}
-
-.edition-eyebrow {
-  margin-bottom: var(--space-5);
-}
-
-.edition-content h2 {
+.promise-head h2 {
+  grid-area: title;
   font-weight: 400;
-  font-size: var(--fs-h1);
+  font-size: clamp(38px, 4.6vw, 68px);
+  line-height: 1;
   color: var(--text-primary);
-  line-height: 1.05;
 }
 
-.edition-count {
-  margin-top: var(--space-6);
-  font-size: var(--fs-small);
-  letter-spacing: var(--tracking-wide);
+.promise-head h2 em {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.promise-intro {
+  grid-area: intro;
+  font-size: var(--fs-body);
+  line-height: 1.7;
   color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
-.edition-count span {
-  color: var(--accent-bright);
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-hairline);
 }
 
-/* Final CTA */
-.cta {
-  height: 100vh;
-  display: flex;
+.promise-item {
+  padding: var(--space-7) var(--space-6) var(--space-6) 0;
+}
+
+.promise-item + .promise-item {
+  padding-left: var(--space-6);
+  border-left: var(--border-hairline);
+}
+
+.promise-icon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at 50% 30%, var(--bg-primary) 0%, var(--bg-surface) 70%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border-gold);
+  color: var(--accent);
+  margin-bottom: var(--space-5);
+  transition: background var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
 }
 
-.cta-inner {
-  text-align: center;
-  padding: var(--space-9) var(--space-10);
-  border-radius: var(--radius-md);
+.promise-item:hover .promise-icon {
+  background: var(--accent);
+  color: var(--color-black);
 }
 
-@media (max-width: 720px) {
-  .edition-panel,
-  .cta-inner {
-    padding: var(--space-7) var(--space-6);
+.promise-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.promise-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.promise-detail {
+  margin-top: var(--space-3);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promise-item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .promise-item:nth-child(n + 3) {
+    border-top: var(--border-hairline);
   }
 }
 
-.cta-eyebrow {
-  margin-bottom: var(--space-5);
-}
+@media (max-width: 640px) {
+  .promise-section {
+    padding: var(--space-9) 16px;
+  }
 
-.cta-inner h2 {
-  font-weight: 400;
-  font-size: var(--fs-h1);
-  color: var(--text-primary);
-  line-height: 1.05;
-  margin-bottom: var(--space-8);
+  .promise-head {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'eyebrow'
+      'title'
+      'intro';
+    row-gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+
+  .promise-head .eyebrow {
+    margin-bottom: 0;
+  }
+
+  .promise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promise-item,
+  .promise-item + .promise-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    column-gap: var(--space-4);
+    padding: var(--space-5) 0;
+    border-left: 0;
+  }
+
+  .promise-item + .promise-item {
+    border-top: var(--border-hairline);
+  }
+
+  .promise-icon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .promise-title {
+    font-size: 21px;
+    align-self: end;
+  }
+
+  .promise-detail {
+    margin-top: var(--space-1);
+  }
 }

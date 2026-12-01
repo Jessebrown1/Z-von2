@@ -4,6 +4,7 @@ import { Button } from '../components/UI';
 import { useProducts } from '../context/ProductsContext';
 import { fetchMyCertificates } from '../utils/certificatesApi';
 import './CertificatesPage.css';
+import { optimizeImage } from '../utils/helpers';
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -42,7 +43,7 @@ export default function CertificatesPage() {
     return (
       <div className="certificates-page certificates-page--empty">
         <h1 className="serif">Certificates</h1>
-        <p>No certificates yet — collect a limited-edition piece to receive one.</p>
+        <p>No certificates yet.</p>
         <Button to="/limited-edition" variant="solid">
           Shop Limited Edition
         </Button>
@@ -63,7 +64,7 @@ export default function CertificatesPage() {
               <Link to={`/certificate/${cert.id}`} className="certificate-tile glass">
                 {product?.images?.[0] && (
                   <div className="certificate-tile-image">
-                    <img src={product.images[0]} alt={cert.productName} />
+                    <img src={optimizeImage(product.images[0], 400)} loading="lazy" decoding="async" alt={cert.productName} />
                   </div>
                 )}
                 <div className="certificate-tile-info">

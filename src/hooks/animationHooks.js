@@ -40,6 +40,43 @@ export function scrollToTop(immediate = true) {
   else window.scrollTo(0, 0);
 }
 
+/** Smooth-scrolls the page to an absolute Y position (through Lenis when active). */
+export function scrollToY(y) {
+  if (lenisInstance) lenisInstance.scrollTo(y);
+  else window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+// ---- Shared page scroll lock ----
+// Menus, drawers and full-screen viewers all need to stop the page behind
+// them from scrolling. Counting the locks means one closing can't unlock the
+// page while another is still open, and nothing can leave it stuck.
+let scrollLocks = 0;
+
+export function lockScroll() {
+  scrollLocks += 1;
+  if (scrollLocks === 1) {
+    document.body.style.overflow = 'hidden';
+    lenisInstance?.stop();
+  }
+}
+
+export function unlockScroll() {
+  scrollLocks = Math.max(0, scrollLocks - 1);
+  if (scrollLocks === 0) {
+    document.body.style.overflow = '';
+    lenisInstance?.start();
+  }
+}
+
+/** Locks page scrolling while `active` is true. */
+export function useScrollLock(active) {
+  useEffect(() => {
+    if (!active) return undefined;
+    lockScroll();
+    return unlockScroll;
+  }, [active]);
+}
+
 const MOBILE_BREAKPOINT = 768;
 
 /** Tracks whether the viewport is at/under the given breakpoint (default 768px). */

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 import { useWishlist } from '../../context/WishlistContext';
 import { useAuth } from '../../context/AuthContext';
 import './ProductCard.css';
@@ -19,12 +19,11 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/product/${product.slug}`} className="product-card">
       <div className="product-card-media">
-        <img src={primaryImage} alt={product.name} className="product-card-img product-card-img--primary" />
+        <img src={optimizeImage(primaryImage, 800)} alt={product.name} loading="lazy" decoding="async" className="product-card-img product-card-img--primary" />
         {hoverImage && (
-          <img src={hoverImage} alt="" aria-hidden="true" className="product-card-img product-card-img--hover" />
+          <img src={optimizeImage(hoverImage, 800)} loading="lazy" decoding="async" alt="" aria-hidden="true" className="product-card-img product-card-img--hover" />
         )}
         {product.isNew && <span className="product-card-badge">New</span>}
-        {product.isLimited && <span className="product-card-badge product-card-badge--limited">Limited</span>}
         {isAuthenticated && (
           <button
             type="button"

@@ -1,4 +1,5 @@
 import { db } from '../db.js';
+import { invalidateCatalogCache } from '../services/catalogCache.js';
 import { getProductById } from './products.js';
 import { getUserById } from './users.js';
 import { issueCertificate } from './certificates.js';
@@ -85,6 +86,7 @@ async function issueCertificatesForOrder(order) {
 }
 
 export async function markOrderPaid(reference, paystackData) {
+  invalidateCatalogCache();
   const existing = await getOrder(reference);
   if (!existing) return null;
   // Both the verify route and the webhook can call this for the same order —
@@ -134,6 +136,7 @@ export async function getSoldCounts() {
 }
 
 export async function setOrderStatus(reference, status, note) {
+  invalidateCatalogCache();
   if (!ORDER_STATUSES.includes(status)) throw new Error(`Invalid status: ${status}`);
   const existing = await getOrder(reference);
   if (!existing) return null;

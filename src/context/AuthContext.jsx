@@ -5,6 +5,7 @@ import {
   loginWithGoogle as loginWithGoogleRequest,
   logout as logoutRequest,
   fetchCurrentUser,
+  resetPassword as resetPasswordRequest,
 } from '../utils/authApi';
 import { setToken, clearToken } from '../utils/authToken';
 
@@ -40,6 +41,13 @@ export function AuthProvider({ children }) {
       },
       loginWithGoogle: async (credential) => {
         const { user, token } = await loginWithGoogleRequest(credential);
+        setToken(token);
+        setUser(user);
+        return user;
+      },
+      // Sets the new password and signs the user straight in.
+      resetPassword: async (payload) => {
+        const { user, token } = await resetPasswordRequest(payload);
         setToken(token);
         setUser(user);
         return user;

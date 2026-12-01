@@ -1,7 +1,46 @@
 .collection-page {
   padding: calc(var(--nav-height) + var(--space-8)) var(--gutter) var(--space-10);
   min-height: 100vh;
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
+}
+
+.collection-header-sub {
+  animation: collection-fade-up 0.7s var(--ease-out-soft) both;
+}
+
+@keyframes collection-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Cards rearranging ---- */
+.collection-grid-item {
+  animation: collection-card-in 0.7s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes collection-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-grid-item,
+  .collection-header-sub {
+    animation: none;
+  }
 }
 
 .collection-header {
@@ -23,6 +62,51 @@
   margin-top: var(--space-4);
   color: var(--text-secondary);
   font-size: var(--fs-body);
+}
+
+/* All / Women / Men switch — sits above the category filters */
+.collection-departments {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-7);
+  margin: calc(var(--space-8) * -0.5) 0 var(--space-7);
+}
+
+.collection-department {
+  position: relative;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.collection-department::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.collection-department:hover {
+  color: var(--text-primary);
+}
+
+.collection-department.is-active {
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.collection-department.is-active::after {
+  transform: scaleX(1);
 }
 
 .collection-controls {

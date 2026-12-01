@@ -22,7 +22,7 @@ export default function StyleDNA() {
         <p className="eyebrow">Your ZÉVON DNA</p>
         <h1 className="serif">Not Enough Signal Yet</h1>
         <p>
-          Browse a few pieces, save something to your wishlist, or pick a mood — your Style DNA builds itself from
+          Browse a few pieces, save something to your wishlist, or pick a mood. Your Style DNA builds itself from
           what you actually respond to.
         </p>
         <Button to="/mood" variant="solid">

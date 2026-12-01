@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 import './CartLineItem.css';
 
 export default function CartLineItem({ item, onUpdateQuantity, onRemove, compact = false }) {
   return (
     <div className={`cart-line ${compact ? 'cart-line--compact' : ''}`}>
       <Link to={`/product/${item.slug}`} className="cart-line-image">
-        <img src={item.image} alt={item.name} />
+        <img src={optimizeImage(item.image, 300)} loading="lazy" decoding="async" alt={item.name} />
       </Link>
 
       <div className="cart-line-info">

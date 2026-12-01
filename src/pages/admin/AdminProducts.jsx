@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useProducts } from '../../context/ProductsContext';
-import { formatPrice } from '../../utils/helpers';
+import { formatPrice, optimizeImage } from '../../utils/helpers';
 import { deleteProduct } from '../../utils/adminApi';
 import ProductForm from './ProductForm';
 import './AdminProducts.css';
@@ -81,7 +81,7 @@ export default function AdminProducts() {
           {visibleProducts.map((product) => (
             <div className="admin-product-card glass" key={product.id}>
               <div className="admin-product-thumb">
-                <img src={product.images[0] || '/hero.png'} alt={product.name} />
+                <img src={optimizeImage(product.images[0] || '/hero.jpg', 200)} loading="lazy" decoding="async" alt={product.name} />
               </div>
               <div className="admin-product-info">
                 <p className="admin-product-name">{product.name}</p>

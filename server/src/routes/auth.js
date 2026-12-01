@@ -3,7 +3,9 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { OAuth2Client } from 'google-auth-library';
-import { createUser, getUserByEmail, getUserById, toPublicUser } from '../store/users.js';
+import { createUser, getUserByEmail, getUserById, toPublicUser, updatePassword } from '../store/users.js';
+import { createResetToken, consumeResetToken, isResetTokenValid, TOKEN_TTL_MINUTES } from '../store/passwordResets.js';
+import { sendEmail } from '../services/email.js';
 import { requireAuth, signSession, setSessionCookie, clearSessionCookie } from '../middleware/auth.js';
 
 const router = Router();
@@ -101,6 +103,121 @@ router.post('/google', express.json(), async (req, res) => {
     res.json({ user: toPublicUser(user), token });
   } catch (err) {
     res.status(401).json({ error: 'Could not verify Google sign-in' });
+  }
+});
+
+// ---- Forgot / reset password ----
+
+const isProduction = process.env.NODE_ENV === 'production';
+
+// Small in-memory limiter so the endpoint can't be used to spam inboxes.
+const resetRequests = new Map(); // key -> [timestamps]
+function tooManyRequests(key, limit, windowMs) {
+  const now = Date.now();
+  const recent = (resetRequests.get(key) || []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  resetRequests.set(key, recent);
+  return recent.length > limit;
+}
+
+/** Where the reset link should point: the site the request came from, if it's one of ours. */
+function frontendBase(req) {
+  const allowed = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  const origin = req.get('origin');
+  if (origin && (allowed.includes(origin) || (!isProduction && /^http:\/\/localhost:\d+$/.test(origin)))) {
+    return origin;
+  }
+  return allowed[0];
+}
+
+function resetEmail(firstName, link) {
+  const name = firstName ? ` ${firstName}` : '';
+  const text = [
+    `Hi${name},`,
+    '',
+    'We received a request to reset the password for your ZÉVON account.',
+    `Use this link to choose a new password. It works once and expires in ${TOKEN_TTL_MINUTES} minutes:`,
+    '',
+    link,
+    '',
+    "If you didn't ask for this, you can ignore this email. Your password won't change.",
+    '',
+    'ZÉVON',
+  ].join('\n');
+
+  const html = `
+  <div style="background:#0a0a0a;padding:40px 16px;font-family:Helvetica,Arial,sans-serif;color:#e9e5dd">
+    <div style="max-width:480px;margin:0 auto;background:#111110;border:1px solid #3a3220;border-radius:8px;padding:36px 32px">
+      <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:24px;letter-spacing:6px;color:#e9e5dd">ZÉVON</p>
+      <p style="margin:0 0 12px;font-size:15px">Hi${name},</p>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#b9b4a8">
+        We received a request to reset the password for your ZÉVON account. The button below works once and expires in ${TOKEN_TTL_MINUTES} minutes.
+      </p>
+      <a href="${link}" style="display:inline-block;background:#c9a961;color:#050505;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:13px;letter-spacing:2px;text-transform:uppercase">Reset password</a>
+      <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#8a8579">
+        If you didn't ask for this, you can ignore this email. Your password won't change.
+      </p>
+    </div>
+  </div>`;
+  return { text, html };
+}
+
+router.post('/forgot-password', express.json(), async (req, res) => {
+  // Same answer whether or not the email has an account, so this can't be
+  // used to find out who shops here.
+  const generic = { ok: true, message: "If there's an account for that email, we've sent a link to reset the password." };
+  try {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    if (!EMAIL_PATTERN.test(email)) return res.status(400).json({ error: 'Enter a valid email' });
+
+    if (tooManyRequests(`ip:${req.ip}`, 10, 15 * 60 * 1000) || tooManyRequests(`email:${email}`, 3, 15 * 60 * 1000)) {
+      return res.status(429).json({ error: 'Too many reset requests. Please wait a few minutes and try again.' });
+    }
+
+    const user = await getUserByEmail(email);
+    if (user) {
+      const token = await createResetToken(user.id);
+      const link = `${frontendBase(req)}/reset-password?token=${token}`;
+      const { text, html } = resetEmail(user.firstName, link);
+      await sendEmail({ to: user.email, subject: 'Reset your ZÉVON password', text, html });
+    }
+    res.json(generic);
+  } catch (err) {
+    console.error('forgot-password failed:', err);
+    res.json(generic);
+  }
+});
+
+router.get('/reset-password/:token', async (req, res) => {
+  try {
+    res.json({ valid: await isResetTokenValid(req.params.token) });
+  } catch {
+    res.json({ valid: false });
+  }
+});
+
+router.post('/reset-password', express.json(), async (req, res) => {
+  try {
+    const { token, password } = req.body || {};
+    if (!password || password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
+
+    const userId = await consumeResetToken(token);
+    if (!userId) {
+      return res.status(400).json({ error: 'This reset link is invalid or has expired. Please request a new one.' });
+    }
+
+    await updatePassword(userId, await bcrypt.hash(password, 12));
+    const user = await getUserById(userId);
+
+    // Sign them straight in with the new password.
+    const session = signSession(user.id);
+    setSessionCookie(res, session);
+    res.json({ user: toPublicUser(user), token: session });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
   }
 });
 

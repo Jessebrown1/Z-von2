@@ -101,6 +101,54 @@
   cursor: not-allowed;
 }
 
+.auth-note {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.auth-form-success {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: rgba(127, 174, 122, 0.1);
+  border: 1px solid rgba(127, 174, 122, 0.35);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+.auth-submit--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-gold);
+}
+
+.auth-submit--ghost:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.auth-submit--link {
+  display: block;
+  text-align: center;
+}
+
+/* "Forgot password?" under the password field */
+.auth-forgot {
+  align-self: flex-end;
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  border-bottom: 1px solid transparent;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.auth-forgot:hover {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+
 .auth-switch {
   margin-top: var(--space-6);
   font-size: var(--fs-small);
