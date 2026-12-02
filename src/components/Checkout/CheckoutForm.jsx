@@ -11,6 +11,32 @@ const initialForm = {
   deliveryNote: '',
 };
 
+// Paystack "channels": the popup opens straight on the method chosen here.
+export const PAY_METHODS = [
+  {
+    id: 'mobile_money',
+    label: 'Mobile money',
+    hint: 'MTN, Telecel or AirtelTigo',
+    icon: (
+      <svg viewBox="0 0 24 24">
+        <rect x="7" y="3" width="10" height="18" rx="2" />
+        <path d="M11 17h2" />
+      </svg>
+    ),
+  },
+  {
+    id: 'card',
+    label: 'Card',
+    hint: 'Visa or Mastercard',
+    icon: (
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="13" rx="2" />
+        <path d="M3 10h18M7 15h3" />
+      </svg>
+    ),
+  },
+];
+
 const REQUIRED_FIELDS = ['email', 'phone', 'firstName', 'lastName', 'address'];
 const PHONE_PATTERN = /^[+]?[\d\s()-]{7,20}$/;
 
@@ -23,6 +49,7 @@ const PHONE_PATTERN = /^[+]?[\d\s()-]{7,20}$/;
 export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, error, prefill }) {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
+  const [method, setMethod] = useState('mobile_money');
 
   // Account details load async (a fetch to /api/auth/me), so this fills in
   // once they arrive rather than at mount — but only into fields the
@@ -68,7 +95,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
       window.setTimeout(() => document.querySelector('.checkout-field.has-error input, .checkout-field.has-error textarea')?.focus(), 0);
       return;
     }
-    onSubmit(form);
+    onSubmit(form, method);
   };
 
   const field = (name, label, props = {}, Tag = 'input') => (
@@ -138,31 +165,37 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
           <span className="checkout-card-no">03</span>
           <div>
             <h2 className="serif">Payment</h2>
-            <p>You pay on Paystack's secure checkout. This site never sees your card or wallet details.</p>
+            <p>Choose how you'd like to pay. Your card or wallet details go only to Paystack, never to this site.</p>
           </div>
         </header>
-        <ul className="checkout-methods">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="6" width="18" height="13" rx="2" />
-              <path d="M3 10h18M7 15h3" />
-            </svg>
-            Card
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="7" y="3" width="10" height="18" rx="2" />
-              <path d="M11 17h2" />
-            </svg>
-            Mobile money
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18M12 3l9 5H3z" />
-            </svg>
-            Bank
-          </li>
-        </ul>
+        <div className="checkout-methods" role="radiogroup" aria-label="How would you like to pay?">
+          {PAY_METHODS.map((m) => (
+            <label key={m.id} className={`checkout-method ${method === m.id ? 'is-on' : ''}`}>
+              <input
+                type="radio"
+                name="payMethod"
+                value={m.id}
+                checked={method === m.id}
+                onChange={() => setMethod(m.id)}
+              />
+              <span className="checkout-method-icon" aria-hidden="true">
+                {m.icon}
+              </span>
+              <span className="checkout-method-text">
+                <strong>{m.label}</strong>
+                <small>{m.hint}</small>
+              </span>
+              <span className="checkout-method-tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m6 12.5 4 4 8-9" />
+                </svg>
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className="checkout-method-note">
+          After you tap Pay, Paystack's secure window opens to finish your {method === 'card' ? 'card' : 'mobile money'} payment.
+        </p>
       </section>
 
       {error && (
@@ -183,7 +216,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
               <rect x="5" y="11" width="14" height="9" rx="2" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3" />
             </svg>
-            {submitLabel}
+            {submitLabel} with {method === 'card' ? 'card' : 'mobile money'}
           </>
         )}
       </button>

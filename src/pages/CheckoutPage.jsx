@@ -21,7 +21,7 @@ export default function CheckoutPage() {
 
   const { total } = calculateTotals(subtotal);
 
-  const handlePlaceOrder = async (form) => {
+  const handlePlaceOrder = async (form, method) => {
     setError(null);
     setIsSubmitting(true);
 
@@ -52,6 +52,7 @@ export default function CheckoutPage() {
         amount: init.amount,
         currency: init.currency,
         reference: init.reference,
+        channels: method ? [method] : undefined,
         metadata: {
           shippingAddress,
           custom_fields: [

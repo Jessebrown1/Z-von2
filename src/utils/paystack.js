@@ -26,7 +26,7 @@ function loadPaystackScript() {
  * smallest unit (kobo/cents) — pass through whatever /api/payments/initialize
  * returned, don't recompute it client-side.
  */
-export async function payWithPaystack({ publicKey, email, amount, currency, reference, metadata }) {
+export async function payWithPaystack({ publicKey, email, amount, currency, reference, metadata, channels }) {
   if (!publicKey) {
     throw new Error('Paystack is not configured. Set VITE_PAYSTACK_PUBLIC_KEY in the project .env.');
   }
@@ -42,6 +42,8 @@ export async function payWithPaystack({ publicKey, email, amount, currency, refe
       currency,
       reference,
       metadata,
+      // opens straight on the method the customer picked (e.g. ['mobile_money'])
+      ...(channels?.length ? { channels } : {}),
       onSuccess: (transaction) => resolve(transaction),
       onCancel: () => reject(new PaystackCancelledError()),
     });
