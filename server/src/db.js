@@ -213,6 +213,7 @@ async function init() {
 
   await ensureColumn('users', 'role', "TEXT NOT NULL DEFAULT 'customer'");
   await ensureColumn('orders', 'fulfillment_note', 'TEXT');
+  await ensureColumn('orders', 'packed_at', 'TEXT');
   await ensureColumn('products', 'drop_number', 'INTEGER');
   await ensureColumn('products', 'mood_tags', 'TEXT');
   await ensureColumn('products', 'occasion_tags', 'TEXT');
@@ -236,6 +237,21 @@ async function init() {
     )
   `);
   await db.execute('CREATE INDEX IF NOT EXISTS idx_password_resets_user ON password_resets(user_id)');
+
+  // Messages for customers, e.g. "Your order is packed" (bell in the shop header).
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS notifications (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id),
+      title TEXT NOT NULL,
+      body TEXT NOT NULL,
+      link TEXT,
+      order_reference TEXT,
+      created_at TEXT NOT NULL,
+      read_at TEXT
+    )
+  `);
+  await db.execute('CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at)');
 
   // Limited pieces need a drop number to print on their certificate — backfill
   // anything created before this column existed with Drop 1.

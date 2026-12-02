@@ -8,8 +8,8 @@ import { optionalAuth } from '../middleware/auth.js';
 
 const router = Router();
 
-// Delivery is free and prices already include everything, so the amount
-// charged is just the pieces. src/components/Checkout/OrderSummary.jsx shows
+// Customers pay for the pieces here; the delivery fee depends on location
+// and is agreed with them after the order. No tax is added. src/components/Checkout/OrderSummary.jsx shows
 // the same total; this route stays the authority for what gets charged.
 const DEFAULT_CURRENCY = process.env.PAYSTACK_CURRENCY || 'GHS';
 

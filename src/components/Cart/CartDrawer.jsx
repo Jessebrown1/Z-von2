@@ -90,7 +90,7 @@ export default function CartDrawer({ isOpen, onClose }) {
                 <CountUp value={subtotal} format={(v) => formatPrice(v)} duration={600} />
               </strong>
             </div>
-            <p className="cart-drawer-note">Free delivery across Ghana.</p>
+            <p className="cart-drawer-note">Delivery fee is confirmed with you after you order.</p>
             <Link to="/checkout" className="cart-cta cart-cta--full" onClick={onClose}>
               Checkout
               <svg viewBox="0 0 24 24" aria-hidden="true">

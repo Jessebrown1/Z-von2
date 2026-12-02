@@ -146,3 +146,19 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(staleWhileRevalidate(request, IMAGES, MAX_IMAGES));
   }
 });
+
+// Tapping an order notification opens the shop on the right page.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const link = event.notification.data?.link || '/account/orders';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+      const open = wins.find((w) => new URL(w.url).origin === self.location.origin);
+      if (open) {
+        open.focus();
+        return open.navigate(link);
+      }
+      return self.clients.openWindow(link);
+    })
+  );
+});

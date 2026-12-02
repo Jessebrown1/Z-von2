@@ -76,7 +76,7 @@ export default function CheckoutPage() {
 
       const result = await verifyPayment(transaction.reference);
 
-      setOrder({ id: result.reference, email: result.email });
+      setOrder({ id: result.reference, email: result.email, name: form.firstName.trim() });
       recordOrder();
       clearCart();
     } catch (err) {
@@ -101,19 +101,18 @@ export default function CheckoutPage() {
             </svg>
           </span>
           <p className="eyebrow">Order confirmed</p>
-          <h1 className="serif">Thank you.</h1>
+          <h1 className="serif">Thank you{order.name ? `, ${order.name}` : ''}.</h1>
           <p className="checkout-confirmation-copy">
-            Order <strong>{order.id}</strong> is placed and paid. A confirmation is on its way to {order.email}, and
-            we'll be in touch when your pieces are out for delivery.
+            Your order <strong>{order.id}</strong> is placed and paid. We'll let you know the moment it's packed, then
+            contact you to arrange delivery and confirm the delivery fee.
           </p>
           <ol className="checkout-done-steps">
             <li className="is-done">Paid</li>
             <li>Packed</li>
-            <li>On its way</li>
             <li>Delivered</li>
           </ol>
           <div className="checkout-done-app">
-            <p>Follow your order from your home screen.</p>
+            <p>Get notified when it's packed, right on your home screen.</p>
             <InstallApp className="checkout-done-app-btn" label="Get the app" />
           </div>
           <div className="checkout-confirmation-actions">
@@ -122,7 +121,7 @@ export default function CheckoutPage() {
             </Button>
             {isAuthenticated && (
               <Button to="/account/orders" variant="outline">
-                Track your order
+                View my orders
               </Button>
             )}
           </div>

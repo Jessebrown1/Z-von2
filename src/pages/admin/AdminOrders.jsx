@@ -6,17 +6,20 @@ import { fetchAllOrders, setOrderStatus } from '../../utils/adminApi';
 import { CountUp } from './adminMotion';
 import './AdminOrders.css';
 
-const STATUS_LABELS = { pending: 'Pending', paid: 'Paid', completed: 'Completed', cancelled: 'Cancelled' };
+const STATUS_LABELS = { pending: 'Pending', paid: 'Paid', packed: 'Packed', completed: 'Completed', cancelled: 'Cancelled' };
 
 // What an order can move to next, from its current status.
-const NEXT_STATUS = { paid: 'completed', completed: null, pending: null, cancelled: null };
+// paid -> packed (the customer is notified) -> completed (delivered and done)
+const NEXT_STATUS = { paid: 'packed', packed: 'completed', completed: null, pending: null, cancelled: null };
+const NEXT_LABEL = { packed: 'Mark packed', completed: 'Mark delivered' };
 
 // Orders in these statuses can still be cancelled from the dashboard.
 const CANCELLABLE_STATUSES = new Set(['pending', 'paid']);
 
 const FILTERS = [
   { id: 'all', label: 'All orders' },
-  { id: 'paid', label: 'To fulfil' },
+  { id: 'paid', label: 'To pack' },
+  { id: 'packed', label: 'Packed' },
   { id: 'pending', label: 'Pending' },
   { id: 'completed', label: 'Completed' },
   { id: 'cancelled', label: 'Cancelled' },
@@ -56,6 +59,7 @@ export default function AdminOrders() {
   const [sort, setSort] = useState('newest');
   const [openRef, setOpenRef] = useState(null);
   const [copied, setCopied] = useState(null);
+  const [notice, setNotice] = useState(null);
   const navigate = useNavigate();
 
   const load = () => {
@@ -78,9 +82,15 @@ export default function AdminOrders() {
     setUpdatingRef(order.reference);
     setActionError(null);
     try {
-      await setOrderStatus(order.reference, status);
+      const res = await setOrderStatus(order.reference, status);
       // update in place so the card can animate instead of the list reloading
-      setOrders((prev) => prev.map((o) => (o.reference === order.reference ? { ...o, status } : o)));
+      setOrders((prev) => prev.map((o) => (o.reference === order.reference ? { ...o, ...(res?.order || {}), status } : o)));
+      if (status === 'packed') {
+        const who = order.customerName || order.shippingAddress?.firstName || order.email;
+        const how = [res?.notified?.inApp && 'in the app', res?.notified?.email && 'by email'].filter(Boolean).join(' and ');
+        setNotice(how ? `Packed. ${who} has been notified ${how}.` : `Packed. ${who} has no account and email isn't set up, so contact them directly.`);
+        window.setTimeout(() => setNotice(null), 6000);
+      }
       setJustUpdated(order.reference);
       setTimeout(() => setJustUpdated((r) => (r === order.reference ? null : r)), 1200);
     } catch (err) {
@@ -116,7 +126,7 @@ export default function AdminOrders() {
   );
 
   const revenue = useMemo(
-    () => (orders || []).filter((o) => o.status === 'paid' || o.status === 'completed').reduce((s, o) => s + o.amount, 0),
+    () => (orders || []).filter((o) => ['paid', 'packed', 'completed'].includes(o.status)).reduce((s, o) => s + o.amount, 0),
     [orders]
   );
 
@@ -157,6 +167,11 @@ export default function AdminOrders() {
   return (
     <div className="ord">
       {actionError && <p className="admin-error">{actionError}</p>}
+      {notice && (
+        <p className="ord-notice" role="status">
+          {notice}
+        </p>
+      )}
 
       {/* status cards double as filters */}
       <div className="ord-summary" role="tablist" aria-label="Filter orders by status">
@@ -309,7 +324,7 @@ export default function AdminOrders() {
                     )}
                     {next && (
                       <button type="button" className="ord-advance" disabled={busy} onClick={() => handleAdvance(order)}>
-                        {busy ? 'Updating…' : `Mark ${STATUS_LABELS[next].toLowerCase()}`}
+                        {busy ? 'Updating…' : NEXT_LABEL[next]}
                       </button>
                     )}
                   </div>

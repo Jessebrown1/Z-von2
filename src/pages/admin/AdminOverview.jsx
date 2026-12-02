@@ -6,7 +6,7 @@ import { fetchAllOrders } from '../../utils/adminApi';
 import { CountUp } from './adminMotion';
 import './AdminOverview.css';
 
-const SALE_STATUSES = new Set(['paid', 'completed']);
+const SALE_STATUSES = new Set(['paid', 'packed', 'completed']);
 const GOAL_KEY = 'zevon_admin_monthly_goal';
 const DONUT_COLORS = ['var(--adm-accent)', 'var(--adm-red)', 'var(--adm-donut-3)', 'var(--adm-donut-4)', 'var(--adm-donut-5)'];
 

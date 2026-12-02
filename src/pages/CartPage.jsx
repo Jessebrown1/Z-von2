@@ -83,7 +83,7 @@ export default function CartPage() {
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd className="is-free">Free</dd>
+              <dd className="is-note">Confirmed after you order</dd>
             </div>
             <div className="cart-page-total">
               <dt>Total</dt>

@@ -12,6 +12,7 @@ import wishlistRouter from './routes/wishlist.js';
 import interactionsRouter from './routes/interactions.js';
 import styleDnaRouter from './routes/styledna.js';
 import aiRouter from './routes/ai.js';
+import notificationsRouter from './routes/notifications.js';
 import './db.js'; // has top-level await — this import blocks until schema/seed/migrations finish
 
 const app = express();
@@ -63,6 +64,7 @@ app.use('/api/wishlist', wishlistRouter);
 app.use('/api/interactions', interactionsRouter);
 app.use('/api/style-dna', styleDnaRouter);
 app.use('/api/ai', aiRouter);
+app.use('/api/notifications', notificationsRouter);
 
 app.get('/api/health', (req, res) => {
   res.json({

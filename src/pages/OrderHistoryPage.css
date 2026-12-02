@@ -84,6 +84,12 @@
   border: 1px solid rgba(201, 169, 97, 0.35);
 }
 
+.order-status--packed {
+  color: var(--accent-bright);
+  background: rgba(201, 169, 97, 0.16);
+  border: 1px solid rgba(201, 169, 97, 0.5);
+}
+
 .order-status--completed {
   color: var(--text-primary);
   background: var(--glass-bg-strong);

@@ -4,7 +4,8 @@ import { CountUp } from '../UI/CountUp';
 import './OrderSummary.css';
 
 // Same rule as server/src/routes/payments.js (the authority on what's
-// charged): free delivery, no tax added, so the total is the pieces.
+// charged): you pay for the pieces now; the delivery fee depends on where
+// you are and is agreed with you after the order. No tax is added.
 export function calculateTotals(subtotal) {
   return { total: subtotal };
 }
@@ -68,7 +69,7 @@ export default function OrderSummary({ items, subtotal }) {
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd className="is-free">Free</dd>
+              <dd className="is-note">Confirmed after you order</dd>
             </div>
             <div className="order-summary-total">
               <dt>Total</dt>

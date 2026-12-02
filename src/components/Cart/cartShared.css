@@ -283,9 +283,11 @@
   }
 }
 
-/* "Free" delivery value in the summaries */
-dd.is-free {
-  color: var(--accent) !important;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+/* "Confirmed after you order" delivery note in the summaries */
+dd.is-note {
+  max-width: 60%;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary) !important;
 }

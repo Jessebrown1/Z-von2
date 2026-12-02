@@ -193,7 +193,7 @@ export default function ProductDetails() {
             <Accordion title="Shipping & Returns">
               <div className="product-details-shipping">
                 <p>
-                  <strong>Ghana:</strong> Free delivery, 2 to 4 business days.
+                  <strong>Ghana:</strong> 2 to 4 business days. The delivery fee depends on your location; we confirm it with you after you order.
                 </p>
                 <p>
                   <strong>International:</strong> 7 to 14 business days. Customs and duties are the recipient's

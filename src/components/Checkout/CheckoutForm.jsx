@@ -114,7 +114,7 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
           <span className={`checkout-card-no ${addressDone ? 'is-done' : ''}`}>02</span>
           <div>
             <h2 className="serif">Delivery</h2>
-            <p>Delivered across Ghana in 2 to 4 business days.</p>
+            <p>We'll contact you to arrange delivery and confirm the delivery fee.</p>
           </div>
         </header>
         <div className="checkout-field-row">

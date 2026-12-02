@@ -1,0 +1,213 @@
+.notif {
+  position: relative;
+  display: flex;
+}
+
+.notif-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.notif-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.notif-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notif-btn.has-unread svg {
+  animation: bell-ring 1.2s ease 0.4s 2;
+  transform-origin: 50% 10%;
+}
+
+@keyframes bell-ring {
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: none;
+  }
+}
+
+.notif-count {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #14110b;
+  font-size: 10px;
+  font-weight: 700;
+  animation: count-pop 0.45s var(--ease-out);
+}
+
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -60px;
+  width: min(340px, calc(100vw - 24px));
+  padding: var(--space-4);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border-gold);
+  background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out),
+    visibility var(--duration-base);
+  z-index: 5;
+}
+
+.notif-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.notif-head {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.notif-empty {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.notif-list a {
+  display: grid;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.notif-list a:hover {
+  background: var(--surface-subtle);
+}
+
+.notif-list li.is-unread a {
+  border-color: var(--glass-border-gold);
+  background: rgba(201, 169, 97, 0.08);
+}
+
+.notif-list strong,
+.notif-toast strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.notif-list span,
+.notif-toast span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.notif-list time {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.notif-enable {
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-gold);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notif-toast {
+  position: fixed;
+  top: calc(var(--nav-height) + 8px + env(safe-area-inset-top));
+  right: 16px;
+  z-index: calc(var(--z-drawer) + 10);
+  display: grid;
+  gap: 4px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border-gold);
+  background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.5s var(--ease-out) backwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes count-pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+
+@media (max-width: 520px) {
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--nav-height) + env(safe-area-inset-top));
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif-btn.has-unread svg,
+  .notif-count,
+  .notif-toast {
+    animation: none;
+  }
+}

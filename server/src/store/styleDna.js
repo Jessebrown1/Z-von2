@@ -34,7 +34,7 @@ function addTagWeights(tally, tags, weight) {
  */
 export async function computeStyleDna(userId) {
   const allOrders = await getOrdersByUser(userId);
-  const orders = allOrders.filter((o) => o.status === 'paid' || o.status === 'completed');
+  const orders = allOrders.filter((o) => ['paid', 'packed', 'completed'].includes(o.status));
   const wishlistIds = await getWishlistProductIds(userId);
   const views = await getRecentProductViews(userId, 50);
   const moods = await getRecentMoodSelections(userId, 20);

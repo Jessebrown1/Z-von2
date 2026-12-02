@@ -3,7 +3,15 @@ import express from 'express';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
 import { requireAdmin } from '../middleware/auth.js';
-import { getAllOrders, setOrderStatus, ORDER_STATUSES } from '../store/orders.js';
+import { getAllOrders, getOrder, setOrderStatus, ORDER_STATUSES } from '../store/orders.js';
+import { notifyOrderPacked } from '../services/orderNotices.js';
+
+// Where links in customer emails should point (the shop's own address).
+function frontendOrigin(req) {
+  const allowed = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map((o) => o.trim()).filter(Boolean);
+  const origin = req.get('origin');
+  return origin && allowed.includes(origin) ? origin : allowed[0];
+}
 import { listProducts, createProduct, updateProduct, deleteProduct, getProductById } from '../store/products.js';
 
 cloudinary.config({
@@ -50,9 +58,15 @@ router.patch('/orders/:reference', express.json(), async (req, res) => {
     if (!ORDER_STATUSES.includes(status)) {
       return res.status(400).json({ error: `Status must be one of: ${ORDER_STATUSES.join(', ')}` });
     }
+    const before = await getOrder(req.params.reference);
+    if (!before) return res.status(404).json({ error: 'Order not found' });
     const order = await setOrderStatus(req.params.reference, status, note);
-    if (!order) return res.status(404).json({ error: 'Order not found' });
-    res.json({ order });
+    // First time it's marked packed: tell the customer (bell + email).
+    let notified = null;
+    if (status === 'packed' && before.status !== 'packed') {
+      notified = await notifyOrderPacked(order, frontendOrigin(req));
+    }
+    res.json({ order, notified });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }

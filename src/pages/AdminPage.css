@@ -275,6 +275,12 @@
   color: var(--adm-accent-strong);
 }
 
+.admin-page .order-status--packed {
+  background: var(--adm-card-2);
+  color: var(--adm-accent-strong);
+  box-shadow: inset 0 0 0 1px var(--adm-accent);
+}
+
 .admin-page .order-status--completed {
   background: var(--adm-accent);
   color: var(--adm-on-accent);

@@ -52,7 +52,7 @@ export function TrustRow({ compact = false }) {
     },
     {
       key: 'delivery',
-      label: compact ? '2 to 4 day delivery' : 'Delivered across Ghana in 2 to 4 business days',
+      label: compact ? 'Delivery across Ghana' : 'Delivery across Ghana, fee confirmed after you order',
       icon: (
         <>
           <path d="M3 7h11v9H3z" />

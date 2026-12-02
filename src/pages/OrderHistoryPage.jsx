@@ -10,7 +10,7 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-const STATUS_LABELS = { pending: 'Pending', paid: 'Paid', completed: 'Completed', cancelled: 'Cancelled' };
+const STATUS_LABELS = { pending: 'Pending', paid: 'Paid', packed: 'Packed', completed: 'Delivered', cancelled: 'Cancelled' };
 
 export default function OrderHistoryPage() {
   const { getProductById } = useProducts();

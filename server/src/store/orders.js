@@ -4,7 +4,10 @@ import { getProductById } from './products.js';
 import { getUserById } from './users.js';
 import { issueCertificate } from './certificates.js';
 
-export const ORDER_STATUSES = ['pending', 'paid', 'completed', 'cancelled'];
+export const ORDER_STATUSES = ['pending', 'paid', 'packed', 'completed', 'cancelled'];
+
+// Statuses that mean the customer has paid (the sale counts and stock is held).
+export const PAID_STATUSES = ['paid', 'packed', 'completed'];
 
 function deserialize(row) {
   if (!row) return null;
@@ -21,6 +24,7 @@ function deserialize(row) {
     fulfillmentNote: row.fulfillment_note,
     createdAt: row.created_at,
     paidAt: row.paid_at,
+    packedAt: row.packed_at,
     paystackReference: row.paystack_reference,
   };
 }
@@ -91,7 +95,7 @@ export async function markOrderPaid(reference, paystackData) {
   if (!existing) return null;
   // Both the verify route and the webhook can call this for the same order —
   // only issue certificates once.
-  if (existing.status === 'paid' || existing.status === 'completed') {
+  if (PAID_STATUSES.includes(existing.status)) {
     return existing;
   }
   await db.execute({
@@ -125,7 +129,7 @@ export async function getAllOrders() {
 // pages — same definition of "sold" as the admin overview's stock panel
 // (paid or completed orders only; a pending/cancelled order never held stock).
 export async function getSoldCounts() {
-  const { rows } = await db.execute(`SELECT items FROM orders WHERE status IN ('paid', 'completed')`);
+  const { rows } = await db.execute(`SELECT items FROM orders WHERE status IN ('paid', 'packed', 'completed')`);
   const counts = new Map();
   for (const row of rows) {
     for (const line of JSON.parse(row.items)) {
@@ -140,9 +144,10 @@ export async function setOrderStatus(reference, status, note) {
   if (!ORDER_STATUSES.includes(status)) throw new Error(`Invalid status: ${status}`);
   const existing = await getOrder(reference);
   if (!existing) return null;
+  const packedAt = status === 'packed' && !existing.packedAt ? new Date().toISOString() : existing.packedAt ?? null;
   await db.execute({
-    sql: 'UPDATE orders SET status = ?, fulfillment_note = ? WHERE reference = ?',
-    args: [status, note ?? existing.fulfillmentNote, reference],
+    sql: 'UPDATE orders SET status = ?, fulfillment_note = ?, packed_at = ? WHERE reference = ?',
+    args: [status, note ?? existing.fulfillmentNote, packedAt, reference],
   });
   return getOrder(reference);
 }

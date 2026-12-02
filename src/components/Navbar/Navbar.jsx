@@ -6,6 +6,7 @@ import { CartDrawer } from '../Cart';
 import ThemeToggle from '../ThemeToggle';
 import AccountMenu from './AccountMenu';
 import InstallApp from '../InstallApp/InstallApp';
+import NotificationBell from '../Notifications/NotificationBell';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './Navbar.css';
 
@@ -82,6 +83,7 @@ export default function Navbar() {
 
         <div className="navbar-actions">
           <ThemeToggle className="navbar-theme-toggle" />
+          {isAuthenticated && !isAdmin && <NotificationBell />}
           <AccountMenu />
 
           {!isAdmin && (
