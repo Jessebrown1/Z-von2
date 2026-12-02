@@ -376,3 +376,9 @@
     animation: none;
   }
 }
+
+/* "Hold to compare" while held */
+.tryon-btn.is-on {
+  border-color: var(--accent);
+  color: var(--accent);
+}

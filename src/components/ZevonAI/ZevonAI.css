@@ -598,3 +598,10 @@ body.nav-menu-open .zevon-ai-trigger {
     font-size: 16px;
   }
 }
+
+.zevon-ai-loading {
+  padding: var(--space-6);
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

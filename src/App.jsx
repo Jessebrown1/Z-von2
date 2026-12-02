@@ -38,12 +38,18 @@ const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 import ZevonAI from './components/ZevonAI';
 import { syncAppManifest } from './pwa';
+import { titleFor } from './utils/pageTitle';
 import InstallNudge from './components/InstallApp/InstallNudge';
-import InstallSheet from './components/InstallApp/InstallSheet';
+import InstallSheetHost from './components/InstallApp/InstallSheetHost';
 
 function RouteChangeHandler() {
   const location = useLocation();
   const isFirstRun = useRef(true);
+
+  useEffect(() => {
+    const title = titleFor(location.pathname, location.search);
+    if (title) document.title = title;
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (isFirstRun.current) {
@@ -177,7 +183,7 @@ export default function App() {
                 {!isAdminRoute && <Footer />}
                 {!isAdminRoute && <ZevonAI />}
                 {!isAdminRoute && <InstallNudge />}
-                <InstallSheet />
+                <InstallSheetHost />
               </ZevonAIProvider>
             </CartProvider>
           </WishlistProvider>

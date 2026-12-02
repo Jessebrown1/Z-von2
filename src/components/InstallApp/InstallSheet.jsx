@@ -9,8 +9,8 @@ import { markInstallHandled } from './installNudgeState';
  * icon, sees how it will look, then installs (or gets the steps for their
  * browser). Only opens when asked; never on its own.
  */
-export default function InstallSheet() {
-  const [open, setOpen] = useState(false);
+export default function InstallSheet({ startOpen = false }) {
+  const [open, setOpen] = useState(startOpen);
   const [choice, setChoice] = useState(() => getIconChoice().id);
   const [showSteps, setShowSteps] = useState(false);
   const [busy, setBusy] = useState(false);

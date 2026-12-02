@@ -1,10 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from '../../hooks/animationHooks';
 import { useAuth } from '../../context/AuthContext';
 import { useProducts } from '../../context/ProductsContext';
 import { useZevonAI } from '../../context/ZevonAIContext';
 import { fetchStyleDna } from '../../utils/styleDnaApi';
-import AIChat from './AIChat';
+// The chat (and its stylist engine) only downloads the first time someone
+// opens ZÉVON AI; the floating button itself is tiny.
+const AIChat = lazy(() => import('./AIChat'));
 import './ZevonAI.css';
 
 /**
@@ -16,19 +18,26 @@ import './ZevonAI.css';
 export default function ZevonAI() {
   const { isOpen, setIsOpen, pendingMessage, clearPendingMessage } = useZevonAI();
   const [styleDna, setStyleDna] = useState(null);
+  const [hasOpened, setHasOpened] = useState(false);
   const { isAuthenticated } = useAuth();
   const { products, isLoading } = useProducts();
   const panelRef = useRef(null);
 
   useEffect(() => {
+    if (isOpen) setHasOpened(true);
+  }, [isOpen]);
+
+  // the style profile is only needed once the chat is actually used
+  useEffect(() => {
     if (!isAuthenticated) {
       setStyleDna(null);
       return;
     }
+    if (!hasOpened) return;
     fetchStyleDna()
       .then(setStyleDna)
       .catch(() => setStyleDna(null));
-  }, [isAuthenticated]);
+  }, [isAuthenticated, hasOpened]);
 
   useLayoutEffect(() => {
     if (!panelRef.current) return;
@@ -58,6 +67,8 @@ export default function ZevonAI() {
         type="button"
         className={`zevon-ai-trigger ${isOpen ? 'is-hidden' : ''}`}
         onClick={() => setIsOpen(true)}
+        onPointerEnter={() => import('./AIChat')}
+        onFocus={() => import('./AIChat')}
         aria-label="Open ZÉVON AI, your personal stylist"
       >
         <span className="zevon-ai-trigger-glow" aria-hidden="true" />
@@ -80,13 +91,17 @@ export default function ZevonAI() {
           </button>
         </div>
 
-        <AIChat
-          products={products}
-          styleDna={styleDna}
-          isOpen={isOpen}
-          pendingMessage={pendingMessage}
-          onConsumePendingMessage={clearPendingMessage}
-        />
+        {hasOpened && (
+          <Suspense fallback={<p className="zevon-ai-loading">Getting your stylist ready…</p>}>
+            <AIChat
+              products={products}
+              styleDna={styleDna}
+              isOpen={isOpen}
+              pendingMessage={pendingMessage}
+              onConsumePendingMessage={clearPendingMessage}
+            />
+          </Suspense>
+        )}
       </div>
     </>
   );

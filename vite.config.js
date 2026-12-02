@@ -32,6 +32,21 @@ function serviceWorkerPrecache() {
 
 export default defineConfig({
   plugins: [react(), serviceWorkerPrecache()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Libraries change far less often than the shop's own code, so they
+        // get their own files: after a deploy, returning visitors only
+        // download what actually changed.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/ },
+            { name: 'motion', test: /node_modules[\\/](gsap|lenis)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5173,
     proxy: {

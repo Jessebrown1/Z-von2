@@ -7,7 +7,8 @@ import {
   fetchCurrentUser,
   resetPassword as resetPasswordRequest,
 } from '../utils/authApi';
-import { setToken, clearToken } from '../utils/authToken';
+import { setToken, clearToken, getToken } from '../utils/authToken';
+import { API_BASE_URL } from '../utils/api';
 
 const AuthContext = createContext(null);
 
@@ -16,6 +17,13 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // In production the session travels only as a saved token (see api.js),
+    // so with no token there's nobody signed in: skip the round trip.
+    if (API_BASE_URL && !getToken()) {
+      setUser(null);
+      setIsLoading(false);
+      return;
+    }
     fetchCurrentUser()
       .then(({ user }) => setUser(user))
       .catch(() => setUser(null))

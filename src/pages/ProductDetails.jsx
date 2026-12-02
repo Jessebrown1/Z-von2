@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { setPageTitle } from '../utils/pageTitle';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import ProductStage from '../components/ProductStage/ProductStage';
 import { canTryOn } from '../components/TryOn/poseFit';
@@ -40,11 +41,15 @@ export default function ProductDetails() {
   // Product data loads async — default the selectors once it's actually in.
   useEffect(() => {
     if (product) {
-      setSize((prev) => prev || product.sizes[0] || '');
-      setColor((prev) => prev || product.colors[0] || '');
+      setSize((prev) => prev || product.sizes?.[0] || '');
+      setColor((prev) => prev || product.colors?.[0] || '');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
+
+  useEffect(() => {
+    if (product) setPageTitle(product.name.replace(/^ZÉVON\s+/i, ''));
+  }, [product?.name]);
 
   // Feeds Style DNA — no-ops server-side for guests, so safe unconditionally.
   useEffect(() => {

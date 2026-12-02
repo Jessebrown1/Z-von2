@@ -62,7 +62,7 @@ export default function NotificationBell() {
 
   useEffect(() => {
     load();
-    const t = window.setInterval(load, POLL_MS);
+    const t = window.setInterval(() => document.visibilityState === 'visible' && load(), POLL_MS);
     const onFocus = () => document.visibilityState === 'visible' && load();
     document.addEventListener('visibilitychange', onFocus);
     return () => {
