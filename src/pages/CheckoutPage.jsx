@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { CheckoutForm, OrderSummary, calculateTotals } from '../components/Checkout';
 import { Button } from '../components/UI';
+import { CheckoutSteps, TrustRow } from '../components/Cart/cartShared';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/helpers';
@@ -89,20 +90,35 @@ export default function CheckoutPage() {
   if (order) {
     return (
       <div className="checkout-page checkout-page--confirmation">
-        <p className="eyebrow">Order Confirmed</p>
-        <h1 className="serif">Thank You.</h1>
-        <p className="checkout-confirmation-copy">
-          Order <strong>{order.id}</strong> has been placed. A confirmation has been sent to {order.email}.
-        </p>
-        <div className="checkout-confirmation-actions">
-          <Button to="/collection" variant="solid">
-            Continue Shopping
-          </Button>
-          {isAuthenticated && (
-            <Button to="/account/orders" variant="outline">
-              View Order History
+        <div className="checkout-done">
+          <span className="checkout-done-mark" aria-hidden="true">
+            <svg viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="24" />
+              <path d="m15 27 7 7 15-16" />
+            </svg>
+          </span>
+          <p className="eyebrow">Order confirmed</p>
+          <h1 className="serif">Thank you.</h1>
+          <p className="checkout-confirmation-copy">
+            Order <strong>{order.id}</strong> is placed and paid. A confirmation is on its way to {order.email}, and
+            we'll be in touch when your pieces are out for delivery.
+          </p>
+          <ol className="checkout-done-steps">
+            <li className="is-done">Paid</li>
+            <li>Packed</li>
+            <li>On its way</li>
+            <li>Delivered</li>
+          </ol>
+          <div className="checkout-confirmation-actions">
+            <Button to="/collection" variant="solid">
+              Continue shopping
             </Button>
-          )}
+            {isAuthenticated && (
+              <Button to="/account/orders" variant="outline">
+                Track your order
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -112,15 +128,24 @@ export default function CheckoutPage() {
 
   return (
     <div className="checkout-page">
-      <h1 className="serif">Checkout</h1>
+      <header className="checkout-page-head">
+        <div>
+          <p className="eyebrow">Secure checkout</p>
+          <h1 className="serif">Checkout</h1>
+        </div>
+        <CheckoutSteps current={1} />
+      </header>
       <div className="checkout-page-layout">
-        <CheckoutForm
-          onSubmit={handlePlaceOrder}
-          isSubmitting={isSubmitting}
-          error={error}
-          submitLabel={`Pay ${formatPrice(total)} with Paystack`}
-          prefill={user}
-        />
+        <div className="checkout-page-main">
+          <CheckoutForm
+            onSubmit={handlePlaceOrder}
+            isSubmitting={isSubmitting}
+            error={error}
+            submitLabel={`Pay ${formatPrice(total)}`}
+            prefill={user}
+          />
+          <TrustRow />
+        </div>
         <OrderSummary items={items} subtotal={subtotal} />
       </div>
     </div>

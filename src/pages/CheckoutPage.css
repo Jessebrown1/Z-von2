@@ -1,42 +1,153 @@
 .checkout-page {
-  padding: calc(var(--nav-height) + var(--space-8)) var(--gutter) var(--space-10);
-  min-height: 100vh;
-  background: var(--bg-primary);
+  position: relative;
   max-width: var(--max-content-width);
+  min-height: 100vh;
   margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--space-7)) var(--gutter) var(--space-10);
 }
 
-.checkout-page h1 {
+.checkout-page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  background: radial-gradient(60% 70% at 85% 0%, rgba(201, 169, 97, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.checkout-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-7);
+  animation: cart-line-in 0.7s var(--ease-out) backwards;
+}
+
+.checkout-page-head h1 {
+  margin-top: var(--space-2);
   font-weight: 400;
   font-size: var(--fs-h2);
-  margin-bottom: var(--space-8);
+  line-height: 1;
 }
 
 .checkout-page-layout {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: var(--space-9);
-  align-items: flex-start;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--space-7);
+  align-items: start;
 }
 
+.checkout-page-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.checkout-page-main > .trust-row {
+  padding: 0 var(--space-2);
+}
+
+@media (max-width: 960px) {
+  .checkout-page-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .checkout-page-layout > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkout-page-head {
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* ---- confirmation ---- */
 .checkout-page--confirmation {
+  display: grid;
+  place-items: center;
+}
+
+.checkout-done {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
   gap: var(--space-4);
-  min-height: 100vh;
+  max-width: 560px;
 }
 
-.checkout-page--confirmation h1 {
-  margin-bottom: 0;
+.checkout-done > * {
+  animation: cart-line-in 0.8s var(--ease-out) backwards;
+}
+
+.checkout-done > *:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.checkout-done > *:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.checkout-done > *:nth-child(4) {
+  animation-delay: 0.7s;
+}
+.checkout-done > *:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.checkout-done > *:nth-child(6) {
+  animation-delay: 0.9s;
+}
+
+.checkout-done h1 {
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.checkout-done-mark {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.22), transparent 70%);
+}
+
+.checkout-done-mark svg {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.checkout-done-mark circle {
+  stroke-dasharray: 151;
+  animation: done-draw 0.9s var(--ease-out) 0.1s backwards;
+}
+
+.checkout-done-mark path {
+  stroke-dasharray: 40;
+  animation: done-draw 0.5s var(--ease-out) 0.8s backwards;
+}
+
+@keyframes done-draw {
+  from {
+    stroke-dashoffset: 151;
+  }
 }
 
 .checkout-confirmation-copy {
   color: var(--text-secondary);
-  max-width: 46ch;
-  margin-bottom: var(--space-4);
+  line-height: 1.6;
 }
 
 .checkout-confirmation-copy strong {
@@ -44,13 +155,46 @@
   font-weight: 500;
 }
 
-.checkout-confirmation-actions {
-  display: flex;
-  gap: var(--space-4);
+:root[data-theme='light'] .checkout-confirmation-copy strong {
+  color: var(--accent-dim);
 }
 
-@media (max-width: 900px) {
-  .checkout-page-layout {
-    grid-template-columns: 1fr;
+.checkout-done-steps {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.checkout-done-steps li {
+  flex: 1;
+  padding-top: 12px;
+  border-top: 2px solid var(--glass-border);
+  font-size: 11px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.checkout-done-steps li.is-done {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.checkout-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-page-head,
+  .checkout-done > *,
+  .checkout-done-mark circle,
+  .checkout-done-mark path {
+    animation: none;
   }
 }

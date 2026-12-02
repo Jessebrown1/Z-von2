@@ -70,11 +70,25 @@ const isIOS = () =>
   (/iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
+/** How to install when the browser hasn't offered its own prompt. */
+function manualSteps() {
+  if (typeof navigator === 'undefined') return null;
+  const ua = navigator.userAgent;
+  if (isIOS()) return { kind: 'ios', text: null };
+  if (/android/i.test(ua)) return { kind: 'menu', text: 'Open the browser menu (⋮) and tap Install app or Add to Home screen.' };
+  if (/firefox/i.test(ua)) return { kind: 'other', text: 'Open this site in Chrome, Edge or Safari to install it as an app.' };
+  if (/safari/i.test(ua) && !/chrome|chromium|edg/i.test(ua)) {
+    return { kind: 'menu', text: 'In Safari choose File, then Add to Dock.' };
+  }
+  return { kind: 'menu', text: 'Click the install icon at the right of the address bar, or open the browser menu (⋮) and choose Install ZÉVON.' };
+}
+
 /**
- * { canInstall, needsIOSSteps, install }
+ * { canInstall, needsIOSSteps, steps, installed, install }
  * canInstall: the browser offered an install prompt (Chrome, Edge, Android)
  * needsIOSSteps: iPhone/iPad Safari, which only installs via Share > Add to Home Screen
- * Both are false when already running as an installed app.
+ * steps: written instructions for every other browser
+ * installed: already running as the installed app (show nothing)
  */
 export function useInstallPrompt() {
   const [, force] = useState(0);
@@ -85,9 +99,12 @@ export function useInstallPrompt() {
   }, []);
 
   const standalone = isStandalone();
+  const manual = manualSteps();
   return {
+    installed: standalone,
     canInstall: !standalone && Boolean(deferredPrompt),
-    needsIOSSteps: !standalone && !deferredPrompt && isIOS(),
+    needsIOSSteps: !standalone && !deferredPrompt && manual?.kind === 'ios',
+    steps: !standalone && !deferredPrompt && manual?.kind !== 'ios' ? manual?.text : null,
     install: async () => {
       if (!deferredPrompt) return false;
       const prompt = deferredPrompt;

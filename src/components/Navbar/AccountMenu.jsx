@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import InstallApp from '../InstallApp/InstallApp';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -73,6 +74,7 @@ export default function AccountMenu() {
             </Link>
           </>
         )}
+        <InstallApp label="Install the app" onDone={() => setIsOpen(false)} />
         <button type="button" onClick={handleLogout}>
           Log Out
         </button>

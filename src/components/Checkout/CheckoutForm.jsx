@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import '../Cart/cartShared.css';
 import './CheckoutForm.css';
 
 const initialForm = {
@@ -57,85 +58,134 @@ export default function CheckoutForm({ onSubmit, isSubmitting, submitLabel, erro
     return Object.keys(nextErrors).length === 0;
   };
 
+  const [shakeKey, setShakeKey] = useState(0);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      setShakeKey((k) => k + 1);
+      // bring the first problem into view
+      window.setTimeout(() => document.querySelector('.checkout-field.has-error input, .checkout-field.has-error textarea')?.focus(), 0);
+      return;
+    }
     onSubmit(form);
   };
 
+  const field = (name, label, props = {}, Tag = 'input') => (
+    <label className={`checkout-field ${errors[name] ? 'has-error' : ''} ${form[name] ? 'is-filled' : ''}`} key={name}>
+      <Tag
+        value={form[name]}
+        onChange={handleChange(name)}
+        placeholder=" "
+        aria-invalid={Boolean(errors[name])}
+        {...props}
+      />
+      <span className="checkout-field-label">{label}</span>
+      {props['data-hint'] && !errors[name] && <small className="checkout-field-hint">{props['data-hint']}</small>}
+      {errors[name] && (
+        <em key={shakeKey} className="checkout-field-error">
+          {errors[name]}
+        </em>
+      )}
+    </label>
+  );
+
+  const contactDone = form.email && form.phone && !errors.email && !errors.phone;
+  const addressDone = form.firstName && form.lastName && form.address;
+
   return (
     <form className="checkout-form" onSubmit={handleSubmit} noValidate>
-      <section className="checkout-form-section">
-        <h3>Contact</h3>
+      <section className="checkout-card" style={{ '--i': 0 }}>
+        <header className="checkout-card-head">
+          <span className={`checkout-card-no ${contactDone ? 'is-done' : ''}`}>01</span>
+          <div>
+            <h2 className="serif">Contact</h2>
+            <p>Where we send your receipt and delivery updates.</p>
+          </div>
+        </header>
         <div className="checkout-field-row">
-          <label className="checkout-field">
-            <span>Email</span>
-            <input type="email" value={form.email} onChange={handleChange('email')} autoComplete="email" />
-            {errors.email && <em>{errors.email}</em>}
-          </label>
-          <label className="checkout-field">
-            <span>Phone number</span>
-            <input
-              type="tel"
-              value={form.phone}
-              onChange={handleChange('phone')}
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="+233 24 000 0000"
-            />
-            {errors.phone && <em>{errors.phone}</em>}
-          </label>
+          {field('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
+          {field('phone', 'Phone number', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', 'data-hint': 'e.g. +233 24 000 0000' })}
         </div>
       </section>
 
-      <section className="checkout-form-section">
-        <h3>Delivery Address</h3>
+      <section className="checkout-card" style={{ '--i': 1 }}>
+        <header className="checkout-card-head">
+          <span className={`checkout-card-no ${addressDone ? 'is-done' : ''}`}>02</span>
+          <div>
+            <h2 className="serif">Delivery</h2>
+            <p>Delivered across Ghana in 2 to 4 business days.</p>
+          </div>
+        </header>
         <div className="checkout-field-row">
-          <label className="checkout-field">
-            <span>First name</span>
-            <input value={form.firstName} onChange={handleChange('firstName')} autoComplete="given-name" />
-            {errors.firstName && <em>{errors.firstName}</em>}
-          </label>
-          <label className="checkout-field">
-            <span>Last name</span>
-            <input value={form.lastName} onChange={handleChange('lastName')} autoComplete="family-name" />
-            {errors.lastName && <em>{errors.lastName}</em>}
-          </label>
+          {field('firstName', 'First name', { autoComplete: 'given-name' })}
+          {field('lastName', 'Last name', { autoComplete: 'family-name' })}
         </div>
-
-        <label className="checkout-field">
-          <span>Address</span>
-          <input
-            value={form.address}
-            onChange={handleChange('address')}
-            autoComplete="street-address"
-            placeholder="House or landmark, street, area, e.g. GhanaPost GPS or digital address"
-          />
-          {errors.address && <em>{errors.address}</em>}
-        </label>
-
-        <label className="checkout-field">
-          <span>Delivery note (optional)</span>
-          <textarea
-            value={form.deliveryNote}
-            onChange={handleChange('deliveryNote')}
-            rows={3}
-            placeholder="Landmarks, gate color, best time to deliver. Anything that helps the rider find you"
-          />
-        </label>
+        {field('address', 'Address', {
+          autoComplete: 'street-address',
+          'data-hint': 'House or landmark, street, area, or your GhanaPost GPS address',
+        })}
+        {field(
+          'deliveryNote',
+          'Delivery note (optional)',
+          { rows: 3, 'data-hint': 'Landmarks, gate colour, best time to deliver' },
+          'textarea'
+        )}
       </section>
 
-      <section className="checkout-form-section">
-        <h3>Payment</h3>
-        <p className="checkout-payment-note">
-          Card details are entered on Paystack's own secure checkout. This site never sees or stores them.
+      <section className="checkout-card" style={{ '--i': 2 }}>
+        <header className="checkout-card-head">
+          <span className="checkout-card-no">03</span>
+          <div>
+            <h2 className="serif">Payment</h2>
+            <p>You pay on Paystack's secure checkout. This site never sees your card or wallet details.</p>
+          </div>
+        </header>
+        <ul className="checkout-methods">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="13" rx="2" />
+              <path d="M3 10h18M7 15h3" />
+            </svg>
+            Card
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="3" width="10" height="18" rx="2" />
+              <path d="M11 17h2" />
+            </svg>
+            Mobile money
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18M12 3l9 5H3z" />
+            </svg>
+            Bank
+          </li>
+        </ul>
+      </section>
+
+      {error && (
+        <p className="checkout-form-error" role="alert">
+          {error}
         </p>
-      </section>
+      )}
 
-      {error && <p className="checkout-form-error">{error}</p>}
-
-      <button type="submit" className="checkout-submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Processing…' : submitLabel}
+      <button type="submit" className={`cart-cta cart-cta--full checkout-submit ${isSubmitting ? 'is-busy' : ''}`} disabled={isSubmitting}>
+        {isSubmitting ? (
+          <>
+            <span className="checkout-spinner" aria-hidden="true" />
+            Opening secure payment…
+          </>
+        ) : (
+          <>
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="checkout-lock">
+              <rect x="5" y="11" width="14" height="9" rx="2" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+            {submitLabel}
+          </>
+        )}
       </button>
     </form>
   );

@@ -44,3 +44,133 @@
     overscroll-behavior-y: none;
   }
 }
+
+/* ---- after sign in: "get the app" card ---- */
+.install-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: calc(var(--z-drawer) + 20);
+  isolation: isolate;
+  width: min(560px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border-gold);
+  background: radial-gradient(120% 120% at 0% 0%, rgba(201, 169, 97, 0.18), transparent 55%), var(--bg-primary);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+  transform: translateX(-50%);
+  animation: install-banner-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.install-banner.is-admin {
+  background: radial-gradient(120% 120% at 0% 0%, rgba(201, 169, 97, 0.18), transparent 55%), #0f0f0d;
+  color: #f2efe8;
+}
+
+@keyframes install-banner-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px) scale(0.97);
+  }
+}
+
+.install-banner-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.install-banner-copy {
+  min-width: 0;
+}
+
+.install-banner-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.install-banner-text {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.install-banner-text svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-banner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.install-banner-go,
+.install-banner-later {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.install-banner-go {
+  background: linear-gradient(135deg, #e8c98a, #c9a961 55%, #7a6537);
+  color: #14110b;
+}
+
+.install-banner-later {
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.install-banner-later:hover {
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .install-banner {
+    grid-template-columns: auto 1fr;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .install-banner-actions {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+  }
+
+  .install-banner-actions button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-banner {
+    animation: none;
+  }
+}
+
+/* the stylist button waits until the card is answered */
+body:has(.install-banner) .zevon-ai-trigger {
+  opacity: 0;
+  pointer-events: none;
+}

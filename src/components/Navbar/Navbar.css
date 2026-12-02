@@ -491,3 +491,45 @@
     gap: var(--space-4);
   }
 }
+
+/* ---- install the app ---- */
+.navbar-account-dropdown .install-app button {
+  width: 100%;
+  text-align: left;
+}
+
+.navbar-account-dropdown .install-app-steps,
+.navbar-mobile-menu .install-app-steps {
+  max-width: 240px;
+  color: var(--text-secondary);
+}
+
+.navbar-mobile-menu > .install-app {
+  align-items: center;
+}
+
+.navbar-mobile-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-2);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-gold);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.navbar-mobile-install svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

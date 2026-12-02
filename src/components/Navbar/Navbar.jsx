@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { CartDrawer } from '../Cart';
 import ThemeToggle from '../ThemeToggle';
 import AccountMenu from './AccountMenu';
+import InstallApp from '../InstallApp/InstallApp';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './Navbar.css';
 
@@ -165,6 +166,12 @@ export default function Navbar() {
             Login
           </NavLink>
         )}
+        <InstallApp className="navbar-mobile-install" label="Install the app" onDone={() => setIsMenuOpen(false)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" />
+            <path d="M12 7.5v7M9 11.5l3 3 3-3" />
+          </svg>
+        </InstallApp>
         <ThemeToggle className="navbar-mobile-theme-toggle" />
       </div>
 

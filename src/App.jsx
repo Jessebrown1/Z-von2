@@ -38,6 +38,7 @@ const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 import ZevonAI from './components/ZevonAI';
 import { syncAppManifest } from './pwa';
+import InstallBanner from './components/InstallApp/InstallBanner';
 
 function RouteChangeHandler() {
   const location = useLocation();
@@ -174,6 +175,7 @@ export default function App() {
 
                 {!isAdminRoute && <Footer />}
                 {!isAdminRoute && <ZevonAI />}
+                <InstallBanner />
               </ZevonAIProvider>
             </CartProvider>
           </WishlistProvider>

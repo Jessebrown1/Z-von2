@@ -2,16 +2,34 @@ import { useState } from 'react';
 import { useInstallPrompt } from '../../pwa';
 import './InstallApp.css';
 
+/** Share icon as Safari draws it, for the iPhone steps. */
+export const ShareIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+  </svg>
+);
+
+export function InstallSteps({ needsIOSSteps, steps }) {
+  if (needsIOSSteps) {
+    return (
+      <>
+        Tap <b>Share</b> <ShareIcon /> in Safari, then <b>Add to Home Screen</b>.
+      </>
+    );
+  }
+  return steps;
+}
+
 /**
- * "Install app" button. Shows only when the app can actually be installed:
- * opens the browser's install prompt, or on iPhone/iPad explains
- * Share > Add to Home Screen (Safari has no prompt). Hidden once installed.
+ * "Install app" button, always visible until the app is installed.
+ * Opens the browser's own install prompt when there is one; otherwise it
+ * shows the steps for that browser (iPhone Safari has no prompt at all).
  */
 export default function InstallApp({ className = '', label = 'Install app', onDone, children }) {
-  const { canInstall, needsIOSSteps, install } = useInstallPrompt();
+  const { installed, canInstall, needsIOSSteps, steps, install } = useInstallPrompt();
   const [showSteps, setShowSteps] = useState(false);
 
-  if (!canInstall && !needsIOSSteps) return null;
+  if (installed) return null;
 
   const handleClick = async () => {
     if (canInstall) {
@@ -24,17 +42,13 @@ export default function InstallApp({ className = '', label = 'Install app', onDo
 
   return (
     <span className="install-app">
-      <button type="button" className={className} onClick={handleClick} aria-expanded={needsIOSSteps ? showSteps : undefined}>
+      <button type="button" className={className} onClick={handleClick} aria-expanded={canInstall ? undefined : showSteps}>
         {children}
         {label}
       </button>
-      {showSteps && (
+      {showSteps && (needsIOSSteps || steps) && (
         <span className="install-app-steps" role="note">
-          Tap <b>Share</b>{' '}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
-          </svg>{' '}
-          then <b>Add to Home Screen</b>.
+          <InstallSteps needsIOSSteps={needsIOSSteps} steps={steps} />
         </span>
       )}
     </span>
