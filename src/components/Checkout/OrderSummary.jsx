@@ -3,15 +3,10 @@ import { formatPrice, cutoutImage } from '../../utils/helpers';
 import { CountUp } from '../UI/CountUp';
 import './OrderSummary.css';
 
-// Kept in sync with the same constants in server/src/routes/payments.js,
-// which is the authoritative total actually charged — this is display-only.
-const SHIPPING_FLAT_RATE = 270;
-const TAX_RATE = 0.08;
-
+// Same rule as server/src/routes/payments.js (the authority on what's
+// charged): free delivery, no tax added, so the total is the pieces.
 export function calculateTotals(subtotal) {
-  const shipping = subtotal > 0 ? SHIPPING_FLAT_RATE : 0;
-  const tax = subtotal * TAX_RATE;
-  return { shipping, tax, total: subtotal + shipping + tax };
+  return { total: subtotal };
 }
 
 const money = (v) => formatPrice(v);
@@ -21,7 +16,7 @@ const money = (v) => formatPrice(v);
  * into a single "Show order summary · total" bar, like most good checkouts.
  */
 export default function OrderSummary({ items, subtotal }) {
-  const { shipping, tax, total } = calculateTotals(subtotal);
+  const { total } = calculateTotals(subtotal);
   const [open, setOpen] = useState(false);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -73,11 +68,7 @@ export default function OrderSummary({ items, subtotal }) {
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd>{money(shipping)}</dd>
-            </div>
-            <div>
-              <dt>Tax (8%)</dt>
-              <dd>{money(tax)}</dd>
+              <dd className="is-free">Free</dd>
             </div>
             <div className="order-summary-total">
               <dt>Total</dt>

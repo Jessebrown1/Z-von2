@@ -282,3 +282,10 @@
     transform: translateY(16px);
   }
 }
+
+/* "Free" delivery value in the summaries */
+dd.is-free {
+  color: var(--accent) !important;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}

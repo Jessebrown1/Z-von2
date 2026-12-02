@@ -3,6 +3,8 @@ import { Navigate } from 'react-router-dom';
 import { CheckoutForm, OrderSummary, calculateTotals } from '../components/Checkout';
 import { Button } from '../components/UI';
 import { CheckoutSteps, TrustRow } from '../components/Cart/cartShared';
+import InstallApp from '../components/InstallApp/InstallApp';
+import { recordOrder } from '../components/InstallApp/installNudgeState';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/helpers';
@@ -75,6 +77,7 @@ export default function CheckoutPage() {
       const result = await verifyPayment(transaction.reference);
 
       setOrder({ id: result.reference, email: result.email });
+      recordOrder();
       clearCart();
     } catch (err) {
       if (err instanceof PaystackCancelledError) {
@@ -109,6 +112,10 @@ export default function CheckoutPage() {
             <li>On its way</li>
             <li>Delivered</li>
           </ol>
+          <div className="checkout-done-app">
+            <p>Follow your order from your home screen.</p>
+            <InstallApp className="checkout-done-app-btn" label="Get the app" />
+          </div>
           <div className="checkout-confirmation-actions">
             <Button to="/collection" variant="solid">
               Continue shopping

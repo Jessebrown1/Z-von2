@@ -17,11 +17,19 @@
 }
 
 .footer-statement {
+  flex: 1 1 auto;
+  min-width: 0;
   font-weight: 400;
-  font-size: clamp(40px, 5.6vw, 84px);
+  font-size: clamp(40px, 6vw, 92px);
   line-height: 0.98;
   color: var(--text-primary);
   max-width: 12ch;
+  text-wrap: balance;
+}
+
+/* "the fearless." always starts its own line */
+.footer-statement em {
+  display: block;
 }
 
 .footer-statement em {
@@ -31,8 +39,37 @@
 
 .footer-social {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
   flex-shrink: 0;
+}
+
+/* below laptop width the pills drop under the statement instead of squeezing it */
+@media (max-width: 1100px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .footer-statement {
+    font-size: clamp(44px, 9vw, 84px);
+    max-width: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-statement {
+    font-size: 40px;
+  }
+
+  .footer-social {
+    gap: var(--space-2);
+  }
+
+  .footer-social .footer-pill {
+    padding: 10px 14px;
+  }
 }
 
 .footer-pill {

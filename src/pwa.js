@@ -8,23 +8,59 @@ import { useEffect, useState } from 'react';
   The <head> tags live in index.html; this swaps them by route.
 */
 
-const APPS = {
-  shop: {
+/*
+  Shoppers can pick their home-screen icon before installing:
+  "signature" (the ZÉVON monogram badge, default) or "classic" (gold Z).
+  The choice swaps the shop manifest and the iPhone icon.
+*/
+export const ICON_OPTIONS = [
+  {
+    id: 'signature',
+    label: 'Signature',
+    preview: '/icons/signature-192.png',
     manifest: '/manifest.webmanifest',
+    appleIcon: '/icons/signature-apple-touch.png',
+  },
+  {
+    id: 'classic',
+    label: 'Classic',
+    preview: '/icons/zevon-192.png',
+    manifest: '/manifest-classic.webmanifest',
     appleIcon: '/icons/zevon-apple-touch.png',
-    title: 'ZÉVON',
-    theme: '#0a0a0a',
   },
-  admin: {
-    manifest: '/admin.webmanifest',
-    appleIcon: '/icons/admin-apple-touch.png',
-    title: 'ZÉVON Admin',
-    theme: '#0b0b0a',
-  },
+];
+const ICON_KEY = 'zevon_app_icon';
+
+export function getIconChoice() {
+  try {
+    const id = localStorage.getItem(ICON_KEY);
+    return ICON_OPTIONS.find((o) => o.id === id) || ICON_OPTIONS[0];
+  } catch {
+    return ICON_OPTIONS[0];
+  }
+}
+
+export function setIconChoice(id) {
+  try {
+    localStorage.setItem(ICON_KEY, id);
+  } catch {
+    /* private mode: the choice lasts for this page only */
+  }
+  syncAppManifest(window.location.pathname);
+}
+
+const ADMIN_APP = {
+  manifest: '/admin.webmanifest',
+  appleIcon: '/icons/admin-apple-touch.png',
+  title: 'ZÉVON Admin',
+  theme: '#0b0b0a',
 };
 
 export function syncAppManifest(pathname) {
-  const app = pathname.startsWith('/admin') ? APPS.admin : APPS.shop;
+  const icon = getIconChoice();
+  const app = pathname.startsWith('/admin')
+    ? ADMIN_APP
+    : { manifest: icon.manifest, appleIcon: icon.appleIcon, title: 'ZÉVON', theme: '#0a0a0a' };
   const set = (selector, attr, value) => {
     const el = document.querySelector(selector);
     if (el && el.getAttribute(attr) !== value) el.setAttribute(attr, value);
@@ -33,6 +69,11 @@ export function syncAppManifest(pathname) {
   set('#app-apple-icon', 'href', app.appleIcon);
   set('#app-title', 'content', app.title);
   set('meta[name="theme-color"]', 'content', app.theme);
+}
+
+/** Opens the install sheet (icon choice, then the browser's install). */
+export function openInstallSheet() {
+  window.dispatchEvent(new CustomEvent('zevon:install'));
 }
 
 export function registerServiceWorker() {

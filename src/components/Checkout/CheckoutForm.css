@@ -3,6 +3,18 @@
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
+  container-type: inline-size;
+}
+
+/* fields go one per row whenever the form itself is narrow, whatever the screen */
+@container (max-width: 560px) {
+  .checkout-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-card {
+    padding: var(--space-5);
+  }
 }
 
 /* ---- numbered section cards ---- */

@@ -137,7 +137,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
               <Link to="/" onClick={() => setIsAccountOpen(false)}>
                 View Site
               </Link>
-              <InstallApp label="Install admin app" onDone={() => setIsAccountOpen(false)} />
+              <InstallApp label="Install admin app" chooseIcon={false} onDone={() => setIsAccountOpen(false)} />
               <button type="button" onClick={handleLogout}>
                 Log Out
               </button>
@@ -176,7 +176,12 @@ export default function AdminNavbar({ tab, onTabChange }) {
         <Link to="/" onClick={() => setIsMenuOpen(false)}>
           View Site
         </Link>
-        <InstallApp className="admin-navbar-mobile-install" label="Install admin app" onDone={() => setIsMenuOpen(false)} />
+        <InstallApp
+          className="admin-navbar-mobile-install"
+          label="Install admin app"
+          chooseIcon={false}
+          onDone={() => setIsMenuOpen(false)}
+        />
         <div className="admin-navbar-mobile-theme">
           <span>Dark / light</span>
           <ThemeToggle className="admin-theme-toggle" />

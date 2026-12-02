@@ -39,7 +39,7 @@ export default function CartPage() {
     );
   }
 
-  const { shipping, tax, total } = calculateTotals(subtotal);
+  const { total } = calculateTotals(subtotal);
 
   return (
     <div className="cart-page">
@@ -83,13 +83,7 @@ export default function CartPage() {
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd>{money(shipping)}</dd>
-            </div>
-            <div>
-              <dt>Tax (8%)</dt>
-              <dd>
-                <CountUp value={tax} format={money} duration={600} />
-              </dd>
+              <dd className="is-free">Free</dd>
             </div>
             <div className="cart-page-total">
               <dt>Total</dt>

@@ -8,12 +8,9 @@ import { optionalAuth } from '../middleware/auth.js';
 
 const router = Router();
 
-// Kept in sync with the same constants in
-// src/components/Checkout/OrderSummary.jsx, which computes the same totals
-// client-side just for display — this route is the authoritative source
-// for what actually gets charged.
-const SHIPPING_FLAT_RATE = 270;
-const TAX_RATE = 0.08;
+// Delivery is free and prices already include everything, so the amount
+// charged is just the pieces. src/components/Checkout/OrderSummary.jsx shows
+// the same total; this route stays the authority for what gets charged.
 const DEFAULT_CURRENCY = process.env.PAYSTACK_CURRENCY || 'GHS';
 
 /**
@@ -30,10 +27,8 @@ async function computeAmount(items) {
     const quantity = Math.max(1, Math.floor(Number(line.quantity) || 1));
     subtotal += product.price * quantity;
   }
-  const shipping = subtotal > 0 ? SHIPPING_FLAT_RATE : 0;
-  const tax = subtotal * TAX_RATE;
-  const total = Math.round((subtotal + shipping + tax) * 100) / 100;
-  return { subtotal, shipping, tax, total, currency: DEFAULT_CURRENCY };
+  const total = Math.round(subtotal * 100) / 100;
+  return { subtotal, shipping: 0, tax: 0, total, currency: DEFAULT_CURRENCY };
 }
 
 function generateReference() {

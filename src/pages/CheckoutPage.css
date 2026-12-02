@@ -35,8 +35,8 @@
 
 .checkout-page-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  gap: var(--space-7);
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 32vw, 420px);
+  gap: clamp(var(--space-5), 3vw, var(--space-7));
   align-items: start;
 }
 
@@ -197,4 +197,26 @@
   .checkout-done-mark path {
     animation: none;
   }
+}
+
+/* quiet app offer after an order */
+.checkout-done-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.checkout-done-app-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

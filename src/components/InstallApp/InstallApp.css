@@ -45,68 +45,240 @@
   }
 }
 
-/* ---- after sign in: "get the app" card ---- */
-.install-banner {
+/* ---- the polite "Get the app" chip ---- */
+.install-nudge {
   position: fixed;
-  left: 50%;
+  left: max(16px, env(safe-area-inset-left));
   bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: calc(var(--z-drawer) + 20);
-  isolation: isolate;
-  width: min(560px, calc(100vw - 24px));
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  z-index: calc(var(--z-nav) - 3);
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border-radius: 22px;
+  padding: 5px;
+  border-radius: 999px;
   border: 1px solid var(--glass-border-gold);
-  background: radial-gradient(120% 120% at 0% 0%, rgba(201, 169, 97, 0.18), transparent 55%), var(--bg-primary);
-  box-shadow: var(--shadow-lg);
-  color: var(--text-primary);
-  transform: translateX(-50%);
-  animation: install-banner-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--shadow-md);
+  animation: nudge-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.install-banner.is-admin {
-  background: radial-gradient(120% 120% at 0% 0%, rgba(201, 169, 97, 0.18), transparent 55%), #0f0f0d;
-  color: #f2efe8;
-}
-
-@keyframes install-banner-in {
+@keyframes nudge-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 40px) scale(0.97);
+    transform: translateY(16px);
   }
 }
 
-.install-banner-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.install-banner-copy {
-  min-width: 0;
-}
-
-.install-banner-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  line-height: 1.15;
-}
-
-.install-banner-text {
-  margin-top: 3px;
+.install-nudge-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 12px 3px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
   font-size: 13px;
-  line-height: 1.45;
+  cursor: pointer;
+}
+
+.install-nudge-main img {
+  border-radius: 8px;
+}
+
+.install-nudge-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.install-nudge-close:hover {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+}
+
+.install-nudge-close svg,
+.install-sheet-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* ---- install sheet: pick an icon, then install ---- */
+.install-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-drawer) + 30);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.install-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: sheet-fade 0.35s ease backwards;
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.install-sheet {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px 28px;
+  border-radius: 28px;
+  border: 1px solid var(--glass-border-gold);
+  background: radial-gradient(120% 60% at 50% 0%, rgba(201, 169, 97, 0.2), transparent 60%), #0c0c0b;
+  color: #f2efe8;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  animation: sheet-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+}
+
+.install-sheet-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.install-sheet-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.install-sheet-phone img {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 169, 97, 0.25);
+  animation: icon-swap 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-4deg);
+  }
+}
+
+.install-sheet-phone span {
+  font-size: 12px;
   opacity: 0.75;
 }
 
-.install-banner-text svg {
-  width: 14px;
-  height: 14px;
-  vertical-align: -2px;
+.install-sheet-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c9a961;
+}
+
+.install-sheet-title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.install-sheet-label {
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.install-sheet-icons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.install-sheet-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.install-sheet-icon img {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+}
+
+.install-sheet-icon:hover {
+  transform: translateY(-2px);
+}
+
+.install-sheet-icon.is-on {
+  border-color: #c9a961;
+  background: rgba(201, 169, 97, 0.1);
+  box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.12);
+}
+
+.install-sheet-steps {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.install-sheet-steps svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -114,63 +286,51 @@
   stroke-linejoin: round;
 }
 
-.install-banner-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.install-banner-go,
-.install-banner-later {
-  padding: 10px 18px;
-  border-radius: 999px;
+.install-sheet-go {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
   border: 0;
-  font-size: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e8c98a, #c9a961 55%, #7a6537);
+  color: #14110b;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.install-banner-go {
-  background: linear-gradient(135deg, #e8c98a, #c9a961 55%, #7a6537);
-  color: #14110b;
-}
-
-.install-banner-later {
-  background: transparent;
-  color: inherit;
-  opacity: 0.7;
-}
-
-.install-banner-later:hover {
-  opacity: 1;
+.install-sheet-go:disabled {
+  cursor: progress;
+  opacity: 0.8;
 }
 
 @media (max-width: 520px) {
-  .install-banner {
-    grid-template-columns: auto 1fr;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+  .install-sheet-root {
+    align-items: end;
+    padding: 0;
   }
 
-  .install-banner-actions {
-    grid-column: 1 / -1;
-    flex-direction: row-reverse;
+  .install-sheet {
+    width: 100%;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    animation-name: sheet-up;
   }
 
-  .install-banner-actions button {
-    flex: 1;
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .install-banner {
+  .install-nudge,
+  .install-sheet,
+  .install-sheet-backdrop,
+  .install-sheet-phone img {
     animation: none;
   }
-}
-
-/* the stylist button waits until the card is answered */
-body:has(.install-banner) .zevon-ai-trigger {
-  opacity: 0;
-  pointer-events: none;
 }

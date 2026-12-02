@@ -1,142 +1,470 @@
-.style-dna-page {
-  padding: calc(var(--nav-height) + var(--space-8)) var(--gutter) var(--space-10);
+/* ---- ZÉVON DNA page ---- */
+.dna-page {
+  position: relative;
+  max-width: var(--max-content-width);
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0%, rgba(201, 169, 97, 0.06), transparent 55%), var(--bg-primary);
-  max-width: 720px;
   margin: 0 auto;
+  padding: calc(var(--nav-height) + var(--space-7)) var(--gutter) var(--space-10);
+  overflow-x: clip;
 }
 
-.style-dna-page h1 {
-  font-weight: 400;
-  font-size: var(--fs-h2);
+.dna-page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 720px;
+  background: radial-gradient(50% 60% at 75% 10%, rgba(201, 169, 97, 0.16), transparent 70%),
+    radial-gradient(40% 40% at 10% 0%, rgba(201, 169, 97, 0.06), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dna-page--center,
+.dna-page--loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+}
+
+.dna-loading-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border);
+  border-top-color: var(--accent);
+  animation: dna-spin 1s linear infinite;
+}
+
+@keyframes dna-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dna-error {
+  color: var(--color-error);
+}
+
+.dna-eyebrow {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---- hero ---- */
+.dna-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  align-items: center;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.dna-hero > * {
+  animation: dna-rise 0.9s var(--ease-out) backwards;
+}
+
+.dna-hero > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+@keyframes dna-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.dna-title {
   margin-top: var(--space-3);
-  margin-bottom: var(--space-9);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 96px);
+  line-height: 0.98;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
-.style-dna-page--empty {
+.dna-title em {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.dna-lede {
+  margin-top: var(--space-5);
+  max-width: 44ch;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.dna-signature {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dna-signature li {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-gold);
+  background: var(--glass-bg);
+  font-size: 12px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: capitalize;
+  color: var(--text-primary);
+  animation: dna-rise 0.7s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 90ms + 500ms);
+}
+
+/* ---- mood ring ---- */
+.dna-ring {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.dna-ring::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.18), transparent 70%);
+  filter: blur(10px);
+  animation: dna-breathe 5s ease-in-out infinite;
+}
+
+@keyframes dna-breathe {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+.dna-ring svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.dna-ring-track {
+  fill: none;
+  stroke: var(--glass-border);
+  stroke-width: 14;
+}
+
+.dna-ring-arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  animation: dna-arc 1.3s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 140ms + 300ms);
+}
+
+@keyframes dna-arc {
+  from {
+    stroke-dasharray: 0 999;
+  }
+}
+
+.dna-ring-center {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: var(--space-5);
-  min-height: 60vh;
 }
 
-.style-dna-page--empty h1 {
-  margin-bottom: 0;
-}
-
-.style-dna-page--empty p {
-  color: var(--text-secondary);
-  max-width: 420px;
-}
-
-/* ---- Profile ---- */
-.style-profile-bars {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin-bottom: var(--space-8);
-}
-
-.style-profile-bar-row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.style-profile-bar-label {
+.dna-ring-center strong {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
-.style-profile-bar-track {
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-}
-
-.style-profile-bar-fill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--accent-dim), var(--accent-bright));
-  transition: width var(--duration-slow) var(--ease-out-soft);
-}
-
-.style-signature {
-  padding: var(--space-6);
-  border-radius: var(--radius-md);
-  border: var(--border-hairline);
-  background: var(--glass-bg);
-  margin-bottom: var(--space-9);
-}
-
-.style-signature-heading {
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-wide);
+.dna-ring-center span {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: var(--space-4);
 }
 
-.style-signature ul {
-  display: flex;
-  flex-direction: column;
+/* ---- mood cards ---- */
+.dna-moods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: var(--space-3);
 }
 
-.style-signature li {
-  font-family: var(--font-serif);
-  font-size: 18px;
-  color: var(--text-primary);
-  letter-spacing: var(--tracking-normal);
+.dna-mood {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: 22px;
+  border: 1px solid var(--surface-subtle-border);
+  background: radial-gradient(120% 80% at 100% 0%, var(--glow), transparent 60%), var(--surface-subtle);
+  overflow: hidden;
+  animation: dna-rise 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 90ms + 400ms);
+  transition: transform var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
 }
 
-/* ---- Recommendations ---- */
-.style-recommendations-heading {
-  font-size: var(--fs-micro);
+.dna-mood:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-gold);
+}
+
+.dna-mood:first-child {
+  border-color: var(--glass-border-gold);
+}
+
+.dna-mood-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dna-mood-rank {
+  font-size: 11px;
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-secondary);
+}
+
+.dna-mood-pct {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dna-mood h3 {
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.dna-mood p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.dna-mood-bar {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  display: block;
+}
+
+.dna-mood-bar > span {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+  transform-origin: left;
+  animation: dna-bar 1.2s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 90ms + 700ms);
+}
+
+@keyframes dna-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- recommendations ---- */
+.dna-section {
+  margin-top: var(--space-9);
+}
+
+.dna-section-head {
+  margin-bottom: var(--space-6);
+}
+
+.dna-section-head h2,
+.dna-stretch h2 {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.dna-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: var(--space-5);
+}
+
+.dna-stretch {
+  margin-top: var(--space-9);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  align-items: center;
+  gap: var(--space-7);
+  padding: var(--space-7);
+  border-radius: 28px;
+  border: 1px solid var(--glass-border-gold);
+  background: radial-gradient(80% 100% at 0% 100%, rgba(201, 169, 97, 0.14), transparent 60%), var(--glass-bg);
+}
+
+.dna-stretch-copy p:last-child {
+  margin-top: var(--space-4);
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ---- empty state ---- */
+.dna-hero--empty {
+  display: block;
+  max-width: 820px;
+}
+
+.dna-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dna-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: 22px;
+  border: 1px solid var(--surface-subtle-border);
+  background: var(--surface-subtle);
+  animation: dna-rise 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 110ms + 300ms);
+}
+
+.dna-steps span {
+  font-size: 11px;
+  letter-spacing: var(--tracking-wider);
+  color: var(--accent);
+}
+
+.dna-steps strong {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.dna-steps p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.dna-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.dna-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent) 55%, var(--accent-dim));
+  color: #14110b;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--text-secondary);
-  margin-bottom: var(--space-5);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.style-recommendations-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-  margin-bottom: var(--space-9);
+.dna-btn:hover {
+  transform: translateY(-2px);
 }
 
-.style-stretch-pick {
-  padding: var(--space-6);
-  border-radius: var(--radius-md);
+.dna-btn--ghost {
+  background: transparent;
   border: 1px solid var(--glass-border-gold);
-  background: linear-gradient(155deg, rgba(201, 169, 97, 0.08), transparent);
+  color: var(--text-primary);
 }
 
-.style-stretch-pick-inner {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: var(--space-6);
-  align-items: center;
-}
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+  .dna-hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
 
-.style-stretch-pick-reason {
-  font-size: var(--fs-body);
-  color: var(--text-secondary);
-  line-height: 1.6;
+  .dna-ring {
+    width: min(78vw, 320px);
+    order: -1;
+  }
+
+  .dna-stretch {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
 }
 
 @media (max-width: 640px) {
-  .style-recommendations-grid {
-    grid-template-columns: 1fr 1fr;
+  .dna-page {
+    padding-top: calc(var(--nav-height) + var(--space-5));
   }
 
-  .style-stretch-pick-inner {
+  .dna-hero {
+    padding-bottom: var(--space-6);
+  }
+
+  .dna-steps {
     grid-template-columns: 1fr;
+  }
+
+  .dna-mood {
+    padding: var(--space-4);
+  }
+
+  .dna-section,
+  .dna-stretch {
+    margin-top: var(--space-8);
+  }
+
+  .dna-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .dna-actions .dna-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-page *,
+  .dna-ring::before {
+    animation: none !important;
   }
 }

@@ -1,0 +1,84 @@
+{
+  "id": "/",
+  "name": "ZÉVON",
+  "short_name": "ZÉVON",
+  "description": "Premium streetwear: hoodies, tees, outerwear and accessories.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/icons/zevon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/zevon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/zevon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/zevon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Collection",
+      "url": "/collection",
+      "icons": [
+        {
+          "src": "/icons/zevon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Women",
+      "url": "/collection?for=women",
+      "icons": [
+        {
+          "src": "/icons/zevon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "url": "/cart",
+      "icons": [
+        {
+          "src": "/icons/zevon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "My orders",
+      "url": "/account/orders",
+      "icons": [
+        {
+          "src": "/icons/zevon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

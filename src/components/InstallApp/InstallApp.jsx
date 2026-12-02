@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useInstallPrompt } from '../../pwa';
+import { openInstallSheet, useInstallPrompt } from '../../pwa';
 import './InstallApp.css';
 
 /** Share icon as Safari draws it, for the iPhone steps. */
@@ -25,13 +25,19 @@ export function InstallSteps({ needsIOSSteps, steps }) {
  * Opens the browser's own install prompt when there is one; otherwise it
  * shows the steps for that browser (iPhone Safari has no prompt at all).
  */
-export default function InstallApp({ className = '', label = 'Install app', onDone, children }) {
+export default function InstallApp({ className = '', label = 'Install app', onDone, children, chooseIcon = true }) {
   const { installed, canInstall, needsIOSSteps, steps, install } = useInstallPrompt();
   const [showSteps, setShowSteps] = useState(false);
 
   if (installed) return null;
 
   const handleClick = async () => {
+    // the shop lets people pick their icon first; the admin app has one icon
+    if (chooseIcon) {
+      onDone?.();
+      openInstallSheet();
+      return;
+    }
     if (canInstall) {
       await install();
       onDone?.();
