@@ -1,11 +1,71 @@
+/*
+  Admin dashboard theme: dark cards with a lime accent, always dark (even
+  when the shop is in light mode). The shared tokens below are re-pointed
+  inside .admin-page so existing admin screens (orders, products, forms)
+  pick up the same look automatically.
+*/
 .admin-page {
+  --adm-bg: #141517;
+  --adm-card: #212226;
+  --adm-card-2: #2b2c31;
+  --adm-line: rgba(255, 255, 255, 0.07);
+  --adm-text: #f2f2ef;
+  --adm-muted: #8f9095;
+  --adm-white: #f4f4f1;
+  --adm-ink: #121315;
+  --adm-accent: #c6ef7e;
+  --adm-on-accent: #10130b;
+  --adm-red: #ef6461;
+  --adm-radius: 26px;
+
+  --bg-primary: var(--adm-bg);
+  --bg-surface: #1a1b1e;
+  --text-primary: var(--adm-text);
+  --text-secondary: var(--adm-muted);
+  --accent: var(--adm-accent);
+  --accent-bright: #d8f7a0;
+  --accent-dim: #8db352;
+  --glass-bg: var(--adm-card);
+  --glass-bg-strong: var(--adm-card);
+  --glass-border: var(--adm-line);
+  --glass-border-gold: rgba(198, 239, 126, 0.35);
+  --border-hairline: 1px solid var(--adm-line);
+  --border-gold: 1px solid rgba(198, 239, 126, 0.35);
+  --color-error: var(--adm-red);
+  --font-serif: var(--font-sans);
+
+  color-scheme: dark;
   min-height: 100vh;
-  background: var(--bg-primary);
+  background: var(--adm-bg);
+  color: var(--adm-text);
+}
+
+.admin-page .glass {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.admin-page .glass::before,
+.admin-page .glass::after {
+  display: none;
+}
+
+.admin-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .admin-page-body {
-  padding: calc(var(--nav-height) + var(--space-6)) var(--gutter) var(--space-10);
-  max-width: var(--max-content-width);
+  padding: 104px 14px var(--space-9);
+  max-width: 1440px;
   margin: 0 auto;
 }
 
@@ -123,4 +183,92 @@
   .admin-field-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Dashboard look for the Orders & Products screens ---------- */
+.admin-page .admin-page-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 4px 4px 18px;
+}
+
+.admin-page .admin-stat-value {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.admin-page .admin-order-row,
+.admin-page .admin-product-card {
+  border-radius: 22px;
+}
+
+.admin-page .order-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--adm-card-2);
+  color: var(--adm-muted);
+}
+
+.admin-page .order-status--paid {
+  background: rgba(198, 239, 126, 0.14);
+  color: var(--adm-accent);
+}
+
+.admin-page .order-status--completed {
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+}
+
+.admin-page .order-status--cancelled {
+  background: rgba(239, 100, 97, 0.16);
+  color: var(--adm-red);
+}
+
+.admin-page .admin-order-advance,
+.admin-page .admin-add-btn {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+  font-weight: 500;
+}
+
+.admin-page .admin-order-cancel {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(239, 100, 97, 0.4);
+  color: var(--adm-red);
+}
+
+.admin-page .admin-products-filter {
+  border-radius: var(--radius-pill);
+}
+
+.admin-page .admin-products-filter.is-active {
+  background: var(--adm-white);
+  color: var(--adm-ink);
+  border-color: transparent;
+}
+
+.admin-page .admin-product-actions button {
+  border-radius: var(--radius-pill);
+}
+
+.admin-page .admin-field input,
+.admin-page .admin-field select,
+.admin-page .admin-field textarea {
+  border-radius: 14px;
+}
+
+.admin-page .admin-submit {
+  border-radius: var(--radius-pill);
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
 }

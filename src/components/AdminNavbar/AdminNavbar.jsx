@@ -1,15 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import ThemeToggle from '../ThemeToggle';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './AdminNavbar.css';
 
+const ICONS = {
+  overview: (
+    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+  ),
+  orders: (
+    <>
+      <path d="M6 7h12l-1 13H7z" />
+      <path d="M9 7a3 3 0 0 1 6 0" />
+    </>
+  ),
+  products: (
+    <path d="M8 4 4 6.5 2.5 11l3 1.2V20h13v-7.8l3-1.2L20 6.5 16 4a4 4 0 0 1-8 0Z" />
+  ),
+};
+
 const ADMIN_TABS = [
-  { id: 'overview', label: 'Overview' },
+  { id: 'overview', label: 'Dashboard' },
   { id: 'orders', label: 'Orders' },
   { id: 'products', label: 'Products' },
 ];
+
+const TabIcon = ({ id }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="admin-navbar-icon">
+    {ICONS[id]}
+  </svg>
+);
 
 /**
  * Dedicated top nav for /admin — deliberately doesn't share the storefront
@@ -65,8 +85,11 @@ export default function AdminNavbar({ tab, onTabChange }) {
   return (
     <>
       <header className="admin-navbar">
-        <Link to="/" className="admin-navbar-mark">
-          ZÉVON <span className="admin-navbar-badge">Admin</span>
+        <Link to="/" className="admin-navbar-mark" aria-label="ZÉVON store">
+          <span className="admin-navbar-logo" aria-hidden="true">
+            Z
+          </span>
+          <span className="admin-navbar-wordmark">ZÉVON</span>
         </Link>
 
         <nav
@@ -87,13 +110,13 @@ export default function AdminNavbar({ tab, onTabChange }) {
               className={`admin-navbar-link ${tab === t.id ? 'is-active' : ''}`}
               onClick={() => selectTab(t.id)}
             >
+              <TabIcon id={t.id} />
               {t.label}
             </button>
           ))}
         </nav>
 
         <div className="admin-navbar-actions">
-          <ThemeToggle className="admin-navbar-theme-toggle" />
 
           <div className="admin-navbar-account" ref={accountRef}>
             <button
@@ -105,7 +128,6 @@ export default function AdminNavbar({ tab, onTabChange }) {
               aria-label="Account menu"
             >
               <span className="admin-navbar-avatar">{initials}</span>
-              <span className="admin-navbar-name">{user?.firstName}</span>
             </button>
 
             <div className={`admin-navbar-dropdown glass ${isAccountOpen ? 'is-open' : ''}`}>
@@ -117,6 +139,10 @@ export default function AdminNavbar({ tab, onTabChange }) {
               </button>
             </div>
           </div>
+
+          <Link to="/" className="admin-navbar-cta">
+            View store
+          </Link>
 
           <button
             type="button"
@@ -139,6 +165,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
             className={tab === t.id ? 'is-active' : ''}
             onClick={() => selectTab(t.id)}
           >
+            <TabIcon id={t.id} />
             {t.label}
           </button>
         ))}
@@ -148,7 +175,6 @@ export default function AdminNavbar({ tab, onTabChange }) {
         <button type="button" className="admin-navbar-mobile-logout" onClick={handleLogout}>
           Log Out
         </button>
-        <ThemeToggle className="admin-navbar-mobile-theme-toggle" />
       </div>
     </>
   );
