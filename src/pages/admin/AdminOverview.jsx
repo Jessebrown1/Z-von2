@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useProducts } from '../../context/ProductsContext';
 import { cutoutImage, formatPrice } from '../../utils/helpers';
 import { fetchAllOrders } from '../../utils/adminApi';
+import { CountUp } from './adminMotion';
 import './AdminOverview.css';
 
 const SALE_STATUSES = new Set(['paid', 'completed']);
@@ -172,7 +173,7 @@ function MonthBars({ months, mode, currency }) {
         const change = i > 0 ? pctChange(v, values[i - 1]) : null;
         const isHi = i === highlight;
         return (
-          <div key={m.key} className="ov-bar-col">
+          <div key={m.key} className="ov-bar-col" style={{ '--i': i }}>
             <div className="ov-bar-track">
               <div
                 className={`ov-bar ${isHi ? 'is-hi' : ''}`}
@@ -235,7 +236,7 @@ function DailyChart({ days, currency }) {
         const bottom = y(Math.min(d.amount, prev));
         const bodyH = Math.max(6, bottom - top);
         return (
-          <g key={d.key} className={up ? 'is-up' : 'is-down'}>
+          <g key={d.key} className={up ? 'is-up' : 'is-down'} style={{ '--i': i }}>
             <title>
               {d.label}: {money(d.amount, currency)}
             </title>
@@ -277,14 +278,14 @@ function CategoryGauge({ categories }) {
     <svg viewBox="0 0 220 120" className="ov-gauge" role="img" aria-label="Units sold by category">
       <path d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`} className="ov-gauge-track" />
       {arcs.map((a) => (
-        <path key={a.name} d={a.d} stroke={a.color} className="ov-gauge-arc">
+        <path key={a.name} d={a.d} stroke={a.color} className="ov-gauge-arc" pathLength="1" style={{ '--i': arcs.indexOf(a) }}>
           <title>
             {a.name}: {a.n}
           </title>
         </path>
       ))}
       <text x={cx} y={cy - 18} textAnchor="middle" className="ov-gauge-value">
-        {total}
+        <CountUp value={total} />
       </text>
       <text x={cx} y={cy} textAnchor="middle" className="ov-gauge-label">
         pieces sold
@@ -369,7 +370,9 @@ export default function AdminOverview({ onNavigate }) {
       <section className="ov-col">
         <div className="ov-balance">
           <p className="ov-label">Total revenue</p>
-          <p className="ov-hero">{money(stats.revenue, currency)}</p>
+          <p className="ov-hero">
+            <CountUp value={stats.revenue} format={(v) => money(v, currency)} duration={1200} />
+          </p>
 
           <div className="ov-kv">
             <span>
@@ -377,7 +380,9 @@ export default function AdminOverview({ onNavigate }) {
               <br />
               this month
             </span>
-            <strong>{money(stats.thisMonth.revenue, currency)}</strong>
+            <strong>
+              <CountUp value={stats.thisMonth.revenue} format={(v) => money(v, currency)} />
+            </strong>
             <Trend value={monthChange} />
           </div>
           <div className="ov-kv">
@@ -386,7 +391,9 @@ export default function AdminOverview({ onNavigate }) {
               <br />
               this month
             </span>
-            <strong>{stats.thisMonth.orders}</strong>
+            <strong>
+              <CountUp value={stats.thisMonth.orders} />
+            </strong>
             <Trend value={ordersChange} />
           </div>
         </div>
@@ -410,7 +417,12 @@ export default function AdminOverview({ onNavigate }) {
             <span className="ov-pill">6 months</span>
           </div>
           <p className="ov-small">Total</p>
-          <p className="ov-big">{barMode === 'revenue' ? `+${money(barTotal, currency)}` : `${barTotal} orders`}</p>
+          <p className="ov-big">
+            <CountUp
+              value={barTotal}
+              format={(v) => (barMode === 'revenue' ? `+${money(v, currency)}` : `${Math.round(v)} orders`)}
+            />
+          </p>
           <MonthBars months={stats.months} mode={barMode} currency={currency} />
         </div>
 
@@ -482,11 +494,15 @@ export default function AdminOverview({ onNavigate }) {
               <span>Lowest day</span>
             </div>
             <div>
-              <strong>{stats.units}</strong>
+              <strong>
+                <CountUp value={stats.units} />
+              </strong>
               <span>Pieces sold</span>
             </div>
             <div>
-              <strong>{stats.customers}</strong>
+              <strong>
+                <CountUp value={stats.customers} />
+              </strong>
               <span>Customers</span>
             </div>
           </div>
@@ -505,7 +521,9 @@ export default function AdminOverview({ onNavigate }) {
                 <path d="M9 7a3 3 0 0 1 6 0" />
               </svg>
             </div>
-            <p className="ov-stat-value">{money(stats.avgOrder, currency)}</p>
+            <p className="ov-stat-value">
+              <CountUp value={stats.avgOrder} format={(v) => money(v, currency)} />
+            </p>
           </div>
 
           <div className="ov-card ov-card--white">
@@ -520,12 +538,16 @@ export default function AdminOverview({ onNavigate }) {
                 <circle cx="12" cy="12" r="9" />
               </svg>
             </div>
-            <p className="ov-stat-value">{products.length}</p>
+            <p className="ov-stat-value">
+              <CountUp value={products.length} />
+            </p>
           </div>
 
           <div className="ov-card ov-card--goal">
             <p className="ov-goal-title">Monthly revenue goal</p>
-            <p className="ov-goal-value">{money(stats.thisMonth.revenue, currency)}</p>
+            <p className="ov-goal-value">
+              <CountUp value={stats.thisMonth.revenue} format={(v) => money(v, currency)} />
+            </p>
             <span className={`ov-status ${onTrack ? 'is-on' : 'is-off'}`}>{onTrack ? 'On track' : 'Behind'}</span>
             <div className="ov-goal-bar" aria-label={`${goalPct}% of goal`}>
               <span style={{ width: `${goalPct}%` }} />
@@ -564,12 +586,12 @@ export default function AdminOverview({ onNavigate }) {
 
         <ul className="ov-recent">
           {stats.recent.length === 0 && <li className="ov-empty">No orders yet.</li>}
-          {stats.recent.map((o) => {
+          {stats.recent.map((o, i) => {
             const ok = SALE_STATUSES.has(o.status);
             const first = getProductById(o.items?.[0]?.id);
             const extra = (o.items?.length || 0) - 1;
             return (
-              <li key={o.reference} className="ov-recent-row">
+              <li key={o.reference} className="ov-recent-row" style={{ '--i': i }}>
                 <span className={`ov-recent-icon is-${o.status}`} aria-hidden="true">
                   {o.status === 'cancelled' ? '×' : ok ? '✓' : '…'}
                 </span>
