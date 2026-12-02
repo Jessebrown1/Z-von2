@@ -1,43 +1,99 @@
 /*
-  Admin dashboard theme: dark cards with a lime accent, always dark (even
-  when the shop is in light mode). The shared tokens below are re-pointed
-  inside .admin-page so existing admin screens (orders, products, forms)
-  pick up the same look automatically.
+  Admin dashboard theme in ZÉVON colours (warm black / ivory with gold).
+  Follows the site's dark/light setting. The shared site tokens are
+  re-pointed inside .admin-page so every admin screen (dashboard, orders,
+  products, forms) picks up the same look.
 */
 .admin-page {
-  --adm-bg: #141517;
-  --adm-card: #212226;
-  --adm-card-2: #2b2c31;
-  --adm-line: rgba(255, 255, 255, 0.07);
-  --adm-text: #f2f2ef;
-  --adm-muted: #8f9095;
-  --adm-white: #f4f4f1;
-  --adm-ink: #121315;
-  --adm-accent: #c6ef7e;
-  --adm-on-accent: #10130b;
-  --adm-red: #ef6461;
+  /* dark (default) */
+  --adm-bg: #0b0b0a;
+  --adm-card: #161513;
+  --adm-card-2: #201e1b;
+  --adm-line: rgba(233, 229, 221, 0.08);
+  --adm-text: #e9e5dd;
+  --adm-muted: #8a8579;
+  --adm-accent: #c9a961;
+  --adm-accent-strong: #c9a961;
+  --adm-accent-bright: #e8c98a;
+  --adm-accent-soft: rgba(201, 169, 97, 0.14);
+  --adm-accent-line: rgba(201, 169, 97, 0.38);
+  --adm-on-accent: #14120e;
+  --adm-red: #d9725f;
+  --adm-red-soft: rgba(217, 114, 95, 0.15);
+  --adm-on-red: #ffffff;
+  /* "highlight" cards (the white ones in the design) */
+  --adm-white: #efe9dc;
+  --adm-ink: #14120e;
+  --adm-hi-muted: #7c7568;
+  --adm-hi-track: #ddd5c4;
+  --adm-hi-img: #e2dacb;
+  /* chart details */
+  --adm-stripe-a: #2a2723;
+  --adm-stripe-b: #1d1b18;
+  --adm-zero: #34312c;
+  --adm-avg-line: rgba(233, 229, 221, 0.3);
+  --adm-chip-bg: rgba(11, 11, 10, 0.72);
+  --adm-donut-3: #e9e5dd;
+  --adm-donut-4: #6e675b;
+  --adm-donut-5: #8a6f3b;
+  --adm-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   --adm-radius: 26px;
 
   --bg-primary: var(--adm-bg);
-  --bg-surface: #1a1b1e;
+  --bg-surface: var(--adm-card-2);
   --text-primary: var(--adm-text);
   --text-secondary: var(--adm-muted);
   --accent: var(--adm-accent);
-  --accent-bright: #d8f7a0;
-  --accent-dim: #8db352;
+  --accent-bright: var(--adm-accent-bright);
+  --accent-dim: #8a6f3b;
   --glass-bg: var(--adm-card);
   --glass-bg-strong: var(--adm-card);
   --glass-border: var(--adm-line);
-  --glass-border-gold: rgba(198, 239, 126, 0.35);
+  --glass-border-gold: var(--adm-accent-line);
   --border-hairline: 1px solid var(--adm-line);
-  --border-gold: 1px solid rgba(198, 239, 126, 0.35);
+  --border-gold: 1px solid var(--adm-accent-line);
   --color-error: var(--adm-red);
-  --font-serif: var(--font-sans);
 
   color-scheme: dark;
   min-height: 100vh;
   background: var(--adm-bg);
   color: var(--adm-text);
+  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+
+/* light */
+:root[data-theme='light'] .admin-page {
+  --adm-bg: #f3efe6;
+  --adm-card: #ffffff;
+  --adm-card-2: #f5f1e8;
+  --adm-line: rgba(28, 25, 19, 0.09);
+  --adm-text: #1c1913;
+  --adm-muted: #7a7466;
+  --adm-accent: #c9a961;
+  --adm-accent-strong: #9c7c3c;
+  --adm-accent-bright: #b8954f;
+  --adm-accent-soft: rgba(169, 138, 76, 0.14);
+  --adm-accent-line: rgba(169, 138, 76, 0.45);
+  --adm-on-accent: #1c1913;
+  --adm-red: #c0553f;
+  --adm-red-soft: rgba(192, 85, 63, 0.12);
+  --adm-white: #1c1913;
+  --adm-ink: #f6f2ea;
+  --adm-hi-muted: #a49c8c;
+  --adm-hi-track: #3a352d;
+  --adm-hi-img: #2c2822;
+  --adm-stripe-a: #e7e0d1;
+  --adm-stripe-b: #f3eee4;
+  --adm-zero: #d9d1c1;
+  --adm-avg-line: rgba(28, 25, 19, 0.28);
+  --adm-chip-bg: rgba(255, 255, 255, 0.88);
+  --adm-donut-3: #1c1913;
+  --adm-donut-4: #b9ae98;
+  --adm-donut-5: #8a6f3b;
+  --adm-shadow: 0 16px 40px rgba(60, 45, 20, 0.12);
+  --accent-dim: #a98a4c;
+
+  color-scheme: light;
 }
 
 .admin-page .glass {
@@ -187,10 +243,9 @@
 
 /* ---------- Dashboard look for the Orders & Products screens ---------- */
 .admin-page .admin-page-title {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-size: clamp(28px, 3vw, 40px);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 48px);
   margin: 4px 4px 18px;
 }
 
@@ -216,8 +271,8 @@
 }
 
 .admin-page .order-status--paid {
-  background: rgba(198, 239, 126, 0.14);
-  color: var(--adm-accent);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-strong);
 }
 
 .admin-page .order-status--completed {
@@ -226,7 +281,7 @@
 }
 
 .admin-page .order-status--cancelled {
-  background: rgba(239, 100, 97, 0.16);
+  background: var(--adm-red-soft);
   color: var(--adm-red);
 }
 
@@ -243,7 +298,7 @@
 .admin-page .admin-order-cancel {
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(239, 100, 97, 0.4);
+  border: 1px solid var(--adm-red-soft);
   color: var(--adm-red);
 }
 

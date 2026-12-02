@@ -1,4 +1,4 @@
-/* ZÉVON admin dashboard (bento layout, dark cards, lime accent). */
+/* ZÉVON admin dashboard (bento layout; colours come from AdminPage.css tokens). */
 .ov {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 1.55fr) minmax(260px, 1fr);
@@ -62,11 +62,11 @@
 }
 
 .ov-empty--dark {
-  color: #6b6c70;
+  color: var(--adm-hi-muted);
 }
 
 .is-lime {
-  color: var(--adm-accent);
+  color: var(--adm-accent-strong);
 }
 
 .is-red {
@@ -117,7 +117,7 @@
 }
 
 .ov-trend.is-up svg {
-  stroke: var(--adm-accent);
+  stroke: var(--adm-accent-strong);
 }
 
 .ov-trend.is-down svg {
@@ -186,7 +186,7 @@
   width: 100%;
   max-width: 44px;
   border-radius: 22px;
-  background: repeating-linear-gradient(135deg, #3a3b40 0 4px, #2a2b2f 4px 9px);
+  background: repeating-linear-gradient(135deg, var(--adm-stripe-a) 0 4px, var(--adm-stripe-b) 4px 9px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,13 +217,13 @@
   border-radius: 8px;
   font-size: 10px;
   font-weight: 600;
-  background: rgba(20, 21, 23, 0.75);
+  background: var(--adm-chip-bg);
   color: var(--adm-text);
 }
 
 .ov-chip.is-down {
   background: var(--adm-red);
-  color: #fff;
+  color: var(--adm-on-red);
 }
 
 .ov-bar.is-hi .ov-chip {
@@ -294,7 +294,7 @@
 }
 
 .ov-quick-tile:hover {
-  border-color: rgba(198, 239, 126, 0.4);
+  border-color: var(--adm-accent-line);
 }
 
 /* ---------------- toolbar ---------------- */
@@ -371,7 +371,7 @@
   height: 40px;
   object-fit: contain;
   border-radius: 10px;
-  background: #e7e7e2;
+  background: var(--adm-hi-img);
 }
 
 .ov-top-chip p {
@@ -384,7 +384,7 @@
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #77787c;
+  color: var(--adm-hi-muted);
 }
 
 .ov-top-chip strong {
@@ -407,7 +407,7 @@
 }
 
 .ov-avg-line {
-  stroke: rgba(255, 255, 255, 0.35);
+  stroke: var(--adm-avg-line);
   stroke-dasharray: 4 5;
 }
 
@@ -442,7 +442,7 @@
 }
 
 .ov-zero {
-  fill: #3a3b40;
+  fill: var(--adm-zero);
 }
 
 .ov-side-stats {
@@ -558,12 +558,12 @@
 }
 
 .ov-status.is-on {
-  background: rgba(198, 239, 126, 0.12);
-  color: var(--adm-accent);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-strong);
 }
 
 .ov-status.is-off {
-  background: rgba(239, 100, 97, 0.12);
+  background: var(--adm-red-soft);
   color: var(--adm-red);
 }
 
@@ -572,7 +572,7 @@
   height: 10px;
   margin-top: auto;
   border-radius: var(--radius-pill);
-  background: repeating-linear-gradient(135deg, #3a3b40 0 4px, #2a2b2f 4px 9px);
+  background: repeating-linear-gradient(135deg, var(--adm-stripe-a) 0 4px, var(--adm-stripe-b) 4px 9px);
   overflow: hidden;
 }
 
@@ -639,7 +639,8 @@
 }
 
 .ov-recent-head h2 {
-  font-size: 22px;
+  font-family: var(--font-serif);
+  font-size: 26px;
   font-weight: 400;
 }
 
@@ -693,7 +694,7 @@
 
 .ov-recent-icon.is-cancelled {
   background: var(--adm-red);
-  color: #fff;
+  color: var(--adm-on-red);
 }
 
 .ov-recent-icon.is-pending {
@@ -735,13 +736,14 @@
 }
 
 .ov-gauge-title {
-  font-size: 17px;
+  font-family: var(--font-serif);
+  font-size: 21px;
   line-height: 1.25;
 }
 
 .ov-gauge-title span {
   font-size: 12px;
-  color: #77787c;
+  color: var(--adm-hi-muted);
 }
 
 .ov-gauge {
@@ -752,7 +754,7 @@
 
 .ov-gauge-track {
   fill: none;
-  stroke: #e3e3de;
+  stroke: var(--adm-hi-track);
   stroke-width: 26;
 }
 
@@ -769,7 +771,7 @@
 
 .ov-gauge-label {
   font-size: 10px;
-  fill: #77787c;
+  fill: var(--adm-hi-muted);
 }
 
 .ov-legend {

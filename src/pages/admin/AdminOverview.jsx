@@ -7,7 +7,7 @@ import './AdminOverview.css';
 
 const SALE_STATUSES = new Set(['paid', 'completed']);
 const GOAL_KEY = 'zevon_admin_monthly_goal';
-const DONUT_COLORS = ['var(--adm-accent)', 'var(--adm-red)', '#d9d9d4', '#5b5c61', '#a7c7ff'];
+const DONUT_COLORS = ['var(--adm-accent)', 'var(--adm-red)', 'var(--adm-donut-3)', 'var(--adm-donut-4)', 'var(--adm-donut-5)'];
 
 const money = (pesewas, currency = 'GHS') => formatPrice(pesewas / 100, currency);
 const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;

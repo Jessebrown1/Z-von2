@@ -14,7 +14,7 @@
   border-radius: 28px;
   background: var(--adm-card);
   border: 1px solid var(--adm-line);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--adm-shadow);
 }
 
 .admin-navbar-mark {
@@ -139,7 +139,7 @@
   border-radius: 16px;
   background: var(--adm-card);
   border: 1px solid var(--adm-line);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--adm-shadow);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -279,6 +279,43 @@
 @media (max-width: 560px) {
   .admin-navbar-wordmark,
   .admin-navbar-cta {
+    display: none;
+  }
+}
+
+/* ---- dark / light switch ---- */
+.admin-page .admin-theme-toggle {
+  width: 62px;
+  height: 36px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--adm-card-2);
+  border: 1px solid var(--adm-line);
+}
+
+.admin-page .admin-theme-toggle .theme-toggle-thumb {
+  width: 26px;
+  height: 26px;
+  color: var(--adm-on-accent);
+}
+
+.admin-page .admin-theme-toggle .theme-toggle-thumb.is-light {
+  transform: translateX(26px);
+}
+
+.admin-navbar-mobile-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: var(--adm-card);
+  color: var(--adm-text);
+  font-size: 16px;
+}
+
+@media (max-width: 560px) {
+  .admin-navbar-actions > .admin-theme-toggle {
     display: none;
   }
 }
