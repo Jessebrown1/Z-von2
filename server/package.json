@@ -9,6 +9,7 @@
     "set-admin-password": "node scripts/set-admin-password.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@libsql/client": "^0.17.4",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",

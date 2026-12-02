@@ -77,6 +77,178 @@
   line-height: 1.6;
 }
 
+/* ---- How it feels ---- */
+.dna-feel {
+  margin-top: var(--space-8);
+}
+
+.dna-sub,
+.dna-card-label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dna-meters {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-6) var(--space-7);
+}
+
+.dna-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.dna-meter-ends {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.dna-meter-track {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.dna-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-dim, rgba(201, 169, 97, 0.5)), var(--accent));
+}
+
+.dna-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* ---- When to wear / size / care ---- */
+.dna-cards {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--space-4);
+}
+
+.dna-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border-gold);
+  background: var(--glass-bg);
+}
+
+.dna-card p,
+.dna-care li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dna-card .dna-card-tag {
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.dna-card .dna-card-note {
+  color: var(--text-primary);
+}
+
+.dna-card .dna-card-note.is-personal {
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+}
+
+.dna-care {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.dna-care li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.dna-care li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dna-ask {
+  margin-top: var(--space-7);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-gold);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.dna-ask svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.dna-ask:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-black);
+}
+
+@media (max-width: 600px) {
+  .dna-feel,
+  .dna-cards {
+    margin-top: var(--space-6);
+  }
+
+  .dna-meters {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .dna-ask {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* the story chapters follow straight on, so no double gap or double rule */
 .product-dna + .story {
   margin-top: 0;

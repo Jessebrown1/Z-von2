@@ -30,9 +30,6 @@
 
 /* installed app: keep fixed bars clear of the notch and home indicator */
 @media (display-mode: standalone) {
-  .navbar {
-    top: calc(16px + env(safe-area-inset-top));
-  }
   .admin-navbar {
     top: calc(14px + env(safe-area-inset-top));
   }

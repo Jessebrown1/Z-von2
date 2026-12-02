@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { formatPrice, optimizeImage } from '../../utils/helpers';
 
-const SLOT_LABELS = { jacket: 'Jacket', top: 'Top', bottom: 'Bottom', accessory: 'Accessory' };
+const SLOT_LABELS = { jacket: 'Jacket', top: 'Top', bottom: 'Bottom', dress: 'Dress', accessory: 'Accessory' };
 
 function MiniProduct({ product }) {
   if (!product) return null;
