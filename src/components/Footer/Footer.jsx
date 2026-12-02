@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { scrollToTop } from '../../hooks/animationHooks';
+import InstallApp from '../InstallApp/InstallApp';
 import './Footer.css';
 
 const noop = (e) => e.preventDefault();
@@ -60,6 +61,12 @@ export default function Footer() {
             </svg>
             TikTok
           </a>
+          <InstallApp className="footer-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="2.5" width="12" height="19" rx="3" />
+              <path d="M12 7.5v7M9 11.5l3 3 3-3" />
+            </svg>
+          </InstallApp>
         </div>
       </div>
 

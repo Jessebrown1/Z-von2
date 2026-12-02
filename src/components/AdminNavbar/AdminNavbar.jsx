@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from '../ThemeToggle';
+import InstallApp from '../InstallApp/InstallApp';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './AdminNavbar.css';
 
@@ -136,6 +137,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
               <Link to="/" onClick={() => setIsAccountOpen(false)}>
                 View Site
               </Link>
+              <InstallApp label="Install admin app" onDone={() => setIsAccountOpen(false)} />
               <button type="button" onClick={handleLogout}>
                 Log Out
               </button>
@@ -174,6 +176,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
         <Link to="/" onClick={() => setIsMenuOpen(false)}>
           View Site
         </Link>
+        <InstallApp className="admin-navbar-mobile-install" label="Install admin app" onDone={() => setIsMenuOpen(false)} />
         <div className="admin-navbar-mobile-theme">
           <span>Dark / light</span>
           <ThemeToggle className="admin-theme-toggle" />

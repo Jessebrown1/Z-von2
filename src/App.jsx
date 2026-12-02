@@ -37,6 +37,7 @@ const LimitedEditionPage = lazy(() => import('./pages/LimitedEditionPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 import ZevonAI from './components/ZevonAI';
+import { syncAppManifest } from './pwa';
 
 function RouteChangeHandler() {
   const location = useLocation();
@@ -64,6 +65,10 @@ export default function App() {
   useLenis();
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    syncAppManifest(location.pathname);
+  }, [location.pathname]);
 
   return (
     <ThemeProvider>

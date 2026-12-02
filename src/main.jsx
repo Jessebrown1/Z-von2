@@ -4,6 +4,11 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import './styles/global.css';
+import { registerServiceWorker, syncAppManifest } from './pwa';
+
+// pick the right install manifest (shop or admin) before the browser reads it
+syncAppManifest(window.location.pathname);
+registerServiceWorker();
 
 // After a new deploy, an open tab may request route chunks whose hashed
 // filenames no longer exist. Reload once to pick up the fresh build.

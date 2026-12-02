@@ -2,10 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ZÉVON | Fearless Streetwear</title>
   <meta name="description" content="ZÉVON. Crafted for the fearless. Premium streetwear: hoodies, tees, outerwear and accessories." />
   <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Installable web app (the admin swaps to its own manifest at /admin; see src/pwa.js) -->
+  <link rel="manifest" id="app-manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" id="app-apple-icon" href="/icons/zevon-apple-touch.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" id="app-title" content="ZÉVON" />
   <meta name="robots" content="index, follow" />
 
   <!-- Social sharing previews (WhatsApp, Instagram, X, iMessage, etc.) -->

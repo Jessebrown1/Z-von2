@@ -1,8 +1,37 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Writes the list of built JS/CSS files into dist/sw.js so the installed app
+// can open any page offline, and versions the caches by build so each deploy
+// replaces the old files instead of piling them up.
+function serviceWorkerPrecache() {
+  let outDir = 'dist';
+  return {
+    name: 'zevon-sw-precache',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    writeBundle(_options, bundle) {
+      const assets = Object.keys(bundle)
+        .filter((f) => f.startsWith('assets/') && /\.(js|css)$/.test(f))
+        .map((f) => `/${f}`)
+        .sort();
+      const version = createHash('sha256').update(assets.join()).digest('hex').slice(0, 10);
+      const file = resolve(outDir, 'sw.js');
+      const src = readFileSync(file, 'utf8')
+        .replace("const VERSION = 'v1';", `const VERSION = '${version}';`)
+        .replace('const BUILD_ASSETS = [];', `const BUILD_ASSETS = ${JSON.stringify(assets)};`);
+      writeFileSync(file, src);
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), serviceWorkerPrecache()],
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5173,
     proxy: {
