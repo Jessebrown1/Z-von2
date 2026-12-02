@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { OAuth2Client } from 'google-auth-library';
 import { createUser, getUserByEmail, getUserById, toPublicUser, updatePassword } from '../store/users.js';
 import { createResetToken, consumeResetToken, isResetTokenValid, TOKEN_TTL_MINUTES } from '../store/passwordResets.js';
-import { sendEmail } from '../services/email.js';
+import { isEmailConfigured, sendEmail } from '../services/email.js';
 import { requireAuth, signSession, setSessionCookie, clearSessionCookie } from '../middleware/auth.js';
 
 const router = Router();
@@ -172,6 +172,13 @@ router.post('/forgot-password', express.json(), async (req, res) => {
   try {
     const email = String(req.body?.email || '').trim().toLowerCase();
     if (!EMAIL_PATTERN.test(email)) return res.status(400).json({ error: 'Enter a valid email' });
+
+    // On the live site, don't claim a link was sent when email isn't set up.
+    if (isProduction && !isEmailConfigured()) {
+      return res.status(503).json({
+        error: "Password reset emails aren't available right now. Please contact us and we'll help you get back in.",
+      });
+    }
 
     if (tooManyRequests(`ip:${req.ip}`, 10, 15 * 60 * 1000) || tooManyRequests(`email:${email}`, 3, 15 * 60 * 1000)) {
       return res.status(429).json({ error: 'Too many reset requests. Please wait a few minutes and try again.' });

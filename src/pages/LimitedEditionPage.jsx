@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductsContext';
+import { LoadErrorState, LoadingState } from '../components/LoadState/LoadState';
 import './Collection.css';
 import './LimitedEditionPage.css';
 
 /** Every product marked "Limited Edition" in the admin. */
 export default function LimitedEditionPage() {
-  const { products, isLoading } = useProducts();
+  const { products, isLoading, error: loadError, reload } = useProducts();
   const limited = useMemo(() => products.filter((p) => p.isLimited), [products]);
 
   return (
@@ -27,7 +28,9 @@ export default function LimitedEditionPage() {
         ))}
       </div>
 
-      {!isLoading && limited.length === 0 && (
+      {isLoading && products.length === 0 && <LoadingState />}
+      {!isLoading && loadError && products.length === 0 && <LoadErrorState onRetry={reload} />}
+      {!isLoading && !loadError && limited.length === 0 && (
         <p className="collection-empty">No limited edition pieces right now. Check back soon.</p>
       )}
     </div>

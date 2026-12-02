@@ -1,0 +1,56 @@
+.load-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 40vh;
+  padding: var(--space-8) var(--gutter);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+
+.load-state-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border-gold);
+  border-top-color: var(--accent);
+  animation: load-state-spin 0.9s linear infinite;
+}
+
+@keyframes load-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.load-state-title {
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.load-state-retry {
+  margin-top: var(--space-3);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.load-state-retry:hover {
+  background: var(--accent);
+  color: var(--color-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-state-spinner {
+    animation-duration: 2.5s;
+  }
+}

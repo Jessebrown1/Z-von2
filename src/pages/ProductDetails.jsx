@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import ProductStage from '../components/ProductStage/ProductStage';
 import { canTryOn } from '../components/TryOn/poseFit';
+import { LoadErrorState, LoadingState } from '../components/LoadState/LoadState';
 import ProductCard from '../components/ProductCard';
 import ProductDNA from '../components/ProductDNA/ProductDNA';
 import ProductStory from '../components/ProductStory/ProductStory';
@@ -21,7 +22,7 @@ const TryOn = lazy(() => import('../components/TryOn/TryOn'));
 
 export default function ProductDetails() {
   const { slug } = useParams();
-  const { getProductBySlug, getRelatedProducts, isLoading } = useProducts();
+  const { getProductBySlug, getRelatedProducts, isLoading, error: loadError, reload } = useProducts();
   const product = getProductBySlug(slug);
 
   const [size, setSize] = useState('');
@@ -65,7 +66,20 @@ export default function ProductDetails() {
     pageRef
   );
 
-  if (isLoading) return null;
+  if (!product && isLoading) {
+    return (
+      <div className="product-details-page">
+        <LoadingState label="Loading this piece…" />
+      </div>
+    );
+  }
+  if (!product && loadError) {
+    return (
+      <div className="product-details-page">
+        <LoadErrorState onRetry={reload} />
+      </div>
+    );
+  }
   if (!product) return <Navigate to="/collection" replace />;
 
   const related = getRelatedProducts(product);

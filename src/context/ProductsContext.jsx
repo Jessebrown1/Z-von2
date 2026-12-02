@@ -13,14 +13,26 @@ export function ProductsProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const reload = () =>
-    apiRequest('/api/products')
-      .then(({ products }) => {
+  // The live API (Render free plan) sleeps when idle and can take 20+
+  // seconds to wake, and the first request sometimes fails while it does.
+  // Retry a few times before showing an error.
+  const reload = async () => {
+    setIsLoading(true);
+    const delays = [0, 2000, 5000, 10000];
+    for (let attempt = 0; attempt < delays.length; attempt++) {
+      if (delays[attempt]) await new Promise((r) => setTimeout(r, delays[attempt]));
+      try {
+        const { products } = await apiRequest('/api/products');
         setProducts(products);
         setError(null);
-      })
-      .catch((err) => setError(err.message || 'Could not load products.'))
-      .finally(() => setIsLoading(false));
+        setIsLoading(false);
+        return;
+      } catch (err) {
+        if (attempt === delays.length - 1) setError(err.message || 'Could not load products.');
+      }
+    }
+    setIsLoading(false);
+  };
 
   useEffect(() => {
     reload();

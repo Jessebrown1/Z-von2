@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductsContext';
+import { LoadErrorState, LoadingState } from '../components/LoadState/LoadState';
 import './Collection.css';
 
 const SORT_OPTIONS = [
@@ -41,7 +42,7 @@ function matchesDepartment(product, department) {
 }
 
 export default function Collection() {
-  const { products: allProducts, isLoading } = useProducts();
+  const { products: allProducts, isLoading, error: loadError, reload } = useProducts();
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('for');
   const department = DEPARTMENTS.find((d) => d.value === requested) || DEPARTMENTS[0];
@@ -145,7 +146,9 @@ export default function Collection() {
         ))}
       </div>
 
-      {!isLoading && products.length === 0 && <p className="collection-empty">{emptyMessage}</p>}
+      {isLoading && allProducts.length === 0 && <LoadingState />}
+      {!isLoading && loadError && allProducts.length === 0 && <LoadErrorState onRetry={reload} />}
+      {!isLoading && !loadError && products.length === 0 && <p className="collection-empty">{emptyMessage}</p>}
     </div>
   );
 }
