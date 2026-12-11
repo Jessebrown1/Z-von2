@@ -120,7 +120,7 @@
 }
 
 .admin-page-body {
-  padding: 104px 14px var(--space-9);
+  padding: calc(104px + env(safe-area-inset-top)) 14px var(--space-9);
   max-width: 1440px;
   margin: 0 auto;
 }

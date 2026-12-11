@@ -1,7 +1,8 @@
 /* Admin top bar: a floating rounded bar with pill tabs (dashboard style). */
 .admin-navbar {
   position: fixed;
-  top: 14px;
+  /* the installed app draws under the status bar: keep clear of it */
+  top: calc(14px + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: var(--z-nav);
@@ -224,8 +225,9 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 96px 20px 24px;
+  padding: calc(96px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
   background: var(--adm-bg);
+  overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--duration-base) var(--ease-out), visibility var(--duration-base);
@@ -376,11 +378,23 @@
   display: none;
 }
 
-@media (max-width: 1000px) {
+/* in the installed app the sections always live at the bottom */
+@media (display-mode: standalone) {
+  .admin-navbar-links--desktop {
+    display: none;
+  }
+
+  .admin-navbar-burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 1000px), (display-mode: standalone) {
   .admin-tabbar {
     position: fixed;
-    left: 12px;
-    right: 12px;
+    left: 50%;
+    width: min(calc(100% - 24px), 520px);
+    translate: -50% 0;
     bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: var(--z-nav);
     display: grid;
