@@ -71,6 +71,12 @@ export default function AuthLayout({ eyebrow, title, children }) {
           ))}
         </div>
 
+        <picture className="auth-photo" aria-hidden="true">
+          <source type="image/webp" srcSet="/brand/her-640.webp 640w, /brand/her-1080.webp 1080w, /brand/her-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" />
+          <img src="/brand/her-1080.jpg" alt="" decoding="async" />
+        </picture>
+        <span className="auth-photo-shade" aria-hidden="true" />
+
         <span className="auth-frag auth-frag-1" aria-hidden="true" />
         <span className="auth-frag auth-frag-2" aria-hidden="true" />
         <span className="auth-frag auth-frag-3 metallic-gold-text" aria-hidden="true">

@@ -86,12 +86,20 @@ export default function Collection() {
 
   return (
     <div className="collection-page">
-      <header className="collection-header">
-        <p className="eyebrow">Shop</p>
-        <h1 className="serif">{department.title}</h1>
-        <p className="collection-header-sub" key={department.value}>
-          {department.sub}
-        </p>
+      <header className={`collection-header ${department.value === 'women' ? 'collection-header--banner' : ''}`}>
+        {department.value === 'women' && (
+          <picture className="collection-banner-photo" aria-hidden="true">
+            <source type="image/webp" srcSet="/brand/her-1080.webp 1080w, /brand/her-1200.webp 1200w, /brand/her-640.webp 640w" sizes="100vw" />
+            <img src="/brand/her-1080.jpg" alt="" decoding="async" fetchPriority="high" />
+          </picture>
+        )}
+        <div className="collection-header-text">
+          <p className="eyebrow">Shop</p>
+          <h1 className="serif">{department.title}</h1>
+          <p className="collection-header-sub" key={department.value}>
+            {department.sub}
+          </p>
+        </div>
       </header>
 
       <div className="collection-departments" role="tablist" aria-label="Shop for">

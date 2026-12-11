@@ -90,7 +90,7 @@ export default function AdminNavbar({ tab, onTabChange }) {
       <header className="admin-navbar">
         <Link to="/" className="admin-navbar-mark" aria-label="Jesse Brown store">
           <span className="admin-navbar-logo" aria-hidden="true">
-            JB
+            <img src="/brand/jb-monogram-128.png" alt="" width="30" height="27" />
           </span>
           <BrandLogo decorative className="admin-navbar-wordmark" />
         </Link>
@@ -161,6 +161,22 @@ export default function AdminNavbar({ tab, onTabChange }) {
           </button>
         </div>
       </header>
+
+      {/* phones and the installed app: thumb-reach tabs along the bottom */}
+      <nav className="admin-tabbar" aria-label="Admin sections">
+        {ADMIN_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            className={`admin-tabbar-btn ${tab === t.id ? 'is-active' : ''}`}
+            aria-current={tab === t.id ? 'page' : undefined}
+            onClick={() => selectTab(t.id)}
+          >
+            <TabIcon id={t.id} />
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
 
       <div className={`admin-navbar-mobile-menu ${isMenuOpen ? 'is-open' : ''}`}>
         {ADMIN_TABS.map((t) => (

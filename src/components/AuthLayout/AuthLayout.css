@@ -148,3 +148,93 @@
 .auth-signature {
   width: 100%;
 }
+
+/* ---- campaign photo behind the brand panel ---- */
+.auth-photo,
+.auth-photo img,
+.auth-photo-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.auth-photo {
+  z-index: 0;
+}
+
+.auth-photo img {
+  object-fit: cover;
+  object-position: 55% 22%;
+  animation: auth-photo-in 1.6s var(--ease-out-soft) both;
+}
+
+@keyframes auth-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.auth-photo-shade {
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.15) 0%, rgba(8, 8, 8, 0.35) 45%, rgba(8, 8, 8, 0.88) 100%);
+}
+
+/* signature and tagline sit over the darker lower part of the photo */
+.auth-brand-panel {
+  align-items: flex-end;
+  padding-bottom: clamp(var(--space-7), 8vh, var(--space-9));
+}
+
+.auth-brand-content {
+  position: relative;
+  z-index: 2;
+}
+
+.auth-brand-panel .auth-brand-tagline {
+  color: rgba(245, 242, 234, 0.85);
+}
+
+/* the photo replaces the floating decorations */
+.auth-brand-panel .auth-frag {
+  display: none;
+}
+
+.auth-brand-panel .auth-particles {
+  z-index: 1;
+  opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .auth-brand-panel {
+    min-height: 58vh;
+  }
+
+  /* start the photo below the fixed header so her face isn't hidden */
+  .auth-photo,
+  .auth-photo-shade {
+    top: var(--nav-height);
+    height: calc(100% - var(--nav-height));
+  }
+
+  .auth-photo img {
+    object-position: 55% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-photo img {
+    animation: none;
+  }
+}
+
+/* the tee in the photo already carries the signature, so the gold one would double up */
+.auth-brand-panel .auth-wordmark {
+  display: none;
+}
+
+.auth-brand-panel .auth-brand-tagline {
+  margin-top: 0;
+  font-size: clamp(20px, 2vw, 28px);
+}
