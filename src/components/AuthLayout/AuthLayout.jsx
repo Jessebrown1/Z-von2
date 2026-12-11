@@ -1,103 +1,98 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
-import './AuthLayout.css';
 import BrandLogo from '../BrandLogo/BrandLogo';
-
-const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
-  left: 4 + ((i * 37) % 92),
-  top: 6 + ((i * 53) % 90),
-  size: 2 + (i % 3),
-  duration: 6 + (i % 5),
-  delay: -(i % 6),
-}));
+import './AuthLayout.css';
 
 /**
- * Shared cinematic shell for /login and /signup: a full-height split screen —
- * a brand panel with drifting gold particles and the shimmering Jesse Brown
- * wordmark on one side, the form on the other — rather than a small card
- * floating alone on an empty page.
+ * Shared shell for sign in, sign up and the password pages.
+ *
+ * The campaign photo fills the whole screen; a giant outlined JESSE BROWN
+ * runs up its edge, and the form sits in a gold-cornered "members' card".
+ * On desktop the card floats on the right over the photo; on phones the photo
+ * becomes the top of the screen and the card rises over it as a bottom sheet.
  */
 export default function AuthLayout({ eyebrow, title, children }) {
-  const sectionRef = useRef(null);
-  const particlesRef = useRef(null);
-  const cardRef = useRef(null);
-  const particles = useMemo(() => PARTICLES, []);
+  const rootRef = useRef(null);
+  const { pathname, state } = useLocation();
+  const showSwitch = pathname === '/login' || pathname === '/signup';
 
   useGsapContext(
     () => {
-      const letters = gsap.utils.toArray('.auth-signature');
-
-      gsap.set(letters, { opacity: 0, y: 14, clipPath: 'inset(-10% 100% -10% -2%)', filter: 'blur(6px)' });
-      gsap.set(particlesRef.current, { opacity: 0 });
-      gsap.set('.auth-brand-tagline', { opacity: 0, y: 12 });
-      gsap.set('.auth-frag', { opacity: 0 });
-      gsap.set(cardRef.current, { opacity: 0, y: 24 });
-      gsap.set('.auth-card > *', { opacity: 0, y: 12 });
+      gsap.set('.auth-card', { opacity: 0, y: 40 });
+      gsap.set('.auth-card-inner > *', { opacity: 0, y: 14 });
+      gsap.set('.auth-giant', { opacity: 0, x: -30 });
+      gsap.set('.auth-copy > *', { opacity: 0, y: 18 });
+      gsap.set('.auth-corner', { scale: 0 });
 
       gsap
-        .timeline({ delay: 0.15 })
-        .to(particlesRef.current, { opacity: 0.6, duration: 1.3, ease: 'power2.out' })
-        .to(
-          letters,
-          { opacity: 1, y: 0, clipPath: 'inset(-10% -2% -10% -2%)', filter: 'blur(0px)', duration: 1.4, ease: 'power2.inOut' },
-          '-=1.05'
-        )
-        .to('.auth-frag', { opacity: 1, duration: 0.9, ease: 'power2.out', stagger: 0.08 }, '-=0.9')
-        .to('.auth-brand-tagline', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.5')
-        .to(cardRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.7')
-        .to('.auth-card > *', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.08 }, '-=0.4');
+        .timeline({ delay: 0.1 })
+        .to('.auth-giant', { opacity: 1, x: 0, duration: 1.4, ease: 'power3.out' })
+        .to('.auth-copy > *', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.1 }, '-=1.1')
+        .to('.auth-card', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '-=0.9')
+        .to('.auth-corner', { scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.05 }, '-=0.6')
+        .to('.auth-card-inner > *', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.06 }, '-=0.6');
     },
     [],
-    sectionRef
+    rootRef
   );
 
   return (
-    <div className="auth-page" ref={sectionRef}>
-      <div className="auth-brand-panel">
-        <div className="auth-particles" ref={particlesRef}>
-          {particles.map((particle, i) => (
-            <span
-              key={i}
-              className="particle"
-              style={{
-                left: `${particle.left}%`,
-                top: `${particle.top}%`,
-                width: particle.size,
-                height: particle.size,
-                animationDuration: `${particle.duration}s`,
-                animationDelay: `${particle.delay}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        <picture className="auth-photo" aria-hidden="true">
-          <source type="image/webp" srcSet="/brand/her-640.webp 640w, /brand/her-1080.webp 1080w, /brand/her-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" />
-          <img src="/brand/her-1080.jpg" alt="" decoding="async" />
+    <div className="auth-page" ref={rootRef}>
+      <div className="auth-stage" aria-hidden="true">
+        <picture className="auth-photo">
+          <source
+            type="image/webp"
+            srcSet="/brand/her-640.webp 640w, /brand/her-1080.webp 1080w, /brand/her-1200.webp 1200w"
+            sizes="100vw"
+          />
+          <img src="/brand/her-1080.jpg" alt="" decoding="async" fetchpriority="high" />
         </picture>
-        <span className="auth-photo-shade" aria-hidden="true" />
-
-        <span className="auth-frag auth-frag-1" aria-hidden="true" />
-        <span className="auth-frag auth-frag-2" aria-hidden="true" />
-        <span className="auth-frag auth-frag-3 metallic-gold-text" aria-hidden="true">
-          Streetwear
-        </span>
-
-        <div className="auth-brand-content">
-          <h1 className="auth-wordmark">
-            <BrandLogo variant="gold" className="auth-signature" />
-          </h1>
-          <p className="auth-brand-tagline">Crafted for the fearless.</p>
-        </div>
+        <span className="auth-shade" />
+        <span className="auth-grain" />
+        <span className="auth-giant">JESSE BROWN</span>
       </div>
 
-      <div className="auth-form-panel">
-        <div className="auth-card" ref={cardRef}>
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 className="serif">{title}</h2>
-          {children}
-        </div>
+      <div className="auth-copy">
+        <p className="auth-copy-kicker">Members' entrance</p>
+        <p className="auth-copy-line">Crafted for the fearless.</p>
       </div>
+
+      <section className="auth-card" aria-labelledby="auth-title">
+        <span className="auth-corner auth-corner--tl" aria-hidden="true" />
+        <span className="auth-corner auth-corner--tr" aria-hidden="true" />
+        <span className="auth-corner auth-corner--bl" aria-hidden="true" />
+        <span className="auth-corner auth-corner--br" aria-hidden="true" />
+        <span className="auth-handle" aria-hidden="true" />
+
+        <div className="auth-card-inner">
+          <div className="auth-card-top">
+            <BrandLogo variant="gold" className="auth-card-logo" />
+            <span className="auth-card-no">N° 01</span>
+          </div>
+
+          {showSwitch && (
+            <nav className="auth-switcher" aria-label="Sign in or create an account">
+              <NavLink to="/login" replace state={state} className="auth-switcher-tab">
+                Sign In
+              </NavLink>
+              <NavLink to="/signup" replace state={state} className="auth-switcher-tab">
+                Join
+              </NavLink>
+              <span className={`auth-switcher-pill ${pathname === '/signup' ? 'is-right' : ''}`} aria-hidden="true" />
+            </nav>
+          )}
+
+          <header className="auth-card-head">
+            <p className="eyebrow">{eyebrow}</p>
+            <h2 className="serif" id="auth-title">
+              {title}
+            </h2>
+          </header>
+
+          <div className="auth-card-body">{children}</div>
+        </div>
+      </section>
     </div>
   );
 }

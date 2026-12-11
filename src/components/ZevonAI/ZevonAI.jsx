@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { gsap } from '../../hooks/animationHooks';
+import { gsap, useIsMobile, useScrollLock } from '../../hooks/animationHooks';
 import { useAuth } from '../../context/AuthContext';
 import { useProducts } from '../../context/ProductsContext';
 import { useZevonAI } from '../../context/ZevonAIContext';
@@ -22,6 +22,30 @@ export default function ZevonAI() {
   const { isAuthenticated } = useAuth();
   const { products, isLoading } = useProducts();
   const panelRef = useRef(null);
+  const isMobile = useIsMobile();
+
+  // On phones the panel is full screen: freeze the page behind it, and size
+  // it to the *visible* viewport so the on-screen keyboard never covers the
+  // message box (iOS overlays the keyboard instead of resizing the page).
+  useScrollLock(isOpen && isMobile);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const panel = panelRef.current;
+    if (!isOpen || !isMobile || !vv || !panel) return undefined;
+    const sync = () => {
+      panel.style.setProperty('--ai-vh', `${vv.height}px`);
+      panel.style.setProperty('--ai-top', `${vv.offsetTop}px`);
+    };
+    sync();
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    return () => {
+      vv.removeEventListener('resize', sync);
+      vv.removeEventListener('scroll', sync);
+      panel.style.removeProperty('--ai-vh');
+      panel.style.removeProperty('--ai-top');
+    };
+  }, [isOpen, isMobile]);
 
   useEffect(() => {
     if (isOpen) setHasOpened(true);
@@ -45,7 +69,9 @@ export default function ZevonAI() {
       gsap.fromTo(
         panelRef.current,
         { opacity: 0, scale: 0.92, y: 24 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'expo.out' }
+        // clearProps: no transform left behind, or position:fixed children
+        // and the full-screen phone layout end up offset
+        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'expo.out', clearProps: 'transform' }
       );
     }
   }, [isOpen]);

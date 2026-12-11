@@ -572,28 +572,63 @@ body.nav-menu-open .zevon-ai-trigger {
 
 @media (max-width: 480px) {
   .zevon-ai-trigger {
-    bottom: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
     right: var(--space-4);
     width: 48px;
     height: 48px;
   }
 
-  .zevon-ai-panel {
-    bottom: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    max-height: 100vh;
-    border-radius: 0;
-  }
-
   .ai-comparison-products {
     grid-template-columns: 1fr;
   }
+}
+
+/* Phones, small tablets and the installed app: the stylist takes the whole
+   screen, sized to what's actually visible (keyboard included) and kept clear
+   of the notch and the home bar. */
+@media (max-width: 767px) {
+  .zevon-ai-panel {
+    top: var(--ai-top, 0px);
+    bottom: auto;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: var(--ai-vh, 100dvh);
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    overscroll-behavior: contain;
+  }
+
+  .zevon-ai-panel-header {
+    padding-top: calc(var(--space-4) + env(safe-area-inset-top));
+    padding-left: calc(var(--space-5) + env(safe-area-inset-left));
+    padding-right: calc(var(--space-5) + env(safe-area-inset-right));
+  }
+
+  .zevon-ai-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -12px 0 0;
+  }
+
+  .ai-chat-messages {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ai-chat-input-row {
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    padding-left: calc(var(--space-5) + env(safe-area-inset-left));
+    padding-right: calc(var(--space-5) + env(safe-area-inset-right));
+  }
 
   /* Below 16px, iOS Safari auto-zooms the whole page on focus and never
-     zooms back out on its own — this is what "not responsive" was. */
+     zooms back out on its own. */
   .ai-chat-input-row input {
     font-size: 16px;
   }
