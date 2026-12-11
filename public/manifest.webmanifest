@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "ZÉVON",
-  "short_name": "ZÉVON",
-  "description": "Premium streetwear: hoodies, tees, outerwear and accessories.",
+  "name": "Jesse Brown",
+  "short_name": "Jesse Brown",
+  "description": "Jesse Brown. Crafted for the fearless. Premium streetwear: hoodies, tees, outerwear and accessories.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
@@ -15,25 +15,25 @@
   ],
   "icons": [
     {
-      "src": "/icons/signature-192.png",
+      "src": "/icons/jb-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/signature-512.png",
+      "src": "/icons/jb-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/signature-maskable-192.png",
+      "src": "/icons/jb-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/signature-maskable-512.png",
+      "src": "/icons/jb-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -45,7 +45,7 @@
       "url": "/collection",
       "icons": [
         {
-          "src": "/icons/signature-192.png",
+          "src": "/icons/jb-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -56,7 +56,7 @@
       "url": "/collection?for=women",
       "icons": [
         {
-          "src": "/icons/signature-192.png",
+          "src": "/icons/jb-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -67,7 +67,7 @@
       "url": "/cart",
       "icons": [
         {
-          "src": "/icons/signature-192.png",
+          "src": "/icons/jb-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -78,7 +78,7 @@
       "url": "/account/orders",
       "icons": [
         {
-          "src": "/icons/signature-192.png",
+          "src": "/icons/jb-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

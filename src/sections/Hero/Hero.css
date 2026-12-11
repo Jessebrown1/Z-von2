@@ -132,3 +132,14 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
+/* the Jesse Brown signature, large and gold */
+.hero-logo {
+  width: min(84vw, 820px);
+  justify-content: center;
+}
+
+.hero-signature {
+  width: 100%;
+  will-change: clip-path, opacity, filter;
+  filter: drop-shadow(0 10px 40px rgba(201, 169, 97, 0.18));
+}

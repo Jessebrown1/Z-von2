@@ -70,7 +70,7 @@ export default function AccountMenu() {
               Wishlist
             </Link>
             <Link to="/account/style-dna" onClick={() => setIsOpen(false)}>
-              Your ZÉVON DNA
+              Your Style DNA
             </Link>
           </>
         )}

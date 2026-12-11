@@ -24,7 +24,7 @@ export default function MoodExperience({ mood, onChangeMood }) {
         <h1 className="serif">{mood.tagline}</h1>
 
         <div className="mood-ai-note">
-          <span className="mood-ai-note-tag">ZÉVON AI</span>
+          <span className="mood-ai-note-tag">JB Stylist</span>
           <p>
             Your style is leaning toward {mood.label.toLowerCase()}. {mood.description}
           </p>

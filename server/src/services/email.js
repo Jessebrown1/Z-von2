@@ -1,7 +1,7 @@
 // Sends transactional email through Resend (https://resend.com) using its
 // HTTP API, so no extra package is needed. Configure in server/.env:
 //   RESEND_API_KEY=re_...
-//   EMAIL_FROM="ZÉVON <hello@yourdomain.com>"   (a sender on a domain you verified in Resend)
+//   EMAIL_FROM="Jesse Brown <hello@yourdomain.com>"   (a sender on a domain you verified in Resend)
 // Without a key, development prints the email to the server terminal
 // instead, so the reset flow can still be tested locally.
 const isProduction = process.env.NODE_ENV === 'production';
@@ -27,7 +27,7 @@ export async function sendEmail({ to, subject, html, text }) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM || 'ZÉVON <onboarding@resend.dev>',
+      from: process.env.EMAIL_FROM || 'Jesse Brown <onboarding@resend.dev>',
       to: [to],
       subject,
       html,

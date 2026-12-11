@@ -1,5 +1,5 @@
 /*
-  Rule-based natural-language engine behind ZÉVON AI. No external API calls —
+  Rule-based natural-language engine behind JB Stylist. No external API calls —
   everything here is deterministic keyword/intent matching plus weighted
   product scoring against the already-loaded catalog. Kept as pure functions
   (no React) so it's testable and reusable from both the chat and the
@@ -366,7 +366,7 @@ function buildComparisonResponse(text, state, products, styleDna) {
   ];
 
   return {
-    replyText: `Between these two, I’d choose the ${winner.name.replace('ZÉVON ', '')}.`,
+    replyText: `Between these two, I’d choose the ${winner.name.replace(/^(ZÉVON|Jesse Brown)\s+/i, '')}.`,
     blocks: [{ type: 'comparison', items: [winner, loser], winner, reasons }],
     state: { ...state, lastShownProducts: [winner, loser] },
   };
@@ -560,7 +560,7 @@ export function processMessage({ message, products, state, styleDna }) {
     const weights = weightsFromMoods(moodScores);
     const outfit = assembleOutfit(products, weights, { excludeCategory: owned.category, lockedSlots: {} });
     return {
-      replyText: pick(COMPLEMENT_INTROS, owned.name.replace('ZÉVON ', '')),
+      replyText: pick(COMPLEMENT_INTROS, owned.name.replace(/^(ZÉVON|Jesse Brown)\s+/i, '')),
       blocks: [{ type: 'outfit', slots: outfit, total: outfitTotal(outfit) + owned.price, currency: owned.currency }],
       state: { ...currentState, lastMoodScores: moodScores, lastOutfit: outfit },
     };

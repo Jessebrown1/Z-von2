@@ -58,7 +58,7 @@ export async function promoteToAdmin(email) {
 }
 
 // Limited pieces need a drop number to print on their certificate; every
-// product needs mood/occasion/fit attributes for Product DNA and ZÉVON AI.
+// product needs mood/occasion/fit attributes for Product DNA and JB Stylist.
 // Curated values for the founding catalog — new products get tagged through
 // the admin Product DNA fields.
 const DNA_BACKFILL = {

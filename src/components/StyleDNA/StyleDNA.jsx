@@ -75,7 +75,7 @@ export default function StyleDNA() {
     setError(null);
     fetchStyleDna()
       .then(setData)
-      .catch((err) => setError(err.message || 'Could not load your ZÉVON DNA.'));
+      .catch((err) => setError(err.message || 'Could not load your Style DNA.'));
   };
   useEffect(load, []);
 
@@ -100,7 +100,7 @@ export default function StyleDNA() {
     return (
       <div className="dna-page">
         <section className="dna-hero dna-hero--empty">
-          <p className="dna-eyebrow">Your ZÉVON DNA</p>
+          <p className="dna-eyebrow">Your Style DNA</p>
           <h1 className="dna-title">
             Your style is <em>still taking shape.</em>
           </h1>
@@ -135,7 +135,7 @@ export default function StyleDNA() {
     <div className="dna-page">
       <section className="dna-hero">
         <div className="dna-hero-copy">
-          <p className="dna-eyebrow">Your ZÉVON DNA</p>
+          <p className="dna-eyebrow">Your Style DNA</p>
           <h1 className="dna-title">
             {user?.firstName ? `${user.firstName}, your` : 'Your'} style, <em>read back to you.</em>
           </h1>

@@ -159,7 +159,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-4);
-  /* keeps clear of the fixed ZÉVON AI button in the bottom-right corner */
+  /* keeps clear of the fixed JB Stylist button in the bottom-right corner */
   padding: var(--space-5) 90px var(--space-5) 0;
   border-top: var(--border-hairline);
   font-size: var(--fs-micro);

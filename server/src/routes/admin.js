@@ -33,7 +33,7 @@ const upload = multer({
 
 function uploadBufferToCloudinary(buffer) {
   return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream({ folder: 'zevon-products' }, (err, result) =>
+    const stream = cloudinary.uploader.upload_stream({ folder: 'jesse-brown-products' }, (err, result) =>
       err ? reject(err) : resolve(result)
     );
     stream.end(buffer);

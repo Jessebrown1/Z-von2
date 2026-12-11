@@ -1,5 +1,5 @@
 /*
-  The 8 moods ZÉVON AI and Mood Shopping both key off of. `tag` must match
+  The 8 moods JB Stylist and Mood Shopping both key off of. `tag` must match
   the values used in a product's moodTags (server/src/db.js DNA_BACKFILL and
   the admin Product DNA fields) — this file and the backend tag vocabulary
   are the same contract, kept in sync by hand.

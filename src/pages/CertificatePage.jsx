@@ -6,6 +6,7 @@ import { useProducts } from '../context/ProductsContext';
 import { fetchCertificate } from '../utils/certificatesApi';
 import './CertificatePage.css';
 import { optimizeImage } from '../utils/helpers';
+import BrandLogo from '../components/BrandLogo/BrandLogo';
 
 function formatDropNumber(n) {
   return String(n).padStart(3, '0');
@@ -50,7 +51,7 @@ export default function CertificatePage() {
   if (error) {
     return (
       <div className="certificate-page certificate-page--empty">
-        <p className="eyebrow">ZÉVON Authenticity</p>
+        <p className="eyebrow">Jesse Brown Authenticity</p>
         <h1 className="serif">Certificate Not Found</h1>
         <p>{error}</p>
         <Button to="/" variant="outline">
@@ -80,7 +81,7 @@ export default function CertificatePage() {
         </span>
 
         <div className="certificate-header">
-          <p className="certificate-mark">ZÉVON</p>
+          <BrandLogo className="certificate-mark" />
           <p className="certificate-mark-sub">Authenticity</p>
         </div>
 

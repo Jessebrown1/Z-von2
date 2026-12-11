@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "ZÉVON",
-  "short_name": "ZÉVON",
-  "description": "Premium streetwear: hoodies, tees, outerwear and accessories.",
+  "name": "Jesse Brown",
+  "short_name": "Jesse Brown",
+  "description": "Jesse Brown. Crafted for the fearless. Premium streetwear: hoodies, tees, outerwear and accessories.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0a",
+  "background_color": "#f6f3ec",
   "theme_color": "#0a0a0a",
   "categories": [
     "shopping",
@@ -15,25 +15,25 @@
   ],
   "icons": [
     {
-      "src": "/icons/zevon-192.png",
+      "src": "/icons/jb-light-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/zevon-512.png",
+      "src": "/icons/jb-light-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/zevon-maskable-192.png",
+      "src": "/icons/jb-light-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/zevon-maskable-512.png",
+      "src": "/icons/jb-light-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -45,8 +45,9 @@
       "url": "/collection",
       "icons": [
         {
-          "src": "/icons/zevon-192.png",
-          "sizes": "192x192"
+          "src": "/icons/jb-light-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -55,8 +56,9 @@
       "url": "/collection?for=women",
       "icons": [
         {
-          "src": "/icons/zevon-192.png",
-          "sizes": "192x192"
+          "src": "/icons/jb-light-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -65,8 +67,9 @@
       "url": "/cart",
       "icons": [
         {
-          "src": "/icons/zevon-192.png",
-          "sizes": "192x192"
+          "src": "/icons/jb-light-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -75,8 +78,9 @@
       "url": "/account/orders",
       "icons": [
         {
-          "src": "/icons/zevon-192.png",
-          "sizes": "192x192"
+          "src": "/icons/jb-light-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }

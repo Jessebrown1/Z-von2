@@ -60,7 +60,7 @@ export default function InstallSheet({ startOpen = false }) {
   };
 
   return (
-    <div className="install-sheet-root" role="dialog" aria-modal="true" aria-label="Install the ZÉVON app">
+    <div className="install-sheet-root" role="dialog" aria-modal="true" aria-label="Install the Jesse Brown app">
       <div className="install-sheet-backdrop" onClick={() => setOpen(false)} />
       <div className="install-sheet">
         <button type="button" className="install-sheet-close" onClick={() => setOpen(false)} aria-label="Close">
@@ -71,10 +71,10 @@ export default function InstallSheet({ startOpen = false }) {
 
         <div className="install-sheet-phone" aria-hidden="true">
           <img key={selected.id} src={selected.preview} alt="" />
-          <span>ZÉVON</span>
+          <span>Jesse Brown</span>
         </div>
 
-        <p className="install-sheet-eyebrow">The ZÉVON app</p>
+        <p className="install-sheet-eyebrow">The Jesse Brown app</p>
         <h2 className="install-sheet-title">On your home screen, one tap away.</h2>
 
         {!showSteps ? (

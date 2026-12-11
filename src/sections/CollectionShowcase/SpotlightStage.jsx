@@ -15,10 +15,10 @@ function hasRealPhoto(product) {
   return Boolean(src) && src.includes('res.cloudinary.com');
 }
 
-/** "ZÉVON HEAVYWEIGHT HOODIE" -> "Heavyweight Hoodie" */
+/** "Jesse Brown HEAVYWEIGHT HOODIE" -> "Heavyweight Hoodie" */
 function displayName(name) {
   return name
-    .replace(/^ZÉVON\s+/i, '')
+    .replace(/^(ZÉVON|Jesse Brown)\s+/i, '')
     .toLowerCase()
     .replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 }

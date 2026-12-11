@@ -30,11 +30,11 @@ export async function notifyOrderPacked(order, frontendBase) {
 
   try {
     const url = `${frontendBase}${link}`;
-    const text = [hi, '', `Good news: your ZÉVON order ${order.reference} is packed.`, "We'll contact you shortly to arrange delivery and confirm the delivery fee.", '', `See your orders: ${url}`, '', 'ZÉVON'].join('\n');
+    const text = [hi, '', `Good news: your Jesse Brown order ${order.reference} is packed.`, "We'll contact you shortly to arrange delivery and confirm the delivery fee.", '', `See your orders: ${url}`, '', 'Jesse Brown'].join('\n');
     const html = `
   <div style="background:#0a0a0a;padding:40px 16px;font-family:Helvetica,Arial,sans-serif;color:#e9e5dd">
     <div style="max-width:480px;margin:0 auto;background:#111110;border:1px solid #3a3220;border-radius:8px;padding:36px 32px">
-      <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:24px;letter-spacing:6px;color:#e9e5dd">ZÉVON</p>
+      <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:24px;font-style:italic;letter-spacing:1px;color:#e8c98a">Jesse Brown</p>
       <p style="margin:0 0 12px;font-size:15px">${hi}</p>
       <p style="margin:0 0 12px;font-family:Georgia,serif;font-size:26px;color:#e8c98a">Your order is packed.</p>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#b9b4a8">
@@ -43,7 +43,7 @@ export async function notifyOrderPacked(order, frontendBase) {
       <a href="${url}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#c9a961;color:#14110b;text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1px">VIEW MY ORDERS</a>
     </div>
   </div>`;
-    const sent = await sendEmail({ to: order.email, subject: 'Your ZÉVON order is packed', text, html });
+    const sent = await sendEmail({ to: order.email, subject: 'Your Jesse Brown order is packed', text, html });
     results.email = Boolean(sent?.sent);
   } catch (err) {
     console.error('Could not send packed email:', err.message);

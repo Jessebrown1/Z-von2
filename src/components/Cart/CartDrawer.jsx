@@ -33,7 +33,7 @@ export default function CartDrawer({ isOpen, onClose }) {
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Your bag">
         <header className="cart-drawer-header">
           <div>
-            <p className="cart-drawer-eyebrow">ZÉVON</p>
+            <p className="cart-drawer-eyebrow">Jesse Brown</p>
             <h2>
               Your bag
               {count > 0 && (

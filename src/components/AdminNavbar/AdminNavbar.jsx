@@ -5,6 +5,7 @@ import ThemeToggle from '../ThemeToggle';
 import InstallApp from '../InstallApp/InstallApp';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './AdminNavbar.css';
+import BrandLogo from '../BrandLogo/BrandLogo';
 
 const ICONS = {
   overview: (
@@ -87,11 +88,11 @@ export default function AdminNavbar({ tab, onTabChange }) {
   return (
     <>
       <header className="admin-navbar">
-        <Link to="/" className="admin-navbar-mark" aria-label="ZÉVON store">
+        <Link to="/" className="admin-navbar-mark" aria-label="Jesse Brown store">
           <span className="admin-navbar-logo" aria-hidden="true">
-            Z
+            JB
           </span>
-          <span className="admin-navbar-wordmark">ZÉVON</span>
+          <BrandLogo decorative className="admin-navbar-wordmark" />
         </Link>
 
         <nav

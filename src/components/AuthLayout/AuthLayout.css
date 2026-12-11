@@ -137,3 +137,14 @@
     font-size: var(--fs-h3);
   }
 }
+
+/* signature on the sign-in panel */
+.auth-wordmark {
+  width: clamp(220px, 30vw, 440px);
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.auth-signature {
+  width: 100%;
+}

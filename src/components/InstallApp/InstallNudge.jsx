@@ -67,7 +67,7 @@ export default function InstallNudge() {
         }}
       >
         <img src={getIconChoice().preview} alt="" width="28" height="28" />
-        <span>Get the ZÉVON app</span>
+        <span>Get the Jesse Brown app</span>
       </button>
       <button
         type="button"

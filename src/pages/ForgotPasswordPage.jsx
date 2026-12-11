@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
       <AuthLayout eyebrow="Check your inbox" title="Link Sent">
         <div className="auth-form">
           <p className="auth-form-success">
-            If there's a ZÉVON account for <strong>{sentTo}</strong>, we've sent a link to reset your password. It
+            If there's a Jesse Brown account for <strong>{sentTo}</strong>, we've sent a link to reset your password. It
             expires in 30 minutes.
           </p>
           <p className="auth-note">Can't see it? Check your spam folder, or try again in a minute.</p>

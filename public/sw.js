@@ -1,5 +1,5 @@
 /*
-  ZÉVON service worker: makes the shop and the admin installable and quick
+  Jesse Brown service worker: makes the shop and the admin installable and quick
   to open, and keeps the last-seen pages usable on a weak connection.
 
   Never cached (always straight to the network):
@@ -27,10 +27,10 @@ const PRECACHE = [
   '/',
   '/manifest.webmanifest',
   '/admin.webmanifest',
-  '/icons/signature-192.png',
-  '/icons/zevon-192.png',
-  '/manifest-classic.webmanifest',
-  '/icons/admin-192.png',
+  '/icons/jb-192.png',
+  '/icons/jb-light-192.png',
+  '/manifest-light.webmanifest',
+  '/icons/jb-admin-192.png',
   '/hero.jpg',
   '/placeholder-coming-soon.svg',
 ];

@@ -17,7 +17,7 @@ function timeAgo(iso) {
 /** Shows a phone/desktop notification for news that arrives while the shop is open. */
 async function showSystemNotice(n) {
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  const options = { body: n.body, icon: '/icons/signature-192.png', badge: '/icons/signature-favicon-64.png', tag: n.id, data: { link: n.link } };
+  const options = { body: n.body, icon: '/icons/jb-192.png', badge: '/icons/jb-favicon-64.png', tag: n.id, data: { link: n.link } };
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
     if (reg) reg.showNotification(n.title, options);

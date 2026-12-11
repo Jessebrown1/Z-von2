@@ -21,7 +21,7 @@ export const products = [
   {
     id: 'zevon-shadow-hoodie',
     slug: 'shadow-hoodie',
-    name: 'ZÉVON Shadow Hoodie',
+    name: 'Shadow Hoodie',
     collection: 'fearless',
     category: 'Hoodies',
     price: 3750,
@@ -34,7 +34,7 @@ export const products = [
     details: [
       '480gsm brushed cotton fleece',
       'Garment-dyed, enzyme washed',
-      'Foil-embossed ZÉVON mark',
+      'Foil-embossed Jesse Brown mark',
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     colors: ['Black', 'Gold'],
@@ -43,7 +43,7 @@ export const products = [
   {
     id: 'zevon-midnight-tee',
     slug: 'midnight-tee',
-    name: 'ZÉVON Midnight Tee',
+    name: 'Midnight Tee',
     collection: 'fearless',
     category: 'T-Shirts',
     price: 1425,
@@ -65,7 +65,7 @@ export const products = [
   {
     id: 'zevon-relic-cargo',
     slug: 'relic-cargo',
-    name: 'ZÉVON Relic Cargo',
+    name: 'Relic Cargo',
     collection: 'fearless',
     category: 'Bottoms',
     price: 4800,
@@ -87,7 +87,7 @@ export const products = [
   {
     id: 'zevon-obsidian-jacket',
     slug: 'obsidian-jacket',
-    name: 'ZÉVON Obsidian Jacket',
+    name: 'Obsidian Jacket',
     collection: 'fearless',
     category: 'Outerwear',
     price: 7200,
@@ -109,7 +109,7 @@ export const products = [
   {
     id: 'zevon-gold-cap',
     slug: 'gold-cap',
-    name: 'ZÉVON Gold Line Cap',
+    name: 'Gold Line Cap',
     collection: 'fearless',
     category: 'Accessories',
     price: 975,
@@ -131,7 +131,7 @@ export const products = [
   {
     id: 'zevon-signet-ring',
     slug: 'signet-ring',
-    name: 'ZÉVON Signet Ring',
+    name: 'Signet Ring',
     collection: 'fearless',
     category: 'Accessories',
     price: 2700,
@@ -140,7 +140,7 @@ export const products = [
     isLimited: false,
     editionSize: null,
     description:
-      'Cast in brass, finished in a warm gold plate. The ZÉVON mark, worn as a signature.',
+      'Cast in brass, finished in a warm gold plate. The Jesse Brown mark, worn as a signature.',
     details: [
       'Brass base, 18k gold plate',
       'Hand-finished edges',

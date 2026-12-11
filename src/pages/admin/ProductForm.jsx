@@ -255,7 +255,7 @@ export default function ProductForm({ product, onSaved, onCancel }) {
 
           <p className="admin-field-label product-form-dna-heading">Product DNA</p>
           <p className="product-form-dna-hint">
-            Powers Product DNA, Mood Shopping and ZÉVON AI matching. Mood tags: dark, minimal, rebellious, elegant,
+            Powers Product DNA, Mood Shopping and JB Stylist matching. Mood tags: dark, minimal, rebellious, elegant,
             night, raw, confident, quiet-luxury. Occasion tags: date-night, party, casual, dinner, event, everyday,
             just-because.
           </p>

@@ -59,7 +59,7 @@ export default function LoginPage() {
       <GoogleSignInButton redirectTo={location.state?.from} />
 
       <p className="auth-switch">
-        New to ZÉVON? <Link to="/signup">Create an account</Link>
+        New to Jesse Brown? <Link to="/signup">Create an account</Link>
       </p>
     </AuthLayout>
   );

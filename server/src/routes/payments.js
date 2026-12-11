@@ -32,7 +32,7 @@ async function computeAmount(items) {
 }
 
 function generateReference() {
-  return `zevon_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+  return `jb_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 }
 
 // Registers a pending order and hands back the server-computed amount and a

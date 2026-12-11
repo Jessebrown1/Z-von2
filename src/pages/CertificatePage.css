@@ -210,3 +210,10 @@
     gap: var(--space-6);
   }
 }
+
+.certificate-mark.brand-logo {
+  display: block;
+  width: min(220px, 60%);
+  margin: 0 auto;
+  color: var(--accent);
+}

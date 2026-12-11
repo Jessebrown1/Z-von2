@@ -7,7 +7,7 @@ import { recommendForStyleDna } from '../store/styleDna.js';
 import { cached } from '../services/catalogCache.js';
 
 /*
-  ZÉVON AI: the shop's stylist, backed by Claude.
+  JB Stylist: the shop's stylist, backed by Claude.
   Needs ANTHROPIC_API_KEY on the server. Without it (or if the call fails)
   this answers 503 and the site falls back to its built-in rule-based
   stylist, so the chat always works.
@@ -19,7 +19,7 @@ const MAX_CHARS = 1200;
 
 const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
 
-const SYSTEM = `You are ZÉVON AI, the personal stylist inside the ZÉVON online store. ZÉVON is a premium streetwear and fashion label from Ghana for men and women: heavyweight fabrics, clean cuts, considered details.
+const SYSTEM = `You are JB Stylist, the personal stylist inside the Jesse Brown online store. Jesse Brown is a premium streetwear and fashion label from Ghana for men and women: heavyweight fabrics, clean cuts, considered details.
 
 How you help:
 - Find pieces, build complete outfits, compare items, give size and fit advice, explain fabrics and care, and suggest what to wear for an occasion, the weather or a mood.
@@ -88,7 +88,7 @@ function catalogText(products, soldCounts) {
       .filter(Boolean)
       .join(' | ');
   });
-  return `The ZÉVON catalog (${products.length} pieces):\n${lines.join('\n')}`;
+  return `The Jesse Brown catalog (${products.length} pieces):\n${lines.join('\n')}`;
 }
 
 // Small per-visitor limiter: keeps one person (or a bot) from running up the bill.
@@ -116,7 +116,7 @@ const router = Router();
 router.get('/status', (req, res) => res.json({ enabled: Boolean(client) }));
 
 router.post('/chat', optionalAuth, express.json({ limit: '64kb' }), async (req, res) => {
-  if (!client) return res.status(503).json({ error: 'ZÉVON AI is not configured' });
+  if (!client) return res.status(503).json({ error: 'JB Stylist is not configured' });
 
   const who = req.userId || req.ip;
   if (rateLimited(who)) {
@@ -130,7 +130,7 @@ router.post('/chat', optionalAuth, express.json({ limit: '64kb' }), async (req, 
     .map((m) => ({ role: m.role, content: m.text.slice(0, MAX_CHARS) }));
   while (history.length && history[0].role !== 'user') history.shift();
   if (!history.length || history[history.length - 1].role !== 'user') {
-    return res.status(400).json({ error: 'Send a message to ZÉVON AI.' });
+    return res.status(400).json({ error: 'Send a message to JB Stylist.' });
   }
 
   try {
@@ -206,14 +206,14 @@ router.post('/chat', optionalAuth, express.json({ limit: '64kb' }), async (req, 
     });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) {
-      return res.status(503).json({ error: 'ZÉVON AI is busy right now' });
+      return res.status(503).json({ error: 'JB Stylist is busy right now' });
     }
     if (err instanceof Anthropic.APIError) {
-      console.error('ZÉVON AI request failed:', err.status, err.message);
-      return res.status(503).json({ error: 'ZÉVON AI is unavailable right now' });
+      console.error('JB Stylist request failed:', err.status, err.message);
+      return res.status(503).json({ error: 'JB Stylist is unavailable right now' });
     }
-    console.error('ZÉVON AI error:', err.message);
-    res.status(503).json({ error: 'ZÉVON AI is unavailable right now' });
+    console.error('JB Stylist error:', err.message);
+    res.status(503).json({ error: 'JB Stylist is unavailable right now' });
   }
 });
 

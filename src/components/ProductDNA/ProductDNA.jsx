@@ -73,13 +73,13 @@ export default function ProductDNA({ product }) {
 
   if (metrics.length === 0) return null;
 
-  const shortName = product.name.replace(/^ZÉVON\s+/i, '');
+  const shortName = product.name.replace(/^(ZÉVON|Jesse Brown)\s+/i, '');
 
   return (
     <section className="product-dna" ref={sectionRef}>
       <div className="product-dna-header">
         <p className="eyebrow">Product DNA</p>
-        <p className="product-dna-code">ZÉVON / {String(product.dropNumber || 1).padStart(3, '0')}</p>
+        <p className="product-dna-code">JB / {String(product.dropNumber || 1).padStart(3, '0')}</p>
       </div>
 
       <div className="dna-metrics-grid">
@@ -160,7 +160,7 @@ export default function ProductDNA({ product }) {
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2.5c.6 3.2 1.4 5.3 2.6 6.4 1.1 1.2 3.2 2 6.4 2.6-3.2.6-5.3 1.4-6.4 2.6-1.2 1.1-2 3.2-2.6 6.4-.6-3.2-1.4-5.3-2.6-6.4-1.1-1.2-3.2-2-6.4-2.6 3.2-.6 5.3-1.4 6.4-2.6 1.2-1.1 2-3.2 2.6-6.4z" />
         </svg>
-        Ask ZÉVON AI how to wear it
+        Ask JB Stylist how to wear it
       </button>
     </section>
   );

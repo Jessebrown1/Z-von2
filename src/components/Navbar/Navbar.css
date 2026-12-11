@@ -539,3 +539,20 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Jesse Brown signature in the header */
+.navbar-mark {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.navbar-mark .brand-logo {
+  width: 128px;
+}
+
+@media (max-width: 768px) {
+  .navbar-mark .brand-logo {
+    width: 112px;
+  }
+}

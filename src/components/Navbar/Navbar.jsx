@@ -9,6 +9,7 @@ import InstallApp from '../InstallApp/InstallApp';
 import NotificationBell from '../Notifications/NotificationBell';
 import { useScrollLock } from '../../hooks/animationHooks';
 import './Navbar.css';
+import BrandLogo from '../BrandLogo/BrandLogo';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -64,8 +65,8 @@ export default function Navbar() {
   return (
     <>
       <header className={`navbar ${isScrolled ? 'is-scrolled' : ''} ${isOnLight ? 'is-on-light' : ''}`}>
-        <NavLink to="/" className="navbar-mark" onClick={() => setIsMenuOpen(false)}>
-          ZÉVON
+        <NavLink to="/" className="navbar-mark" onClick={() => setIsMenuOpen(false)} aria-label="Jesse Brown home">
+          <BrandLogo decorative />
         </NavLink>
 
         <nav className="navbar-links navbar-links--desktop" aria-label="Primary">

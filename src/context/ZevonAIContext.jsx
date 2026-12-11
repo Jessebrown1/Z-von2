@@ -3,8 +3,8 @@ import { createContext, useContext, useMemo, useState } from 'react';
 const ZevonAIContext = createContext(null);
 
 /**
- * Lets things outside the ZÉVON AI panel (like the navbar search bar) open
- * it and hand off a starting message — e.g. "Ask ZÉVON AI" for a query that
+ * Lets things outside the JB Stylist panel (like the navbar search bar) open
+ * it and hand off a starting message — e.g. "Ask JB Stylist" for a query that
  * didn't match anything by plain search.
  */
 export function ZevonAIProvider({ children }) {

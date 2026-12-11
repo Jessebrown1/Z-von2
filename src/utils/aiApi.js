@@ -4,6 +4,6 @@ import { apiRequest } from './api';
 export function askZevonAI({ messages, context }) {
   return Promise.race([
     apiRequest('/api/ai/chat', { method: 'POST', body: { messages, context } }),
-    new Promise((_, reject) => setTimeout(() => reject(new Error('ZÉVON AI timed out')), 50_000)),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('JB Stylist timed out')), 50_000)),
   ]);
 }

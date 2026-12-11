@@ -70,7 +70,9 @@ export function ProductsProvider({ children }) {
       isLoading,
       error,
       reload,
-      getProductBySlug: (slug) => products.find((p) => p.slug === slug),
+      // old ZÉVON links (/product/zevon-…) still find the renamed product
+      getProductBySlug: (slug) =>
+        products.find((p) => p.slug === slug) || products.find((p) => slug === `zevon-${p.slug}`),
       getProductById: (id) => products.find((p) => p.id === id),
       getProductsByCategory: (category) =>
         !category || category === 'All' ? products : products.filter((p) => p.category === category),

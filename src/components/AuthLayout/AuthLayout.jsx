@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
 import './AuthLayout.css';
+import BrandLogo from '../BrandLogo/BrandLogo';
 
 const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
   left: 4 + ((i * 37) % 92),
@@ -12,7 +13,7 @@ const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
 
 /**
  * Shared cinematic shell for /login and /signup: a full-height split screen —
- * a brand panel with drifting gold particles and the shimmering ZÉVON
+ * a brand panel with drifting gold particles and the shimmering Jesse Brown
  * wordmark on one side, the form on the other — rather than a small card
  * floating alone on an empty page.
  */
@@ -24,9 +25,9 @@ export default function AuthLayout({ eyebrow, title, children }) {
 
   useGsapContext(
     () => {
-      const letters = gsap.utils.toArray('.auth-wordmark span');
+      const letters = gsap.utils.toArray('.auth-signature');
 
-      gsap.set(letters, { opacity: 0, y: 26, filter: 'blur(6px)' });
+      gsap.set(letters, { opacity: 0, y: 14, clipPath: 'inset(-10% 100% -10% -2%)', filter: 'blur(6px)' });
       gsap.set(particlesRef.current, { opacity: 0 });
       gsap.set('.auth-brand-tagline', { opacity: 0, y: 12 });
       gsap.set('.auth-frag', { opacity: 0 });
@@ -38,7 +39,7 @@ export default function AuthLayout({ eyebrow, title, children }) {
         .to(particlesRef.current, { opacity: 0.6, duration: 1.3, ease: 'power2.out' })
         .to(
           letters,
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.06 },
+          { opacity: 1, y: 0, clipPath: 'inset(-10% -2% -10% -2%)', filter: 'blur(0px)', duration: 1.4, ease: 'power2.inOut' },
           '-=1.05'
         )
         .to('.auth-frag', { opacity: 1, duration: 0.9, ease: 'power2.out', stagger: 0.08 }, '-=0.9')
@@ -77,12 +78,8 @@ export default function AuthLayout({ eyebrow, title, children }) {
         </span>
 
         <div className="auth-brand-content">
-          <h1 className="auth-wordmark" aria-label="ZÉVON">
-            {['Z', 'É', 'V', 'O', 'N'].map((letter, i) => (
-              <span key={i} className="metallic-gold-text">
-                {letter}
-              </span>
-            ))}
+          <h1 className="auth-wordmark">
+            <BrandLogo variant="gold" className="auth-signature" />
           </h1>
           <p className="auth-brand-tagline">Crafted for the fearless.</p>
         </div>

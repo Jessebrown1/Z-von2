@@ -46,7 +46,7 @@ export default function Footer() {
         </p>
 
         <div className="footer-social">
-          <a href="#" onClick={noop} className="footer-pill" aria-label="ZÉVON on Instagram">
+          <a href="#" onClick={noop} className="footer-pill" aria-label="Jesse Brown on Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
@@ -54,7 +54,7 @@ export default function Footer() {
             </svg>
             Instagram
           </a>
-          <a href="#" onClick={noop} className="footer-pill" aria-label="ZÉVON on TikTok">
+          <a href="#" onClick={noop} className="footer-pill" aria-label="Jesse Brown on TikTok">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
               <path d="M14 3c.4 2.6 2.2 4.4 5 4.6" />
@@ -97,7 +97,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>&copy; {year} ZÉVON. All rights reserved.</span>
+        <span>&copy; {year} Jesse Brown. All rights reserved.</span>
         <span className="footer-legal">
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>

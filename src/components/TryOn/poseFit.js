@@ -1,9 +1,9 @@
 /*
-  The ZÉVON try-on engine: maps a body pose (MediaPipe landmarks) to where a
+  The Jesse Brown try-on engine: maps a body pose (MediaPipe landmarks) to where a
   garment photo should be drawn, and draws it.
 
   Garment photos are cut out and tightly cropped by Cloudinary, so each
-  garment type is described by a few numbers measured from the ZÉVON photos:
+  garment type is described by a few numbers measured from the Jesse Brown photos:
     span   how much of the image width the shoulders (or hips) cover
     lineY  how far down the image that shoulder (or waist) line sits
     length where the hem should land on the body, as a share of a body

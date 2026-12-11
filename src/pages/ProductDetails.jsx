@@ -48,7 +48,7 @@ export default function ProductDetails() {
   }, [product?.id]);
 
   useEffect(() => {
-    if (product) setPageTitle(product.name.replace(/^ZÉVON\s+/i, ''));
+    if (product) setPageTitle(product.name.replace(/^(ZÉVON|Jesse Brown)\s+/i, ''));
   }, [product?.name]);
 
   // Feeds Style DNA — no-ops server-side for guests, so safe unconditionally.
@@ -128,7 +128,7 @@ export default function ProductDetails() {
                 <path d="M8.2 13h7.6" />
               </svg>
               <p>
-                Includes a complimentary <em>ZÉVON</em> Special Perfume (10ml)
+                Includes a complimentary <em>Jesse Brown</em> Special Perfume (10ml)
               </p>
             </div>
           )}

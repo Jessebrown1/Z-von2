@@ -3,7 +3,7 @@ import { gsap, useGsapContext } from '../../hooks/animationHooks';
 import './CTASection.css';
 
 /**
- * "Why ZÉVON" — the store's promises, shown just before the footer.
+ * "Why Jesse Brown" — the store's promises, shown just before the footer.
  * (Replaces the old "Everyday Essentials" image panel; the file keeps its
  * CTASection name so the home page import stays the same.)
  */
@@ -81,7 +81,7 @@ export default function CTASection() {
   return (
     <section id="why-zevon" className="promise-section" ref={sectionRef} aria-labelledby="why-zevon-title">
       <div className="promise-head">
-        <p className="eyebrow">Why ZÉVON</p>
+        <p className="eyebrow">Why Jesse Brown</p>
         <h2 id="why-zevon-title" className="serif">
           Made right. <em>Delivered right.</em>
         </h2>

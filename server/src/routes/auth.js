@@ -92,7 +92,7 @@ router.post('/google', express.json(), async (req, res) => {
         id: crypto.randomUUID(),
         email: payload.email,
         passwordHash: await bcrypt.hash(unusablePassword, 12),
-        firstName: payload.given_name || 'ZÉVON',
+        firstName: payload.given_name || 'Customer',
         lastName: payload.family_name || 'Member',
         phone: null,
       });
@@ -138,23 +138,23 @@ function resetEmail(firstName, link) {
   const text = [
     `Hi${name},`,
     '',
-    'We received a request to reset the password for your ZÉVON account.',
+    'We received a request to reset the password for your Jesse Brown account.',
     `Use this link to choose a new password. It works once and expires in ${TOKEN_TTL_MINUTES} minutes:`,
     '',
     link,
     '',
     "If you didn't ask for this, you can ignore this email. Your password won't change.",
     '',
-    'ZÉVON',
+    'Jesse Brown',
   ].join('\n');
 
   const html = `
   <div style="background:#0a0a0a;padding:40px 16px;font-family:Helvetica,Arial,sans-serif;color:#e9e5dd">
     <div style="max-width:480px;margin:0 auto;background:#111110;border:1px solid #3a3220;border-radius:8px;padding:36px 32px">
-      <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:24px;letter-spacing:6px;color:#e9e5dd">ZÉVON</p>
+      <p style="margin:0 0 24px;font-family:Georgia,serif;font-size:24px;font-style:italic;letter-spacing:1px;color:#e8c98a">Jesse Brown</p>
       <p style="margin:0 0 12px;font-size:15px">Hi${name},</p>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#b9b4a8">
-        We received a request to reset the password for your ZÉVON account. The button below works once and expires in ${TOKEN_TTL_MINUTES} minutes.
+        We received a request to reset the password for your Jesse Brown account. The button below works once and expires in ${TOKEN_TTL_MINUTES} minutes.
       </p>
       <a href="${link}" style="display:inline-block;background:#c9a961;color:#050505;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:13px;letter-spacing:2px;text-transform:uppercase">Reset password</a>
       <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#8a8579">
@@ -189,7 +189,7 @@ router.post('/forgot-password', express.json(), async (req, res) => {
       const token = await createResetToken(user.id);
       const link = `${frontendBase(req)}/reset-password?token=${token}`;
       const { text, html } = resetEmail(user.firstName, link);
-      await sendEmail({ to: user.email, subject: 'Reset your ZÉVON password', text, html });
+      await sendEmail({ to: user.email, subject: 'Reset your Jesse Brown password', text, html });
     }
     res.json(generic);
   } catch (err) {

@@ -1,4 +1,4 @@
-/* ZÉVON admin dashboard (bento layout; colours come from AdminPage.css tokens). */
+/* Jesse Brown admin dashboard (bento layout; colours come from AdminPage.css tokens). */
 .ov {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 1.55fr) minmax(260px, 1fr);

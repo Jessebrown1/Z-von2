@@ -7,7 +7,7 @@ import { processMessage, createConversationState, getQuickPrompts } from './aiEn
 import AIMessage from './AIMessage';
 import AIOutfitBuilder from './AIOutfitBuilder';
 
-const GREETING = "I'm ZÉVON AI, your personal stylist. Tell me what you're looking for, or how you want to feel.";
+const GREETING = "I'm JB Stylist, your personal stylist. Tell me what you're looking for, or how you want to feel.";
 
 export default function AIChat({ products, styleDna, isOpen, pendingMessage, onConsumePendingMessage }) {
   const [messages, setMessages] = useState([{ role: 'ai', text: GREETING, blocks: [] }]);
@@ -26,7 +26,7 @@ export default function AIChat({ products, styleDna, isOpen, pendingMessage, onC
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  // A search bar (or anything else outside the panel) can open ZÉVON AI with
+  // A search bar (or anything else outside the panel) can open JB Stylist with
   // a starting message queued — send it once, then clear so it can't replay.
   useEffect(() => {
     if (isOpen && pendingMessage) {
@@ -170,8 +170,8 @@ export default function AIChat({ products, styleDna, isOpen, pendingMessage, onC
           ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Tell ZÉVON what you're looking for…"
-          aria-label="Message ZÉVON AI"
+          placeholder="Tell JB Stylist what you're looking for…"
+          aria-label="Message JB Stylist"
         />
         <button type="submit" className="ai-chat-send" aria-label="Send" disabled={!input.trim() || isThinking}>
           &rarr;

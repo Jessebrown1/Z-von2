@@ -13,7 +13,7 @@ const PRIVACY = [
   {
     heading: 'Who we are',
     body: [
-      'ZÉVON is an online clothing store based in Ghana. This policy explains what information we collect when you use our website, why we collect it, and the choices you have.',
+      'Jesse Brown is an online clothing store based in Ghana. This policy explains what information we collect when you use our website, why we collect it, and the choices you have.',
     ],
   },
   {
@@ -59,7 +59,7 @@ const PRIVACY = [
   {
     heading: 'Your choices',
     body: [
-      `You can ask us to show you, correct or delete the personal information we hold about you by emailing ${CONTACT_EMAIL}. If you signed in with Google, you can also remove ZÉVON’s access at any time from your Google Account settings.`,
+      `You can ask us to show you, correct or delete the personal information we hold about you by emailing ${CONTACT_EMAIL}. If you signed in with Google, you can also remove Jesse Brown’s access at any time from your Google Account settings.`,
     ],
   },
   {
@@ -76,7 +76,7 @@ const PRIVACY = [
 
 const TERMS = [
   {
-    heading: 'Using ZÉVON',
+    heading: 'Using Jesse Brown',
     body: [
       'By using this website or placing an order you agree to these terms. You must give accurate details when you create an account or order, and keep your password safe.',
     ],
@@ -111,7 +111,7 @@ const TERMS = [
   },
   {
     heading: 'Our content',
-    body: ['The ZÉVON name, designs, photos and website content belong to ZÉVON and may not be copied without permission.'],
+    body: ['The Jesse Brown name, designs, photos and website content belong to Jesse Brown and may not be copied without permission.'],
   },
   {
     heading: 'Liability',
@@ -132,7 +132,7 @@ export default function LegalPage({ kind = 'privacy' }) {
   return (
     <div className="legal-page">
       <header className="legal-header">
-        <p className="eyebrow">ZÉVON</p>
+        <p className="eyebrow">Jesse Brown</p>
         <h1 className="serif">{isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h1>
         <p className="legal-updated">Last updated {UPDATED}</p>
       </header>

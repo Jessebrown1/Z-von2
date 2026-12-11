@@ -83,7 +83,7 @@ export default function AIProductRecommendation({ block, onAddProduct, onAddLook
           ))}
         </ul>
         <button type="button" className="ai-comparison-cta" onClick={() => onAddProduct(block.winner)} disabled={!isAuthenticated}>
-          {isAuthenticated ? `Choose ${block.winner.name.replace('ZÉVON ', '')}` : 'Sign In to Add'}
+          {isAuthenticated ? `Choose ${block.winner.name.replace(/^(ZÉVON|Jesse Brown)\s+/i, '')}` : 'Sign In to Add'}
         </button>
       </div>
     );

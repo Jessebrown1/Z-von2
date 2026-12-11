@@ -1,5 +1,5 @@
 // Unisex streetwear block fit — one chart for the whole catalog rather than
-// per-product, since every ZÉVON piece is cut from the same house silhouette.
+// per-product, since every Jesse Brown piece is cut from the same house silhouette.
 export const SIZE_GUIDE_ROWS = [
   { size: 'XS', chest: '86 to 91', waist: '71 to 76', length: '66' },
   { size: 'S', chest: '92 to 97', waist: '77 to 82', length: '68' },

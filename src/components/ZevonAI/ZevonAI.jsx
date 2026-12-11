@@ -5,13 +5,13 @@ import { useProducts } from '../../context/ProductsContext';
 import { useZevonAI } from '../../context/ZevonAIContext';
 import { fetchStyleDna } from '../../utils/styleDnaApi';
 // The chat (and its stylist engine) only downloads the first time someone
-// opens ZÉVON AI; the floating button itself is tiny.
+// opens JB Stylist; the floating button itself is tiny.
 const AIChat = lazy(() => import('./AIChat'));
 import './ZevonAI.css';
 
 /**
  * Global entry point — a floating trigger present on every page, expanding
- * into the ZÉVON AI panel. Mounted once in App.jsx, inside every provider
+ * into the JB Stylist panel. Mounted once in App.jsx, inside every provider
  * it needs (auth, products, cart). Open state lives in ZevonAIContext so
  * things like the navbar search bar can open this with a starting message.
  */
@@ -69,7 +69,7 @@ export default function ZevonAI() {
         onClick={() => setIsOpen(true)}
         onPointerEnter={() => import('./AIChat')}
         onFocus={() => import('./AIChat')}
-        aria-label="Open ZÉVON AI, your personal stylist"
+        aria-label="Open JB Stylist, your personal stylist"
       >
         <span className="zevon-ai-trigger-glow" aria-hidden="true" />
         <svg className="zevon-ai-trigger-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -80,13 +80,13 @@ export default function ZevonAI() {
 
       {isOpen && <div className="zevon-ai-scrim" onClick={() => setIsOpen(false)} aria-hidden="true" />}
 
-      <div className={`zevon-ai-panel ${isOpen ? 'is-open' : ''}`} ref={panelRef} role="dialog" aria-label="ZÉVON AI">
+      <div className={`zevon-ai-panel ${isOpen ? 'is-open' : ''}`} ref={panelRef} role="dialog" aria-label="JB Stylist">
         <div className="zevon-ai-panel-header">
           <div>
-            <p className="zevon-ai-eyebrow">ZÉVON AI</p>
+            <p className="zevon-ai-eyebrow">JB Stylist</p>
             <p className="zevon-ai-subtitle">Your personal stylist</p>
           </div>
-          <button type="button" className="zevon-ai-close" onClick={() => setIsOpen(false)} aria-label="Close ZÉVON AI">
+          <button type="button" className="zevon-ai-close" onClick={() => setIsOpen(false)} aria-label="Close JB Stylist">
             &times;
           </button>
         </div>

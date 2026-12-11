@@ -346,3 +346,14 @@
   max-width: none;
   color: var(--adm-text);
 }
+
+/* signature next to the JB badge */
+.admin-navbar-wordmark.brand-logo {
+  width: 104px;
+  color: var(--adm-text);
+}
+
+.admin-navbar-logo {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}

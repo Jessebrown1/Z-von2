@@ -92,7 +92,7 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`ZÉVON API listening on http://localhost:${PORT}`);
+  console.log(`Jesse Brown API listening on http://localhost:${PORT}`);
   if (isPlaceholderKey) {
     console.warn(
       '⚠ PAYSTACK_SECRET_KEY in server/.env is missing or still the placeholder value — ' +

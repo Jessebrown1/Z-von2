@@ -1,7 +1,7 @@
 // Browser-tab titles per page, so tabs, bookmarks, history and search
 // results say where you are instead of the same line everywhere.
-const BRAND = 'ZÉVON';
-const HOME_TITLE = 'ZÉVON | Fearless Streetwear';
+const BRAND = 'Jesse Brown';
+const HOME_TITLE = 'Jesse Brown | Fearless Streetwear';
 
 const TITLES = {
   '/': HOME_TITLE,
@@ -19,7 +19,7 @@ const TITLES = {
   '/account/orders': 'My Orders',
   '/account/certificates': 'My Certificates',
   '/account/wishlist': 'Wishlist',
-  '/account/style-dna': 'Your ZÉVON DNA',
+  '/account/style-dna': 'Your Style DNA',
   '/admin': 'Admin',
 };
 

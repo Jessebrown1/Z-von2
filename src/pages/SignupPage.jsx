@@ -44,7 +44,7 @@ export default function SignupPage() {
   };
 
   return (
-    <AuthLayout eyebrow="Join ZÉVON" title="Create Account">
+    <AuthLayout eyebrow="Join Jesse Brown" title="Create Account">
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <div className="auth-field-row">
           <label className="auth-field">

@@ -56,7 +56,13 @@ export async function listProducts() {
 
 export async function getProductBySlug(slug) {
   const { rows } = await db.execute({ sql: 'SELECT * FROM products WHERE slug = ?', args: [slug] });
-  return deserialize(rows[0]);
+  if (rows[0]) return deserialize(rows[0]);
+  // links from before the Jesse Brown rebrand used a "zevon-" prefix
+  if (slug.startsWith('zevon-')) {
+    const { rows: old } = await db.execute({ sql: 'SELECT * FROM products WHERE slug = ?', args: [slug.slice(6)] });
+    return deserialize(old[0]);
+  }
+  return null;
 }
 
 export async function getProductById(id) {

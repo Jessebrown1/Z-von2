@@ -1,5 +1,5 @@
 /*
-  Occasions the Outfit Builder and ZÉVON AI ask about. `tag` must match the
+  Occasions the Outfit Builder and JB Stylist ask about. `tag` must match the
   values used in a product's occasionTags (server DNA_BACKFILL / admin fields).
 */
 export const occasions = [

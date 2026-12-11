@@ -2,37 +2,38 @@ import { useEffect, useState } from 'react';
 
 /*
   Installable app support for both the shop and the admin.
-  - The shop installs as "ZÉVON" (manifest.webmanifest).
-  - /admin installs as its own app, "ZÉVON Admin" (admin.webmanifest),
+  - The shop installs as "Jesse Brown" (manifest.webmanifest).
+  - /admin installs as its own app, "Jesse Brown Admin" (admin.webmanifest),
     with its own icon, so the owner gets a separate dashboard app.
   The <head> tags live in index.html; this swaps them by route.
 */
 
 /*
   Shoppers can pick their home-screen icon before installing:
-  "signature" (the ZÉVON monogram badge, default) or "classic" (gold Z).
+  "dark" (white signature on black, default) or "light" (black on ivory).
   The choice swaps the shop manifest and the iPhone icon.
 */
 export const ICON_OPTIONS = [
   {
-    id: 'signature',
-    label: 'Signature',
-    preview: '/icons/signature-192.png',
+    id: 'dark',
+    label: 'Dark',
+    preview: '/icons/jb-192.png',
     manifest: '/manifest.webmanifest',
-    appleIcon: '/icons/signature-apple-touch.png',
+    appleIcon: '/icons/jb-apple-touch.png',
   },
   {
-    id: 'classic',
-    label: 'Classic',
-    preview: '/icons/zevon-192.png',
-    manifest: '/manifest-classic.webmanifest',
-    appleIcon: '/icons/zevon-apple-touch.png',
+    id: 'light',
+    label: 'Light',
+    preview: '/icons/jb-light-192.png',
+    manifest: '/manifest-light.webmanifest',
+    appleIcon: '/icons/jb-light-apple-touch.png',
   },
-];
+]
 const ICON_KEY = 'zevon_app_icon';
 
 export function getIconChoice() {
   try {
+    // old ZÉVON choices ('signature' / 'classic') fall back to the default
     const id = localStorage.getItem(ICON_KEY);
     return ICON_OPTIONS.find((o) => o.id === id) || ICON_OPTIONS[0];
   } catch {
@@ -51,8 +52,8 @@ export function setIconChoice(id) {
 
 const ADMIN_APP = {
   manifest: '/admin.webmanifest',
-  appleIcon: '/icons/admin-apple-touch.png',
-  title: 'ZÉVON Admin',
+  appleIcon: '/icons/jb-admin-apple-touch.png',
+  title: 'Jesse Brown Admin',
   theme: '#0b0b0a',
 };
 
@@ -60,7 +61,7 @@ export function syncAppManifest(pathname) {
   const icon = getIconChoice();
   const app = pathname.startsWith('/admin')
     ? ADMIN_APP
-    : { manifest: icon.manifest, appleIcon: icon.appleIcon, title: 'ZÉVON', theme: '#0a0a0a' };
+    : { manifest: icon.manifest, appleIcon: icon.appleIcon, title: 'Jesse Brown', theme: '#0a0a0a' };
   const set = (selector, attr, value) => {
     const el = document.querySelector(selector);
     if (el && el.getAttribute(attr) !== value) el.setAttribute(attr, value);
@@ -121,7 +122,7 @@ function manualSteps() {
   if (/safari/i.test(ua) && !/chrome|chromium|edg/i.test(ua)) {
     return { kind: 'menu', text: 'In Safari choose File, then Add to Dock.' };
   }
-  return { kind: 'menu', text: 'Click the install icon at the right of the address bar, or open the browser menu (⋮) and choose Install ZÉVON.' };
+  return { kind: 'menu', text: 'Click the install icon at the right of the address bar, or open the browser menu (⋮) and choose Install Jesse Brown.' };
 }
 
 /**
