@@ -11,14 +11,9 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
   delay: -(i % 6),
 }));
 
-// The headline, one line per entry; each line's words stay together.
-const LINES = [
-  { words: ['Crafted', 'for'], italic: false },
-  { words: ['the', 'fearless.'], italic: true },
-];
 
 /**
- * The "Crafted for the fearless." headline: materializes out of the drifting gold dust on load,
+ * The Jesse Brown wordmark: materializes out of the drifting gold dust on load,
  * then — as the section scrolls out — comes apart letter by letter back
  * into that same dust, rather than just sliding off flat. Previously the
  * opening beat of a much longer scroll-pinned sequence (CinematicIntro);
@@ -34,12 +29,12 @@ export default function Hero() {
 
   useGsapContext(
     () => {
-      const letters = gsap.utils.toArray('.hero-letter');
+      const letters = gsap.utils.toArray('.hero-signature');
 
-      gsap.set(letters, { opacity: 0, y: 26, scale: 1.08, filter: 'blur(14px)' });
+      // the signature writes itself on, left to right, like a pen stroke
+      gsap.set(letters, { opacity: 0, y: 18, clipPath: 'inset(-10% 100% -10% -2%)', filter: 'blur(8px)' });
       gsap.set(particlesRef.current, { opacity: 0 });
       gsap.set(manifestoRef.current, { opacity: 0, y: 14 });
-      gsap.set('.hero-mark', { opacity: 0, y: -10 });
 
       // Materialize in — the wordmark condenses out of the ambient dust
       // rather than just fading up flat.
@@ -48,10 +43,9 @@ export default function Hero() {
         .to(particlesRef.current, { opacity: 0.85, duration: 1.2, ease: 'power2.out' })
         .to(
           letters,
-          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power3.out', stagger: 0.035 },
+          { opacity: 1, y: 0, clipPath: 'inset(-10% -2% -10% -2%)', filter: 'blur(0px)', duration: 1.9, ease: 'power2.inOut' },
           0.15
         )
-        .to('.hero-mark', { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' }, 0.1)
         .to(manifestoRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.95);
 
       // Depth exit — the whole wordmark recedes and tilts back in 3D space
@@ -83,10 +77,9 @@ export default function Hero() {
         letters.forEach((letter, i) => {
           const dir = i % 2 === 0 ? 1 : -1;
           gsap.to(letter, {
-            // spread across the line without flying off screen on long text
-            x: dir * (24 + (i % 7) * 14),
-            y: -40 - (i % 5) * 18,
-            rotate: dir * (10 + (i % 6) * 4),
+            x: dir * (26 + i * 16),
+            y: -50 - i * 20,
+            rotate: dir * (14 + i * 5),
             scale: 0.7,
             opacity: 0,
             filter: 'blur(16px)',
@@ -176,21 +169,8 @@ export default function Hero() {
       </div>
 
       <div className="hero-content" ref={contentRef}>
-        <BrandLogo variant="gold" className="hero-mark" />
-        <h1 className="hero-logo" aria-label="Crafted for the fearless.">
-          {LINES.map((line, l) => (
-            <span key={l} className={`hero-line ${line.italic ? 'is-italic' : ''}`} aria-hidden="true">
-              {line.words.map((word, w) => (
-                <span key={w} className="hero-word">
-                  {[...word].map((letter, i) => (
-                    <span key={i} className="hero-letter metallic-gold-text">
-                      {letter}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          ))}
+        <h1 className="hero-logo">
+          <BrandLogo variant="gold" className="hero-signature" />
         </h1>
 
         <p className="hero-manifesto serif" ref={manifestoRef}>
