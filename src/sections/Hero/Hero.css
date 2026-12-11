@@ -132,14 +132,32 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-/* the Jesse Brown signature, large and gold */
+/* JESSE BROWN in gold serif capitals, same feel as the original wordmark */
 .hero-logo {
-  width: min(84vw, 820px);
+  flex-wrap: wrap;
   justify-content: center;
+  column-gap: 0.32em;
+  row-gap: 0.04em;
+  font-size: clamp(44px, 8.6vw, 136px);
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 
-.hero-signature {
-  width: 100%;
-  will-change: clip-path, opacity, filter;
-  filter: drop-shadow(0 10px 40px rgba(201, 169, 97, 0.18));
+.hero-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.hero-logo .hero-word {
+  display: inline-flex;
+  will-change: auto;
+}
+
+@media (max-width: 640px) {
+  .hero-logo {
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(56px, 19vw, 96px);
+    line-height: 0.95;
+  }
 }

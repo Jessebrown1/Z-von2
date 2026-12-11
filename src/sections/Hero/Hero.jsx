@@ -1,7 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
 import './Hero.css';
-import BrandLogo from '../../components/BrandLogo/BrandLogo';
 
 const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
   left: 8 + ((i * 37) % 84),
@@ -11,9 +10,14 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({
   delay: -(i % 6),
 }));
 
+// Two words, so phones can stack them on two lines.
+const WORDS = [
+  ['J', 'E', 'S', 'S', 'E'],
+  ['B', 'R', 'O', 'W', 'N'],
+];
 
 /**
- * The Jesse Brown wordmark: materializes out of the drifting gold dust on load,
+ * The JESSE BROWN wordmark: materializes out of the drifting gold dust on load,
  * then — as the section scrolls out — comes apart letter by letter back
  * into that same dust, rather than just sliding off flat. Previously the
  * opening beat of a much longer scroll-pinned sequence (CinematicIntro);
@@ -29,10 +33,9 @@ export default function Hero() {
 
   useGsapContext(
     () => {
-      const letters = gsap.utils.toArray('.hero-signature');
+      const letters = gsap.utils.toArray('.hero-letter');
 
-      // the signature writes itself on, left to right, like a pen stroke
-      gsap.set(letters, { opacity: 0, y: 18, clipPath: 'inset(-10% 100% -10% -2%)', filter: 'blur(8px)' });
+      gsap.set(letters, { opacity: 0, y: 26, scale: 1.08, filter: 'blur(14px)' });
       gsap.set(particlesRef.current, { opacity: 0 });
       gsap.set(manifestoRef.current, { opacity: 0, y: 14 });
 
@@ -43,7 +46,7 @@ export default function Hero() {
         .to(particlesRef.current, { opacity: 0.85, duration: 1.2, ease: 'power2.out' })
         .to(
           letters,
-          { opacity: 1, y: 0, clipPath: 'inset(-10% -2% -10% -2%)', filter: 'blur(0px)', duration: 1.9, ease: 'power2.inOut' },
+          { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out', stagger: 0.09 },
           0.15
         )
         .to(manifestoRef.current, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.95);
@@ -169,8 +172,16 @@ export default function Hero() {
       </div>
 
       <div className="hero-content" ref={contentRef}>
-        <h1 className="hero-logo">
-          <BrandLogo variant="gold" className="hero-signature" />
+        <h1 className="hero-logo" aria-label="Jesse Brown">
+          {WORDS.map((word, w) => (
+            <span key={w} className="hero-word" aria-hidden="true">
+              {word.map((letter, i) => (
+                <span key={i} className="hero-letter metallic-gold-text">
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
         </h1>
 
         <p className="hero-manifesto serif" ref={manifestoRef}>

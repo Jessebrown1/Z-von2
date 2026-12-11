@@ -392,7 +392,7 @@ export default function TryOn({ product, onClose }) {
     if (!canvas) return;
     canvas.toBlob(async (blob) => {
       if (!blob) return;
-      const file = new File([blob], `zevon-try-on-${piece.slug}.png`, { type: 'image/png' });
+      const file = new File([blob], `jesse-brown-try-on-${piece.slug}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: `${piece.name} on me` });

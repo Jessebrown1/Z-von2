@@ -19,7 +19,7 @@ export default function EditorialParallax() {
   // This section always features the Heavyweight Hoodie. If it's ever
   // renamed or removed, fall back to any hoodie, then any product.
   const spotlight =
-    products.find((p) => p.slug === 'zevon-heavyweight-hoodie') ||
+    products.find((p) => p.slug === 'heavyweight-hoodie' || p.slug === 'zevon-heavyweight-hoodie') ||
     products.find((p) => p.category === 'Hoodies' && p.images?.[0]?.includes('res.cloudinary.com')) ||
     products.find((p) => p.category === 'Hoodies') ||
     products[0];
