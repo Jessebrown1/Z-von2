@@ -132,32 +132,46 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-/* JESSE BROWN in gold serif capitals, same feel as the original wordmark */
+/* "Crafted for / the fearless." in the gold serif, letter by letter */
+.hero-mark {
+  position: relative;
+  z-index: 3;
+  width: clamp(120px, 14vw, 190px);
+  margin-bottom: var(--space-5);
+}
+
 .hero-logo {
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.32em;
-  row-gap: 0.04em;
-  font-size: clamp(44px, 8.6vw, 136px);
-  letter-spacing: 0.02em;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(46px, 7.6vw, 124px);
+  font-weight: 400;
+  line-height: 1.02;
   text-align: center;
 }
 
-.hero-word {
-  display: inline-flex;
-  white-space: nowrap;
+.hero-logo .hero-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.26em;
+}
+
+.hero-logo .hero-line.is-italic {
+  font-style: italic;
 }
 
 .hero-logo .hero-word {
   display: inline-flex;
+  white-space: nowrap;
   will-change: auto;
 }
 
 @media (max-width: 640px) {
   .hero-logo {
-    flex-direction: column;
-    align-items: center;
-    font-size: clamp(56px, 19vw, 96px);
-    line-height: 0.95;
+    font-size: clamp(44px, 13.5vw, 72px);
+  }
+
+  .hero-mark {
+    margin-bottom: var(--space-4);
   }
 }
