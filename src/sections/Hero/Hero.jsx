@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
 import './Hero.css';
 import BrandLogo from '../../components/BrandLogo/BrandLogo';
@@ -25,6 +25,35 @@ export default function Hero() {
   const particlesRef = useRef(null);
   const manifestoRef = useRef(null);
   const bgRef = useRef(null);
+
+  // iOS can work out 100vh shorter than the real screen (the installed app
+  // loses the status bar's height), leaving a strip of the next section
+  // showing. Measure the actual screen and let the hero be whichever is
+  // taller. It only ever grows (Safari's toolbar sliding away mustn't make
+  // the page jump), and resets when the phone is turned.
+  useLayoutEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    let tallest = 0;
+    const measure = () => {
+      const h = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      if (h > tallest) {
+        tallest = h;
+        el.style.setProperty('--hero-screen', `${h}px`);
+      }
+    };
+    const onTurn = () => {
+      tallest = 0;
+      setTimeout(measure, 300);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', onTurn);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', onTurn);
+    };
+  }, []);
   const particles = useMemo(() => PARTICLES, []);
 
   useGsapContext(
