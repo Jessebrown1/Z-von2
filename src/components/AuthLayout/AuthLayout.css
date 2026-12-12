@@ -2,15 +2,28 @@
    Sign in / sign up — "Atelier": a cream order slip on dark twill
    ========================================================= */
 .auth-page {
-  /* the paper and its ink, the same in dark and light mode */
-  --paper: #f1eadb;
-  --paper-2: #e8dfcc;
-  --ink: #1d1a16;
-  --ink-soft: #6a6154;
-  --ink-line: rgba(60, 45, 25, 0.22);
-  --thread: rgba(120, 90, 45, 0.55);
-  --brass: #9b7a3c;
+  /* Dark mode (default): charcoal card stock with cream ink and gold thread
+     on a black twill. Light mode (below): cream paper with dark ink on linen. */
+  --page-bg: #0d0c0b;
+  --twill-hi: rgba(255, 255, 255, 0.025);
+  --twill-lo: rgba(0, 0, 0, 0.25);
+  --vignette: rgba(0, 0, 0, 0.6);
+  --glow: rgba(201, 169, 97, 0.1);
+  --paper: #1b1916;
+  --paper-2: #13110f;
+  --paper-edge: rgba(201, 169, 97, 0.1);
+  --paper-shine: rgba(255, 255, 255, 0.06);
+  --paper-shadow: 0 50px 90px rgba(0, 0, 0, 0.6), 0 10px 24px rgba(0, 0, 0, 0.4);
+  --ink: #efe6d3;
+  --ink-soft: #a99e8b;
+  --ink-line: rgba(239, 230, 211, 0.18);
+  --thread: rgba(201, 169, 97, 0.5);
+  --perf: rgba(239, 230, 211, 0.28);
+  --brass: #c9a961;
+  --brass-bright: #e3c27f;
   --wax: #6e1424;
+  --wax-text: #e08a7a;
+  --error: #e08a7a;
 
   position: relative;
   min-height: 100vh;
@@ -19,14 +32,37 @@
   justify-content: center;
   padding: calc(var(--nav-height) + var(--space-7) + env(safe-area-inset-top)) var(--gutter)
     calc(var(--space-9) + env(safe-area-inset-bottom));
-  background-color: #0d0c0b;
-  /* dark twill: fine diagonal weave and a soft vignette */
+  background-color: var(--page-bg);
+  /* twill: fine diagonal weave and a soft vignette */
   background-image:
-    radial-gradient(ellipse at 50% 40%, rgba(201, 169, 97, 0.1), transparent 60%),
-    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.6) 100%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 6px);
+    radial-gradient(ellipse at 50% 40%, var(--glow), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, var(--vignette) 100%),
+    repeating-linear-gradient(45deg, var(--twill-hi) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, var(--twill-lo) 0 1px, transparent 1px 6px);
+  transition: background-color var(--duration-base) var(--ease-out);
   overflow: hidden;
+}
+
+:root[data-theme='light'] .auth-page {
+  --page-bg: #e6decd;
+  --twill-hi: rgba(255, 255, 255, 0.4);
+  --twill-lo: rgba(120, 95, 60, 0.07);
+  --vignette: rgba(120, 95, 60, 0.16);
+  --glow: rgba(255, 255, 255, 0.5);
+  --paper: #f8f3e7;
+  --paper-2: #ebe2cf;
+  --paper-edge: rgba(150, 120, 70, 0.14);
+  --paper-shine: rgba(255, 255, 255, 0.7);
+  --paper-shadow: 0 40px 80px rgba(90, 70, 40, 0.25), 0 8px 20px rgba(90, 70, 40, 0.15);
+  --ink: #1d1a16;
+  --ink-soft: #6a6154;
+  --ink-line: rgba(60, 45, 25, 0.22);
+  --thread: rgba(120, 90, 45, 0.55);
+  --perf: rgba(60, 45, 25, 0.35);
+  --brass: #9b7a3c;
+  --brass-bright: #b8924a;
+  --wax-text: #6e1424;
+  --error: #8c2a1c;
 }
 
 .auth-slip-wrap {
@@ -81,9 +117,10 @@
   /* paper fibres + a little warmth toward the edges */
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(150, 120, 70, 0.14) 100%);
+    radial-gradient(ellipse at 50% 30%, transparent 55%, var(--paper-edge) 100%);
   border-radius: 4px;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.5) inset, 0 50px 90px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 0 var(--paper-shine) inset, var(--paper-shadow);
+  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
 }
 
 /* stitched border all the way round */
@@ -181,7 +218,7 @@
 /* ---- perforation between stub and form ---- */
 .auth-perf {
   position: relative;
-  background: radial-gradient(circle, rgba(60, 45, 25, 0.35) 1.6px, transparent 2px) center top / 22px 14px repeat-y;
+  background: radial-gradient(circle, var(--perf) 1.6px, transparent 2px) center top / 22px 14px repeat-y;
 }
 
 /* notches cut out of the top and bottom edge */
@@ -193,7 +230,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #0d0c0b;
+  background: var(--page-bg);
   translate: -50% 0;
 }
 
@@ -211,10 +248,10 @@
   --text-primary: var(--ink);
   --text-secondary: var(--ink-soft);
   --accent: var(--brass);
-  --accent-bright: #b8924a;
-  --accent-dim: rgba(155, 122, 60, 0.4);
+  --accent-bright: var(--brass-bright);
+  --accent-dim: var(--thread);
   --glass-border: var(--ink-line);
-  --glass-border-gold: rgba(155, 122, 60, 0.45);
+  --glass-border-gold: var(--thread);
   --border-hairline: 1px solid var(--ink-line);
 
   padding: var(--space-9) clamp(var(--space-6), 5vw, var(--space-9)) var(--space-8);
@@ -285,6 +322,7 @@
 
 .auth-card .auth-submit:hover:not(:disabled) {
   background: var(--wax);
+  color: #f5efe2;
 }
 
 .auth-card .auth-submit:active:not(:disabled) {
@@ -298,9 +336,9 @@
 }
 
 .auth-card .auth-form-error {
-  color: #8c2a1c;
-  background: rgba(140, 42, 28, 0.08);
-  border-color: rgba(140, 42, 28, 0.3);
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+  border-color: color-mix(in srgb, var(--error) 35%, transparent);
 }
 
 .auth-card .auth-form-success {
@@ -308,8 +346,8 @@
 }
 
 .auth-card .auth-switch a {
-  color: var(--wax);
-  border-color: rgba(110, 20, 36, 0.35);
+  color: var(--wax-text);
+  border-color: color-mix(in srgb, var(--wax-text) 40%, transparent);
 }
 
 /* ---- Sign In <-> Join: the form slides across (View Transitions) ---- */
@@ -428,7 +466,7 @@
   }
 
   .auth-perf {
-    background: radial-gradient(circle, rgba(60, 45, 25, 0.35) 1.6px, transparent 2px) left center / 14px 22px repeat-x;
+    background: radial-gradient(circle, var(--perf) 1.6px, transparent 2px) left center / 14px 22px repeat-x;
   }
 
   .auth-perf::before,
