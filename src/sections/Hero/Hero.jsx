@@ -26,32 +26,44 @@ export default function Hero() {
   const manifestoRef = useRef(null);
   const bgRef = useRef(null);
 
-  // iOS can work out 100vh shorter than the real screen (the installed app
-  // loses the status bar's height), leaving a strip of the next section
-  // showing. Measure the actual screen and let the hero be whichever is
-  // taller. It only ever grows (Safari's toolbar sliding away mustn't make
-  // the page jump), and resets when the phone is turned.
+  // On phones the hero must cover the whole screen. Safari's "100vh" stops
+  // above its floating toolbar (iOS 26) while the page still shows through
+  // the see-through bar, and the installed app can lose the status bar's
+  // height, so the next section peeks out at the bottom. On touch screens,
+  // size the hero to the phone's full screen instead, and tell the CSS how
+  // much of it sits below the visible area so the logo stays centred and the
+  // scroll hint stays above the toolbar. Re-measured when the phone turns.
   useLayoutEffect(() => {
     const el = sectionRef.current;
     if (!el) return undefined;
-    let tallest = 0;
+    const touch = window.matchMedia('(pointer: coarse)');
     const measure = () => {
-      const h = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      if (h > tallest) {
-        tallest = h;
-        el.style.setProperty('--hero-screen', `${h}px`);
+      const visible = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      let full = visible;
+      if (touch.matches && window.screen) {
+        const portrait = window.innerHeight >= window.innerWidth;
+        const { width, height } = window.screen;
+        full = Math.max(visible, portrait ? Math.max(width, height) : Math.min(width, height));
+      }
+      el.style.setProperty('--hero-screen', `${full}px`);
+      el.style.setProperty('--hero-extra', `${Math.max(0, full - visible)}px`);
+    };
+    const onTurn = () => setTimeout(measure, 300);
+    measure();
+    window.addEventListener('orientationchange', onTurn);
+    // only react to real size changes (rotation, split view), not Safari's
+    // toolbar sliding in and out while scrolling
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== lastW) {
+        lastW = window.innerWidth;
+        measure();
       }
     };
-    const onTurn = () => {
-      tallest = 0;
-      setTimeout(measure, 300);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    window.addEventListener('orientationchange', onTurn);
+    window.addEventListener('resize', onResize);
     return () => {
-      window.removeEventListener('resize', measure);
       window.removeEventListener('orientationchange', onTurn);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
   const particles = useMemo(() => PARTICLES, []);

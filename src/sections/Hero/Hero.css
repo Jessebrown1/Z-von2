@@ -3,10 +3,12 @@
   /* always exactly one full screen */
   width: 100%;
   height: 100vh;
-  /* never shorter than the real screen (measured in Hero.jsx; iOS can make
-     100vh come out short) */
+  /* on phones: the whole physical screen (measured in Hero.jsx), since
+     iOS Safari's 100vh stops above its see-through toolbar */
   height: max(100vh, var(--hero-screen, 0px));
   min-height: 100vh;
+  /* centre the logo in the part you can see, not the part under the toolbar */
+  padding-bottom: var(--hero-extra, 0px);
 
   overflow: hidden;
   background: var(--bg-surface);
@@ -20,24 +22,21 @@
   box-sizing: border-box;
 }
 
-/* Phones: the hero stays a full 100vh (the whole screen, as if the browser's
-   toolbar were hidden). Only the scroll hint moves up by however much of the
-   bottom the toolbar is covering right now, so it's never hidden behind it. */
+/* Phones: keep the scroll hint above Safari's toolbar */
 @media (max-width: 768px) {
   .scroll-cue {
-    bottom: calc(32px + (100vh - 100dvh));
+    bottom: calc(32px + var(--hero-extra, 0px));
   }
 }
 
-/* Installed app: draws under the status bar; never let 100vh come out a
-   status bar short on iOS. */
+/* Installed app: draws under the status bar */
 @media (display-mode: standalone) {
   .hero {
     min-height: calc(100vh + env(safe-area-inset-top));
   }
 
   .scroll-cue {
-    bottom: calc(32px + env(safe-area-inset-bottom));
+    bottom: calc(32px + var(--hero-extra, 0px) + env(safe-area-inset-bottom));
   }
 }
 
