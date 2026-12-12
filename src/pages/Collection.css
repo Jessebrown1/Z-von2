@@ -251,24 +251,56 @@
 }
 
 @media (max-width: 640px) {
+  /* Phones: the whole photo at its own shape (hair to waist, nothing
+     cropped), with the words underneath instead of over her shirt. */
   .collection-header--banner {
-    align-items: flex-end;
-    min-height: 440px;
-    padding: var(--space-6) var(--space-5);
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0;
     border-radius: 22px;
     text-align: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+  }
+
+  .collection-banner-photo {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: auto;
+    aspect-ratio: 1080 / 1182;
+    z-index: 0;
   }
 
   .collection-banner-photo img {
-    object-position: 55% 22%;
+    object-position: 50% 0%;
+  }
+
+  /* the photo fades softly into the caption below */
+  .collection-banner-photo {
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
   }
 
   .collection-header--banner::after {
-    background: linear-gradient(180deg, rgba(8, 8, 8, 0) 35%, rgba(8, 8, 8, 0.85) 100%);
+    display: none;
   }
 
   .collection-header--banner .collection-header-text {
+    position: relative;
+    z-index: 2;
     max-width: none;
     width: 100%;
+    margin-top: calc(var(--space-2) * -1);
+    padding: 0 var(--space-5) var(--space-6);
+  }
+
+  .collection-header--banner h1 {
+    color: var(--text-primary);
+  }
+
+  .collection-header--banner .collection-header-sub {
+    color: var(--text-secondary);
   }
 }
