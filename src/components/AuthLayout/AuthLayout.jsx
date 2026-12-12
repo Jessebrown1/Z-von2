@@ -1,17 +1,10 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
+import BrandLogo from '../BrandLogo/BrandLogo';
+import AuthSwitchLink from './AuthSwitchLink';
 import './AuthLayout.css';
 
-const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
-  left: 4 + ((i * 37) % 92),
-  top: 6 + ((i * 53) % 90),
-  size: 2 + (i % 3),
-  duration: 6 + (i % 5),
-  delay: -(i % 6),
-}));
-
-const WORDMARK = [['J', 'E', 'S', 'S', 'E'], ['B', 'R', 'O', 'W', 'N']];
 const SWITCH_PATHS = ['/login', '/signup'];
 
 // Sign in and Join are separate routes, so switching remounts this layout.
@@ -20,18 +13,23 @@ const SWITCH_PATHS = ['/login', '/signup'];
 // the view-transition rules in AuthLayout.css) instead of replaying the intro.
 let shown = { path: null, mounted: false, at: 0 };
 
+// A tailor's order number for the slip: today's date, e.g. "N° 1212·JB".
+function orderNumber() {
+  const d = new Date();
+  return `N° ${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}·JB`;
+}
+
 /**
- * Shared cinematic shell for /login and /signup: a full-height split screen —
- * a brand panel with drifting gold particles and the shimmering JESSE BROWN
- * wordmark on one side, the form on the other — rather than a small card
- * floating alone on an empty page.
+ * "Atelier" sign in: a cream order slip on a dark twill background, like a
+ * tailor's fitting card. A stub on one side carries the wax seal (the JB
+ * monogram), the order number and the house line; a perforation separates it
+ * from the form. Sign In / Join are folder tabs on top of the slip, and
+ * switching slides the form across.
  */
 export default function AuthLayout({ eyebrow, title, children }) {
-  const sectionRef = useRef(null);
-  const particlesRef = useRef(null);
-  const cardRef = useRef(null);
-  const particles = useMemo(() => PARTICLES, []);
+  const rootRef = useRef(null);
   const { pathname } = useLocation();
+  const showTabs = SWITCH_PATHS.includes(pathname);
   const forward = pathname === '/signup';
 
   const isSwitchRef = useRef(null);
@@ -55,84 +53,63 @@ export default function AuthLayout({ eyebrow, title, children }) {
       if (isSwitchRef.current) {
         // the View Transition slides the form; slide it here only where there's none
         if (!document.startViewTransition) {
-          gsap.from(cardRef.current, { x: forward ? 48 : -48, opacity: 0, duration: 0.5, ease: 'power3.out' });
+          gsap.from('.auth-card', { x: forward ? 48 : -48, opacity: 0, duration: 0.5, ease: 'power3.out' });
         }
         return;
       }
 
-      const letters = gsap.utils.toArray('.auth-wordmark span span');
-
-      gsap.set(letters, { opacity: 0, y: 26, filter: 'blur(6px)' });
-      gsap.set(particlesRef.current, { opacity: 0 });
-      gsap.set('.auth-brand-tagline', { opacity: 0, y: 12 });
-      gsap.set('.auth-frag', { opacity: 0 });
-      gsap.set(cardRef.current, { opacity: 0, y: 24 });
-      gsap.set('.auth-card > *', { opacity: 0, y: 12 });
+      gsap.set('.auth-slip', { opacity: 0, y: 60, rotate: -3 });
+      gsap.set('.auth-seal', { opacity: 0, scale: 1.8, rotate: -25 });
+      gsap.set('.auth-stub > :not(.auth-seal), .auth-card > *', { opacity: 0, y: 10 });
+      gsap.set('.auth-tabs', { opacity: 0, y: 14 });
 
       gsap
-        .timeline({ delay: 0.15 })
-        .to(particlesRef.current, { opacity: 0.6, duration: 1.3, ease: 'power2.out' })
-        .to(
-          letters,
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.05 },
-          '-=1.05'
-        )
-        .to('.auth-frag', { opacity: 1, duration: 0.9, ease: 'power2.out', stagger: 0.08 }, '-=0.9')
-        .to('.auth-brand-tagline', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.5')
-        .to(cardRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }, '-=0.7')
-        .to('.auth-card > *', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.08 }, '-=0.4');
+        .timeline({ delay: 0.1 })
+        .to('.auth-slip', { opacity: 1, y: 0, rotate: 0, duration: 1, ease: 'power3.out', clearProps: 'transform' })
+        .to('.auth-tabs', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.5')
+        // the seal is pressed down onto the paper
+        .to('.auth-seal', { opacity: 1, scale: 1, rotate: -8, duration: 0.45, ease: 'back.out(2.2)' }, '-=0.35')
+        .to('.auth-stub > :not(.auth-seal)', { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' }, '-=0.2')
+        .to('.auth-card > *', { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out' }, '-=0.5');
     },
     [],
-    sectionRef
+    rootRef
   );
 
   return (
-    <div className="auth-page" ref={sectionRef}>
-      <div className="auth-brand-panel">
-        <div className="auth-particles" ref={particlesRef}>
-          {particles.map((particle, i) => (
-            <span
-              key={i}
-              className="particle"
-              style={{
-                left: `${particle.left}%`,
-                top: `${particle.top}%`,
-                width: particle.size,
-                height: particle.size,
-                animationDuration: `${particle.duration}s`,
-                animationDelay: `${particle.delay}s`,
-              }}
-            />
-          ))}
-        </div>
+    <div className="auth-page" ref={rootRef}>
+      <div className="auth-slip-wrap">
+        {showTabs && (
+          <nav className="auth-tabs" aria-label="Sign in or create an account">
+            <AuthSwitchLink to="/login" className="auth-tab">
+              Sign In
+            </AuthSwitchLink>
+            <AuthSwitchLink to="/signup" className="auth-tab">
+              Join
+            </AuthSwitchLink>
+          </nav>
+        )}
 
-        <span className="auth-frag auth-frag-1" aria-hidden="true" />
-        <span className="auth-frag auth-frag-2" aria-hidden="true" />
-        <span className="auth-frag auth-frag-3 metallic-gold-text" aria-hidden="true">
-          Streetwear
-        </span>
+        <div className="auth-slip">
+          <aside className="auth-stub">
+            <p className="auth-stub-label">Jesse Brown · Atelier</p>
+            <div className="auth-seal" aria-hidden="true">
+              <span className="auth-seal-mark" />
+            </div>
+            <p className="auth-stub-no">{orderNumber()}</p>
+            <BrandLogo className="auth-stub-sig" label="Jesse Brown" />
+            <p className="auth-stub-line">Crafted for the fearless.</p>
+          </aside>
 
-        <div className="auth-brand-content">
-          <h1 className="auth-wordmark" aria-label="Jesse Brown">
-            {WORDMARK.map((word, w) => (
-              <span key={w} className="auth-wordmark-word" aria-hidden="true">
-                {word.map((letter, i) => (
-                  <span key={i} className="metallic-gold-text">
-                    {letter}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </h1>
-          <p className="auth-brand-tagline">Crafted for the fearless.</p>
-        </div>
-      </div>
+          <span className="auth-perf" aria-hidden="true" />
 
-      <div className="auth-form-panel">
-        <div className="auth-card" ref={cardRef}>
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 className="serif">{title}</h2>
-          {children}
+          <section className="auth-card" aria-labelledby="auth-title">
+            <p className="auth-eyebrow">{eyebrow}</p>
+            <h2 className="serif" id="auth-title">
+              {title}
+            </h2>
+            {children}
+          </section>
         </div>
       </div>
     </div>
