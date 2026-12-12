@@ -7,6 +7,10 @@ import PageTransitionOverlay, { runTransition } from './components/PageTransitio
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import GuestRoute from './components/GuestRoute';
+// Sign in and Join load together (not lazily) so switching between them can
+// animate straight across without a loading flash in the middle.
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -22,8 +26,6 @@ const Collection = lazy(() => import('./pages/Collection'));
 const ProductDetails = lazy(() => import('./pages/ProductDetails'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
-const LoginPage = lazy(() => import('./pages/LoginPage'));
-const SignupPage = lazy(() => import('./pages/SignupPage'));
 const OrderHistoryPage = lazy(() => import('./pages/OrderHistoryPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const CertificatePage = lazy(() => import('./pages/CertificatePage'));

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import AuthLayout from '../components/AuthLayout';
+import AuthLayout, { AuthSwitchLink } from '../components/AuthLayout';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import PasswordField from '../components/PasswordField';
 import { useAuth } from '../context/AuthContext';
@@ -59,7 +59,7 @@ export default function LoginPage() {
       <GoogleSignInButton redirectTo={location.state?.from} />
 
       <p className="auth-switch">
-        New to Jesse Brown? <Link to="/signup">Create an account</Link>
+        New to Jesse Brown? <AuthSwitchLink to="/signup">Create an account</AuthSwitchLink>
       </p>
     </AuthLayout>
   );

@@ -1,89 +1,140 @@
-import { useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { gsap, useGsapContext } from '../../hooks/animationHooks';
-import BrandLogo from '../BrandLogo/BrandLogo';
 import './AuthLayout.css';
 
+const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
+  left: 4 + ((i * 37) % 92),
+  top: 6 + ((i * 53) % 90),
+  size: 2 + (i % 3),
+  duration: 6 + (i % 5),
+  delay: -(i % 6),
+}));
+
+const WORDMARK = [['J', 'E', 'S', 'S', 'E'], ['B', 'R', 'O', 'W', 'N']];
+const SWITCH_PATHS = ['/login', '/signup'];
+
+// Sign in and Join are separate routes, so switching remounts this layout.
+// Track the one on screen (the old one is still mounted while the new one
+// first renders) so a switch only slides the form across (AuthSwitchLink +
+// the view-transition rules in AuthLayout.css) instead of replaying the intro.
+let shown = { path: null, mounted: false, at: 0 };
+
 /**
- * Shared shell for sign in, sign up and the password pages.
- *
- * The campaign photo fills the whole screen, softly blurred and with no words
- * over it (her shirt already carries the signature); the form sits in a
- * gold-cornered "members' card".
- * On desktop the card floats on the right over the photo; on phones the photo
- * becomes the top of the screen and the card rises over it as a bottom sheet.
+ * Shared cinematic shell for /login and /signup: a full-height split screen —
+ * a brand panel with drifting gold particles and the shimmering JESSE BROWN
+ * wordmark on one side, the form on the other — rather than a small card
+ * floating alone on an empty page.
  */
 export default function AuthLayout({ eyebrow, title, children }) {
-  const rootRef = useRef(null);
-  const { pathname, state } = useLocation();
-  const showSwitch = pathname === '/login' || pathname === '/signup';
+  const sectionRef = useRef(null);
+  const particlesRef = useRef(null);
+  const cardRef = useRef(null);
+  const particles = useMemo(() => PARTICLES, []);
+  const { pathname } = useLocation();
+  const forward = pathname === '/signup';
+
+  const isSwitchRef = useRef(null);
+  if (isSwitchRef.current === null) {
+    isSwitchRef.current =
+      SWITCH_PATHS.includes(pathname) &&
+      SWITCH_PATHS.includes(shown.path) &&
+      shown.path !== pathname &&
+      (shown.mounted || Date.now() - shown.at < 1500);
+  }
+
+  useLayoutEffect(() => {
+    shown = { path: pathname, mounted: true, at: Date.now() };
+    return () => {
+      if (shown.path === pathname) shown = { path: pathname, mounted: false, at: Date.now() };
+    };
+  }, [pathname]);
 
   useGsapContext(
     () => {
-      gsap.set('.auth-card', { opacity: 0, y: 40 });
-      gsap.set('.auth-card-inner > *', { opacity: 0, y: 14 });
-      gsap.set('.auth-corner', { scale: 0 });
+      if (isSwitchRef.current) {
+        // the View Transition slides the form; slide it here only where there's none
+        if (!document.startViewTransition) {
+          gsap.from(cardRef.current, { x: forward ? 48 : -48, opacity: 0, duration: 0.5, ease: 'power3.out' });
+        }
+        return;
+      }
+
+      const letters = gsap.utils.toArray('.auth-wordmark span span');
+
+      gsap.set(letters, { opacity: 0, y: 26, filter: 'blur(6px)' });
+      gsap.set(particlesRef.current, { opacity: 0 });
+      gsap.set('.auth-brand-tagline', { opacity: 0, y: 12 });
+      gsap.set('.auth-frag', { opacity: 0 });
+      gsap.set(cardRef.current, { opacity: 0, y: 24 });
+      gsap.set('.auth-card > *', { opacity: 0, y: 12 });
 
       gsap
-        .timeline({ delay: 0.1 })
-        .to('.auth-card', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' })
-        .to('.auth-corner', { scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.05 }, '-=0.6')
-        .to('.auth-card-inner > *', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.06 }, '-=0.6');
+        .timeline({ delay: 0.15 })
+        .to(particlesRef.current, { opacity: 0.6, duration: 1.3, ease: 'power2.out' })
+        .to(
+          letters,
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.05 },
+          '-=1.05'
+        )
+        .to('.auth-frag', { opacity: 1, duration: 0.9, ease: 'power2.out', stagger: 0.08 }, '-=0.9')
+        .to('.auth-brand-tagline', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.5')
+        .to(cardRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }, '-=0.7')
+        .to('.auth-card > *', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.08 }, '-=0.4');
     },
     [],
-    rootRef
+    sectionRef
   );
 
   return (
-    <div className="auth-page" ref={rootRef}>
-      <div className="auth-stage" aria-hidden="true">
-        <picture className="auth-photo">
-          <source
-            type="image/webp"
-            srcSet="/brand/her-640.webp 640w, /brand/her-1080.webp 1080w, /brand/her-1200.webp 1200w"
-            sizes="100vw"
-          />
-          <img src="/brand/her-1080.jpg" alt="" decoding="async" fetchpriority="high" />
-        </picture>
-        <span className="auth-shade" />
-        <span className="auth-grain" />
+    <div className="auth-page" ref={sectionRef}>
+      <div className="auth-brand-panel">
+        <div className="auth-particles" ref={particlesRef}>
+          {particles.map((particle, i) => (
+            <span
+              key={i}
+              className="particle"
+              style={{
+                left: `${particle.left}%`,
+                top: `${particle.top}%`,
+                width: particle.size,
+                height: particle.size,
+                animationDuration: `${particle.duration}s`,
+                animationDelay: `${particle.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        <span className="auth-frag auth-frag-1" aria-hidden="true" />
+        <span className="auth-frag auth-frag-2" aria-hidden="true" />
+        <span className="auth-frag auth-frag-3 metallic-gold-text" aria-hidden="true">
+          Streetwear
+        </span>
+
+        <div className="auth-brand-content">
+          <h1 className="auth-wordmark" aria-label="Jesse Brown">
+            {WORDMARK.map((word, w) => (
+              <span key={w} className="auth-wordmark-word" aria-hidden="true">
+                {word.map((letter, i) => (
+                  <span key={i} className="metallic-gold-text">
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </h1>
+          <p className="auth-brand-tagline">Crafted for the fearless.</p>
+        </div>
       </div>
 
-      <section className="auth-card" aria-labelledby="auth-title">
-        <span className="auth-corner auth-corner--tl" aria-hidden="true" />
-        <span className="auth-corner auth-corner--tr" aria-hidden="true" />
-        <span className="auth-corner auth-corner--bl" aria-hidden="true" />
-        <span className="auth-corner auth-corner--br" aria-hidden="true" />
-        <span className="auth-handle" aria-hidden="true" />
-
-        <div className="auth-card-inner">
-          <div className="auth-card-top">
-            <BrandLogo variant="gold" className="auth-card-logo" />
-            <span className="auth-card-no">N° 01</span>
-          </div>
-
-          {showSwitch && (
-            <nav className="auth-switcher" aria-label="Sign in or create an account">
-              <NavLink to="/login" replace state={state} className="auth-switcher-tab">
-                Sign In
-              </NavLink>
-              <NavLink to="/signup" replace state={state} className="auth-switcher-tab">
-                Join
-              </NavLink>
-              <span className={`auth-switcher-pill ${pathname === '/signup' ? 'is-right' : ''}`} aria-hidden="true" />
-            </nav>
-          )}
-
-          <header className="auth-card-head">
-            <p className="eyebrow">{eyebrow}</p>
-            <h2 className="serif" id="auth-title">
-              {title}
-            </h2>
-          </header>
-
-          <div className="auth-card-body">{children}</div>
+      <div className="auth-form-panel">
+        <div className="auth-card" ref={cardRef}>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="serif">{title}</h2>
+          {children}
         </div>
-      </section>
+      </div>
     </div>
   );
 }
