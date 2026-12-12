@@ -1,8 +1,9 @@
 .hero {
   position: relative;
+  /* always exactly one full screen */
   width: 100%;
   height: 100vh;
-  min-height: 480px;
+  min-height: 100vh;
 
   overflow: hidden;
   background: var(--bg-surface);
@@ -16,25 +17,24 @@
   box-sizing: border-box;
 }
 
-/* ---- Mobile viewport fix ---- */
+/* Phones: the hero stays a full 100vh (the whole screen, as if the browser's
+   toolbar were hidden). Only the scroll hint moves up by however much of the
+   bottom the toolbar is covering right now, so it's never hidden behind it. */
 @media (max-width: 768px) {
-  .hero {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100svh;
+  .scroll-cue {
+    bottom: calc(32px + (100vh - 100dvh));
   }
 }
 
-/* Installed app: no browser bars, and the page draws under the status bar,
-   so use the full screen height (vh/dvh can come out a status bar short). */
+/* Installed app: draws under the status bar; never let 100vh come out a
+   status bar short on iOS. */
 @media (display-mode: standalone) {
   .hero {
-    height: 100lvh;
     min-height: calc(100vh + env(safe-area-inset-top));
   }
 
   .scroll-cue {
-    margin-bottom: env(safe-area-inset-bottom);
+    bottom: calc(32px + env(safe-area-inset-bottom));
   }
 }
 
